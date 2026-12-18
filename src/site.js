@@ -1,0 +1,11 @@
+// Site-wide settings. Change these before launch.
+export const SITE = {
+  name: 'CompareAirFilters',
+  url: 'https://compareairfilters.com',
+  // Use an address you can receive mail at; affiliate networks check it.
+  email: 'hello@compareairfilters.com',
+  tagline: 'Home air filter prices, compared per filter.',
+  // Set to true only once you are accepted into Amazon Associates; the
+  // disclosure page then adds the statement Amazon requires.
+  amazonAssociate: false,
+};

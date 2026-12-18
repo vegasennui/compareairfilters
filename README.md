@@ -1,0 +1,57 @@
+# CompareAirFilters
+
+A static site that ranks home air filter packs by **price per filter**, size by size.
+No dependencies: just Node 20 or newer.
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `npm run preview` | Build with made-up sample prices and serve at http://localhost:4321 |
+| `npm run build` | Build the real site into `dist/` (real prices only) |
+| `npm run import -- <file.csv> --format <fmt> --source <name>` | Add a price feed |
+| `npm test` | Run the tests |
+
+Formats: `manual`, `impact`, `cj`, `awin`. The network column mappings in
+`src/importers/formats.js` are best guesses: check them against your first real export.
+
+## Adding prices
+
+1. **By hand:** copy `data/imports/manual-template.csv`, fill in rows, then
+   `npm run import -- my-prices.csv --format manual --source manual`.
+   Set `checked_at` to when you saw the price (for example `2026-12-16T15:00:00Z`).
+2. **From a network:** download the product catalog export once a program approves
+   you, then for example
+   `npm run import -- filterbuy.csv --format impact --source filterbuy --retailer Filterbuy`.
+
+3. **Filterbuy, until its Impact feed is approved:** `node src/collectors/filterbuy.js`
+   reads Filterbuy's public size pages (allowed by its robots.txt), then
+   `npm run import -- data/imports/filterbuy.csv --source filterbuy`.
+
+Each import replaces `data/offers/<source>.json`. Put tracking links in the
+`affiliate_url` column; the site uses them in place of the plain store link.
+
+## What gets published
+
+The build only shows an offer when it has a readable size and pack count, a price,
+is in stock, and was checked in the last 72 hours. Others are listed in
+`reports/held-offers.json` with the reason.
+
+If a price per filter moves more than 50% since the last build, the offer is held for
+review. When it's genuine, run `npm run build -- --accept-price-changes`.
+
+Size pages with no prices are marked `noindex` and left out of the sitemap.
+
+## Deploying
+
+Any static host works (Vercel, Cloudflare Pages, Netlify): build command
+`npm run build`, output folder `dist`.
+
+**Rebuild at least daily**, after refreshing feeds. Prices older than 72 hours are also
+hidden in the browser as a safety net, so a missed rebuild empties pages rather than
+showing stale prices.
+
+## Before launch
+
+- `src/site.js`: confirm the contact email works; set `amazonAssociate: true` only once accepted.
+- Add real prices for the popular sizes before applying to affiliate programs.

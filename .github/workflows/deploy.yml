@@ -1,0 +1,64 @@
+# Builds and publishes compareairfilters.com to GitHub Pages.
+# Runs on every push, every morning, and on demand from the Actions tab.
+name: Refresh prices and deploy
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 11 * * *'   # daily, 11:17 UTC (3:17 am Pacific)
+  workflow_dispatch:
+
+permissions:
+  contents: write   # commit refreshed prices back to the repo
+  pages: write
+  id-token: write
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - run: npm test
+
+      - name: Collect Filterbuy prices
+        id: filterbuy
+        continue-on-error: true   # a failed fetch keeps yesterday's prices
+        run: node src/collectors/filterbuy.js
+
+      - name: Import Filterbuy prices
+        if: steps.filterbuy.outcome == 'success'
+        run: npm run import -- data/imports/filterbuy.csv --source filterbuy
+
+      - name: Build site
+        run: npm run build
+
+      - name: Save refreshed prices
+        run: |
+          git config user.name "price-bot"
+          git config user.email "price-bot@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || git commit -m "Refresh prices $(date -u +%Y-%m-%d)"
+          git push
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

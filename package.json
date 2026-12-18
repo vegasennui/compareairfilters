@@ -1,0 +1,15 @@
+{
+  "name": "compareairfilters",
+  "private": true,
+  "type": "module",
+  "description": "Static price comparison site for home air filters, ranked by price per filter.",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node src/build.js",
+    "build:sample": "node src/build.js --sample",
+    "import": "node src/import.js",
+    "serve": "node src/serve.js",
+    "preview": "node src/build.js --sample && node src/serve.js",
+    "test": "node --test"
+  }
+}

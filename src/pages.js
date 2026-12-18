@@ -1,0 +1,178 @@
+import { SIZES, POPULAR, parseSize, typicalActual } from './lib/sizes.js';
+import { RATING_GROUPS, ratingGroup, ratingLabel, rankOffers } from './lib/offers.js';
+import { page, esc, money, sizeLabel, breadcrumbs, timeAgo } from './lib/html.js';
+
+const sizePath = (s) => `/sizes/${s}/`;
+
+// Headline prices use pleated filters (MERV 8+, or a brand rating). Cheap
+// fiberglass MERV 1–7 filters are still listed but would mislead as "from" prices.
+const headline = (offers) => offers.filter((o) => o.rating && ratingGroup(o.rating) !== 'merv-1-7');
+
+function cheapestBy(offers, fn) {
+  const best = new Map();
+  for (const o of rankOffers(offers)) {
+    const k = fn(o);
+    if (!best.has(k)) best.set(k, o);
+  }
+  return best;
+}
+
+function sizeChip(size, best) {
+  const o = best?.get(size);
+  return `<a class="size-chip" href="${sizePath(size)}" data-size="${size}">
+    <span class="size-chip-size">${sizeLabel(size)}</span>
+    <span class="size-chip-price">${o ? `pleated from <b>${money(o.perFilter)}</b>` : 'Prices coming'}</span>
+  </a>`;
+}
+
+// ---------- Home ----------
+export function homePage(offers, { sample }) {
+  const bestBySize = cheapestBy(headline(offers), (o) => o.size);
+  const stores = new Set(offers.map((o) => o.retailer)).size;
+  const others = SIZES.filter((s) => !POPULAR.includes(s));
+  const body = `
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Furnace, AC and HVAC filters</p>
+    <h1>Find the cheapest air filter for your size.</h1>
+    <p class="lede">We compare packs from different stores by what you actually pay <em>per filter</em>, shipping included where the store publishes it.</p>
+    <form class="size-search" role="search" action="/sizes/" onsubmit="return false">
+      <label for="size-q">Your filter size</label>
+      <div class="size-search-row">
+        <input id="size-q" name="q" inputmode="text" autocomplete="off" placeholder="e.g. 16x25x1" aria-describedby="size-hint">
+        <button type="button" id="size-go">Compare</button>
+      </div>
+      <p id="size-hint" class="hint">The size is printed on the edge of the filter you have now. Width, height, then depth, in inches.</p>
+      <p id="size-msg" class="hint" aria-live="polite"></p>
+    </form>
+    ${offers.length ? `<p class="stats"><b>${offers.length}</b> prices from <b>${stores}</b> stores, checked in the last 72 hours</p>` : ''}
+  </div>
+</section>
+
+<section class="wrap section">
+  <h2>Most common sizes</h2>
+  <div class="size-grid">${POPULAR.map((s) => sizeChip(s, bestBySize)).join('')}</div>
+  <details class="more-sizes">
+    <summary>Show ${others.length} more sizes</summary>
+    <div class="size-grid">${others.map((s) => sizeChip(s, bestBySize)).join('')}</div>
+  </details>
+</section>
+
+<section class="wrap section how">
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><b>Per-filter prices.</b> A 6-pack at $54 and a 4-pack at $40 are hard to compare. We divide every pack by its count so you can.</li>
+    <li><b>Grouped by MERV.</b> Higher ratings catch finer particles and cost more. Compare like with like, then decide.</li>
+    <li><b>Old prices hidden.</b> Every price shows when it was checked. Anything older than 72 hours or out of stock is left off.</li>
+  </ol>
+  <p><a href="/how-we-compare/">Read our full method</a> · <a href="/guides/merv-ratings/">Which MERV do I need?</a></p>
+</section>`;
+  return page({
+    path: '/',
+    title: 'Compare Air Filter Prices by Size | Cheapest Per Filter',
+    description: 'Compare furnace, AC and HVAC air filter prices by size and MERV rating. See the cheapest price per filter, shipping included.',
+    body, sample,
+  });
+}
+
+// ---------- All sizes ----------
+export function sizesIndexPage(offers, { sample }) {
+  const best = cheapestBy(headline(offers), (o) => o.size);
+  const byDepth = [1, 2, 4, 5].map((d) => [d, SIZES.filter((s) => parseSize(s).d === d)]);
+  const body = `
+<div class="wrap section">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › All sizes</nav>
+  <h1>Air filter sizes</h1>
+  <p class="lede">Pick your size to see every pack we track, cheapest per filter first.</p>
+  ${byDepth.map(([d, list]) => `
+  <h2>${d}-inch deep filters</h2>
+  <div class="size-grid">${list.map((s) => sizeChip(s, best)).join('')}</div>`).join('')}
+  <p class="hint">Don't see your size? <a href="/guides/find-your-filter-size/">How to read your filter size</a></p>
+</div>`;
+  return page({
+    path: '/sizes/',
+    title: 'Air Filter Sizes: Compare Prices for Every Common Size',
+    description: 'Every common furnace and AC filter size, with the cheapest current price per filter for each.',
+    body, sample,
+    schema: breadcrumbs([['Home', '/'], ['All sizes', '/sizes/']]),
+  });
+}
+
+// ---------- One size ----------
+function offerRow(o, rank) {
+  const ship = o.shipping === null ? '<span class="muted">+ shipping</span>' : o.shipping === 0 ? 'Free shipping' : `+ ${money(o.shipping)} shipping`;
+  return `<tr data-group="${ratingGroup(o.rating)}">
+    <td class="c-rank">${rank === 0 ? '<span class="badge">Cheapest</span>' : ''}</td>
+    <td class="c-per"><b>${money(o.perFilter)}</b><span class="muted"> / filter</span></td>
+    <td class="c-item"><span class="item-title">${esc(o.title)}</span><span class="muted">${esc(o.retailer)} · ${ratingLabel(o.rating)} · ${o.packCount}-pack</span></td>
+    <td class="c-pack">${money(o.price)}<span class="muted">${ship}</span></td>
+    <td class="c-checked muted"><span class="mobile-only">Checked </span>${timeAgo(o.checkedAt)}</td>
+    <td class="c-go"><a class="btn" href="${esc(o.url)}" rel="sponsored nofollow noopener" target="_blank">View at ${esc(o.retailer)}</a></td>
+  </tr>`;
+}
+
+export function sizePage(size, offers, { sample }) {
+  const { w, h, d } = parseSize(size);
+  const list = rankOffers(offers.filter((o) => o.size === size));
+  const best = cheapestBy(list, (o) => ratingGroup(o.rating));
+  const groups = RATING_GROUPS.filter((g) => best.has(g.id));
+  const near = SIZES.filter((s) => s !== size && (parseSize(s).d === d) && (Math.abs(parseSize(s).w - w) + Math.abs(parseSize(s).h - h) <= 6)).slice(0, 6);
+  const otherDepths = SIZES.filter((s) => s !== size && parseSize(s).w === w && parseSize(s).h === h);
+  const lowest = rankOffers(headline(list))[0];
+
+  const table = list.length ? `
+  <div class="best-cards">
+    ${groups.map((g) => {
+      const o = best.get(g.id);
+      return `<div class="best-card"><p class="best-label">${g.label}</p><p class="best-price">${money(o.perFilter)}<span>/filter</span></p><p class="muted">${esc(o.retailer)} · ${o.packCount}-pack</p></div>`;
+    }).join('')}
+  </div>
+
+  <div class="filter-tabs" role="toolbar" aria-label="Filter by rating">
+    <button type="button" aria-pressed="true" data-filter="all">All (${list.length})</button>
+    ${groups.map((g) => `<button type="button" aria-pressed="false" data-filter="${g.id}">${g.label} (${list.filter((o) => ratingGroup(o.rating) === g.id).length})</button>`).join('')}
+  </div>
+
+  <div class="table-wrap">
+  <table class="offers">
+    <caption class="sr-only">${sizeLabel(size)} filter prices, cheapest per filter first</caption>
+    <thead><tr><th class="c-rank"><span class="sr-only">Rank</span></th><th>Per filter</th><th>Pack</th><th>Pack price</th><th>Checked</th><th><span class="sr-only">Link</span></th></tr></thead>
+    <tbody>${list.map((o, i) => offerRow(o, i)).join('')}</tbody>
+  </table>
+  </div>
+  <p class="hint">Sorted by price per filter including shipping where the store publishes it. Prices and stock change often; the store's checkout price is final. We may earn a commission from these links. <a href="/disclosure/">Disclosure</a></p>
+  ` : `<div class="empty"><h2>Prices for ${sizeLabel(size)} are on the way</h2><p>We only show prices we have checked in the last 72 hours. In the meantime, read <a href="/guides/merv-ratings/">which MERV rating you need</a>.</p></div>`;
+
+  const faqs = [
+    [`What is the actual size of a ${size} filter?`, `${size} is the nominal (rounded) size. The actual size is usually a little smaller, typically about ${typicalActual(size)} inches, but it varies by brand. Check both sets of numbers on your current filter before you order.`],
+    [`Which MERV rating should I buy for ${size}?`, `MERV 8 suits most homes. MERV 11 catches more pet dander and pollen. MERV 13 catches finer particles but restricts airflow more, so check that your system is rated for it. <a href="/guides/merv-ratings/">Read the MERV guide</a>.`],
+    [`How often should I change a ${d}-inch filter?`, d === 1 ? 'Most makers suggest every 1 to 3 months for 1-inch filters, sooner with pets, allergies or heavy use.' : `Deeper ${d}-inch filters usually last longer, often 6 to 12 months. Follow the filter and system maker's guidance.`],
+  ];
+
+  const body = `
+<div class="wrap section">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/sizes/">Sizes</a> › ${sizeLabel(size)}</nav>
+  <h1>${sizeLabel(size)} air filter prices</h1>
+  <p class="lede" data-price-lede>${lowest ? `The cheapest pleated ${size} filter we found is <b>${money(lowest.perFilter)} per filter</b> (${ratingLabel(lowest.rating)}, ${esc(lowest.retailer)}).` : `Compare ${size} furnace and AC filter packs by price per filter.`} Typical actual size: ${typicalActual(size)} in.</p>
+  ${table}
+</div>
+
+<section class="wrap section faq">
+  <h2>${size} filter questions</h2>
+  ${faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${a}</p></details>`).join('')}
+</section>
+
+${near.length || otherDepths.length ? `<section class="wrap section">
+  <h2>Related sizes</h2>
+  <div class="size-grid">${[...otherDepths, ...near].map((s) => sizeChip(s, cheapestBy(headline(offers), (o) => o.size))).join('')}</div>
+</section>` : ''}`;
+
+  return page({
+    path: sizePath(size),
+    title: `${size} Air Filter Prices: Cheapest Per Filter${lowest ? ` from ${money(lowest.perFilter)}` : ''}`,
+    description: `Compare ${size} furnace and AC filter prices across stores by price per filter and MERV rating. Prices checked in the last 72 hours.`,
+    body, sample,
+    noindex: list.length === 0,
+    schema: breadcrumbs([['Home', '/'], ['Sizes', '/sizes/'], [size, sizePath(size)]]),
+  });
+}
