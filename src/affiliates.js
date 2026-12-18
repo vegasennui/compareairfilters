@@ -9,9 +9,10 @@
 // like https://store.sjv.io/c/1234567/890123/45678 . Add ?u={url} to the end:
 //   'Filterbuy': 'https://filterbuy.sjv.io/c/1234567/890123/45678?u={url}',
 //
-// Awin (Nordic Pure and other filter stores): publisher id is 3192389; add the
-// advertiser id from the store's Awin page once it approves you:
-//   'Nordic Pure': 'https://www.awin1.com/cread.php?awinmid=ADVERTISER&awinaffid=3192389&ued={url}',
+// Awin: publisher id 3192389. Applied Dec 17, 2026; uncomment a line only
+// once that store approves you (advertiser ids: Nordic Pure 88957,
+// Filter King 125512, Aerostar 60685, Filters Delivered 89147):
+//   'Nordic Pure': 'https://www.awin1.com/cread.php?awinmid=88957&awinaffid=3192389&ued={url}',
 //
 // Rakuten Advertising (Discount Filters): use your site id and the advertiser id:
 //   'Discount Filters': 'https://click.linksynergy.com/deeplink?id=SITEID&mid=ADVERTISER&murl={url}',

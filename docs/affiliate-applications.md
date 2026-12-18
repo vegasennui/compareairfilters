@@ -12,8 +12,18 @@ site is below.
   support once the site has traffic. Filterbuy's affiliate pages
   (/earn-with-filterbuy, /partner) were gone on this date, so its program may
   have closed.
-- **Awin:** approved, publisher ID 3192389. Next: apply to Nordic Pure and the
-  other filter stores in the Advertiser Directory.
+- **Awin:** approved, publisher ID 3192389. Applied to four filter stores, all
+  pending:
+
+  | Store | Awin ID | Commission | Cookie | Product feed | Payment record |
+  |---|---|---|---|---|---|
+  | Nordic Pure | 88957 | 5% | 120 days | No | Good |
+  | Filter King | 125512 | 7.5% | 30 days | Yes (12,637 products) | Pays only after the store pays Awin |
+  | Aerostar Air Filters | 60685 | from 5% | 30 days | No | Pays only after the store pays Awin |
+  | Filters Delivered | 89147 | not listed | 90 days | No | Good |
+
+  Filter King and Aerostar aren't on the site yet (their sites blocked price
+  collection); Filter King's feed would add its prices once approved.
 
 ## Where each store's program is
 
