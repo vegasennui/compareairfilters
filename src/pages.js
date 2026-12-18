@@ -114,6 +114,8 @@ function offerRow(o, rank) {
   </tr>`;
 }
 
+const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
 export function sizePage(size, offers, { sample, history = {} }) {
   const { w, h, d } = parseSize(size);
   const list = rankOffers(offers.filter((o) => o.size === size));
@@ -190,7 +192,7 @@ ${near.length || otherDepths.length ? `<section class="wrap section">
     path: sizePath(size),
     title: `${size} Air Filter Prices: Cheapest Per Filter${lowest ? ` from ${money(lowest.perFilter)}` : ''}`,
     description: lowest
-      ? `${size} air filters from ${money(lowest.perFilter)} per filter (${ratingLabel(lowest.rating)}). Compare ${list.length} packs from ${new Set(list.map((o) => o.retailer)).size} stores by price per filter, shipping included. Checked daily.`
+      ? `${size} air filters from ${money(lowest.perFilter)} per filter (${ratingLabel(lowest.rating)}). Compare ${list.length} packs from ${plural(new Set(list.map((o) => o.retailer)).size, 'store')} by price per filter, shipping included. Checked daily.`
       : `Compare ${size} furnace and AC filter prices across stores by price per filter and MERV rating. Prices checked in the last 72 hours.`,
     body, sample,
     noindex: list.length === 0,
