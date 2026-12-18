@@ -13,6 +13,27 @@ const NAV = [
 
 const LOGO = `<svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" fill="var(--accent)"/><path d="M8 11c3-2 5 2 8 0s5-2 8 0M8 16c3-2 5 2 8 0s5-2 8 0M8 21c3-2 5 2 8 0s5-2 8 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`;
 
+// Google Analytics, on the live domain only so local previews aren't counted.
+// Ad features are off everywhere. Where the law asks for consent first (EEA, UK,
+// Switzerland), analytics cookies stay off too and Google gets cookieless pings.
+const CONSENT_REGIONS = 'AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO GB CH'.split(' ');
+export function analyticsTag(id = SITE.gaMeasurementId) {
+  if (!id) return '';
+  if (!/^G-[A-Z0-9]+$/.test(id)) throw new Error(`Not a Google Analytics measurement ID: ${id}`);
+  const ads = { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' };
+  return `<script>
+if (location.hostname === '${new URL(SITE.url).hostname}') {
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  gtag('consent', 'default', ${JSON.stringify({ ...ads, analytics_storage: 'granted' })});
+  gtag('consent', 'default', ${JSON.stringify({ ...ads, analytics_storage: 'denied', region: CONSENT_REGIONS })});
+  gtag('js', new Date());
+  gtag('config', '${id}', { allow_google_signals: false, allow_ad_personalization_signals: false });
+  document.head.append(Object.assign(document.createElement('script'), { async: true, src: 'https://www.googletagmanager.com/gtag/js?id=${id}' }));
+}
+</script>`;
+}
+
 export function page({ path, title, description, body, sample = false, noindex = false, schema = null }) {
   const canonical = SITE.url + path;
   return `<!DOCTYPE html>
@@ -35,6 +56,7 @@ ${path === '/' ? `<meta name='impact-site-verification' value='${SITE.impactVeri
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/styles.css">
+${sample ? '' : analyticsTag()}
 ${schema ? `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>` : ''}
 </head>
 <body>

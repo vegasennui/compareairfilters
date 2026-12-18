@@ -3,6 +3,9 @@ import assert from 'node:assert/strict';
 import { recordDay, series, sparkline } from '../src/lib/history.js';
 import { changeMonths } from '../src/lib/sizes.js';
 import { storeComparison, mervPremiums } from '../src/insights.js';
+import { SITE } from '../src/site.js';
+import { page } from '../src/lib/html.js';
+import { contentPages } from '../src/content.js';
 import { variantsOnProductPage, rowsFor } from '../src/collectors/discountfilters.js';
 
 const offer = (size, retailer, merv, perFilter) => ({
@@ -98,4 +101,22 @@ test('depth comparison pairs face sizes and costs each per month', async () => {
   assert.equal(rows[0].face, '16x25');
   assert.equal(rows[0].byDepth[1].perMonth.toFixed(2), (5 / 3).toFixed(2));
   assert.equal(rows[0].byDepth[4].perMonth, 15 / 6);
+});
+
+test('analytics loads only with a measurement ID, and the privacy page says so', () => {
+  const opts = { stores: [] };
+  const render = () => page({ path: '/', title: 't', description: 'd', body: '' });
+  const saved = SITE.gaMeasurementId;
+  try {
+    SITE.gaMeasurementId = '';
+    assert.doesNotMatch(render(), /googletagmanager/);
+    assert.match(contentPages(opts)['/privacy/'], /sets no cookies of its own/);
+    SITE.gaMeasurementId = 'G-TEST123';
+    assert.match(render(), /gtag\/js\?id=G-TEST123/);
+    assert.match(contentPages(opts)['/privacy/'], /Google Analytics/);
+    assert.doesNotMatch(contentPages(opts)['/privacy/'], /sets no cookies of its own/);
+    assert.doesNotMatch(page({ path: '/', title: 't', description: 'd', body: '', sample: true }), /googletagmanager/);
+    SITE.gaMeasurementId = "G-1');alert(1)//";
+    assert.throws(render);
+  } finally { SITE.gaMeasurementId = saved; }
 });

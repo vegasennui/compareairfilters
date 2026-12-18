@@ -65,3 +65,10 @@ document.querySelectorAll('time[data-ago]').forEach((t) => {
   t.textContent = h < 1 ? 'under an hour ago' : h < 24 ? `${Math.round(h)} h ago` : `${Math.round(h / 24)} d ago`;
   t.title = new Date(t.dateTime).toLocaleString();
 });
+
+// Count clicks through to stores, by store and filter size (no-op without analytics).
+document.addEventListener('click', (e) => {
+  const link = e.target.closest?.('a[data-store]');
+  if (!link || !window.gtag) return;
+  gtag('event', 'store_click', { store: link.dataset.store, filter_size: location.pathname.match(/^\/sizes\/([^/]+)/)?.[1] });
+});

@@ -79,16 +79,19 @@ the owner's own accounts, so they are not automated:
   existing mailbox. DNS: MX `smtp.google.com` (priority 1), TXT
   `v=spf1 include:_spf.google.com ~all` and the Google verification TXT. Optional: turn on
   DKIM for the domain (Admin console → Gmail → Authenticate email) before sending from it.
-- **Google Search Console:** add a Domain property for compareairfilters.com, verify it
-  with the TXT record Google gives you (GoDaddy DNS), then submit `/sitemap.xml`.
-  Bing already gets every deploy through IndexNow; Bing Webmaster Tools can import the
-  Search Console property.
+- **Google Search Console:** done December 18, 2026, in the owner's Google account. Domain
+  property, verified by the Google TXT record in GoDaddy DNS (keep that record).
+  `/sitemap.xml` is submitted; Google read it and found 83 pages. Bing already gets every
+  deploy through IndexNow; Bing Webmaster Tools can import the Search Console property.
 - **Affiliate programs:** Filterbuy, Home Depot and Walmart (Impact), Nordic Pure (Awin),
   Discount Filters (Rakuten Advertising or FlexOffers). Answers ready to paste are in
   `docs/affiliate-applications.md`. Then paste each deep-link template into `src/affiliates.js`.
   Set `amazonAssociate: true` in `src/site.js` only once Amazon accepts the site.
-- **Analytics (optional):** a privacy-friendly service such as Plausible or GoatCounter;
-  add its script tag in `src/lib/html.js` and mention it on the privacy page.
+- **Google Analytics:** put the measurement ID in `gaMeasurementId` in `src/site.js`. The
+  tag then goes on every page and the privacy page describes it; empty turns both off. It
+  runs only on the live domain, with ad features off, and without cookies in the EEA, UK
+  and Switzerland. Clicks on "View at" buttons are sent as `store_click` events with the
+  store and filter size.
 
 Stores looked at but not collected: FilterKing (bot challenge) and Aerostar and Custom
 Filters Direct (rate-limit our requests), Filters Fast (doesn't publish shipping under $99).

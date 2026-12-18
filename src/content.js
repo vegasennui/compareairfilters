@@ -115,13 +115,14 @@ ${SITE.amazonAssociate ? '<p>As an Amazon Associate we earn from qualifying purc
     '/privacy/': article('/privacy/', 'Privacy',
       'Privacy Policy | CompareAirFilters', 'What information CompareAirFilters collects.', `
 <h1>Privacy policy</h1>
-<p>We don't ask for your name, email or any account. This site sets no cookies of its own.</p>
+<p>We don't ask for your name, email or any account. ${SITE.gaMeasurementId ? 'We use Google Analytics to count visits.' : 'This site sets no cookies of its own.'}</p>
 <h2>What is collected</h2>
 <ul>
 <li><b>Server logs.</b> Our hosting provider keeps standard request logs (such as IP address, browser type and page requested) for security and reliability.</li>
+${SITE.gaMeasurementId ? `<li><b>Google Analytics.</b> It tells us which pages people visit, roughly where visitors are, what device they use, how they found us and which store links they click. It sets cookies (named <code>_ga</code> and <code>_ga_…</code>) to tell repeat visits apart. Advertising features are turned off, and in the European Economic Area, the UK and Switzerland it runs without cookies. Read <a href="https://policies.google.com/technologies/partner-sites">how Google uses this data</a>, or block it with <a href="https://tools.google.com/dlpage/gaoptout">Google's opt-out add-on</a>.</li>` : ''}
 <li><b>Store links.</b> When you click through to a store, that store and its affiliate network may set cookies to record that you came from us. Their own privacy policies apply.</li>
 </ul>
-<p>If we add analytics or an email list, we will update this page first.</p>
+<p>If we add ${SITE.gaMeasurementId ? 'an email list' : 'analytics or an email list'}, we will update this page first.</p>
 <p>Contact: <a href="mailto:${SITE.email}">${SITE.email}</a></p>`, opts),
 
     '/about/': article('/about/', 'About',

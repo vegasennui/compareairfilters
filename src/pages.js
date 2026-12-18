@@ -110,7 +110,7 @@ function offerRow(o, rank) {
     <td class="c-item"><span class="item-title">${esc(o.title)}</span><span class="muted">${esc(o.retailer)} · ${ratingLabel(o.rating)} · ${o.packCount}-pack</span></td>
     <td class="c-pack">${money(o.price)}<span class="muted">${ship}</span></td>
     <td class="c-checked muted"><span class="mobile-only">Checked </span>${timeAgo(o.checkedAt)}</td>
-    <td class="c-go"><a class="btn" href="${esc(storeLink(o))}" rel="sponsored nofollow noopener" target="_blank">View at ${esc(o.retailer)}</a></td>
+    <td class="c-go"><a class="btn" href="${esc(storeLink(o))}" data-store="${esc(o.retailer)}" rel="sponsored nofollow noopener" target="_blank">View at ${esc(o.retailer)}</a></td>
   </tr>`;
 }
 
