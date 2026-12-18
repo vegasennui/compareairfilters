@@ -11,7 +11,8 @@
 //
 // Awin: publisher id 3192389. Applied Dec 17, 2026; uncomment a line only
 // once that store approves you (advertiser ids: Nordic Pure 88957,
-// Filter King 125512, Aerostar 60685, Filters Delivered 89147):
+// Filter King 125512, Aerostar 60685, Filters Delivered 89147,
+// DiscountFilterStore 126373, FiltersFast 73760):
 //   'Nordic Pure': 'https://www.awin1.com/cread.php?awinmid=88957&awinaffid=3192389&ued={url}',
 //
 // Rakuten Advertising (Discount Filters): use your site id and the advertiser id:

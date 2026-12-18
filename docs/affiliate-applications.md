@@ -12,8 +12,8 @@ site is below.
   support once the site has traffic. Filterbuy's affiliate pages
   (/earn-with-filterbuy, /partner) were gone on this date, so its program may
   have closed.
-- **Awin:** approved, publisher ID 3192389. Applied to four filter stores, all
-  pending:
+- **Awin:** approved, publisher ID 3192389. Profile complete (logo from
+  `design/logo-400.png`). Applied to six filter stores, all pending:
 
   | Store | Awin ID | Commission | Cookie | Product feed | Payment record |
   |---|---|---|---|---|---|
@@ -21,9 +21,17 @@ site is below.
   | Filter King | 125512 | 7.5% | 30 days | Yes (12,637 products) | Pays only after the store pays Awin |
   | Aerostar Air Filters | 60685 | from 5% | 30 days | No | Pays only after the store pays Awin |
   | Filters Delivered | 89147 | not listed | 90 days | No | Good |
+  | DiscountFilterStore.com | 126373 | not listed | 30 days | Yes (2,773 products) | Pays only after the store pays Awin; averages 87 days |
+  | FiltersFast.com | 73760 | not listed | 30 days | Yes (20,453 products) | Accelerated payments; averages 70 days |
 
-  Filter King and Aerostar aren't on the site yet (their sites blocked price
-  collection); Filter King's feed would add its prices once approved.
+  Filter King, Aerostar, DiscountFilterStore and FiltersFast aren't on the
+  site yet (their sites blocked price collection or weren't tried). Their
+  Awin product feeds would add their prices once approved. Custom Filters
+  Direct's Awin page (107097) was gone on December 17, 2026.
+- **Rakuten Advertising** (Discount Filters): sign-up form filled with the
+  name and hello@compareairfilters.com, waiting for the owner to set a
+  password and press Register. Then verify the email and finish the
+  onboarding; Discount Filters is listed there at about 5%.
 
 ## Where each store's program is
 
