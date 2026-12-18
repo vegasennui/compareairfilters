@@ -4,6 +4,17 @@ Ready-to-paste answers for the affiliate network forms. The owner creates each
 account and fills in the personal, tax and payout sections; everything about the
 site is below.
 
+## Status (December 17, 2026)
+
+- **Impact:** applied; the marketplace application was declined automatically
+  within seconds (new site, little traffic). The site is verified there (the
+  `impact-site-verification` tag on the homepage). Reapply or appeal to Impact
+  support once the site has traffic. Filterbuy's affiliate pages
+  (/earn-with-filterbuy, /partner) were gone on this date, so its program may
+  have closed.
+- **Awin:** approved, publisher ID 3192389. Next: apply to Nordic Pure and the
+  other filter stores in the Advertiser Directory.
+
 ## Where each store's program is
 
 | Store | Network | Notes |
