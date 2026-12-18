@@ -72,10 +72,11 @@ showing stale prices.
 The site is live at https://compareairfilters.com with HTTPS enforced. These steps need
 the owner's own accounts, so they are not automated:
 
-- **Email:** `hello@compareairfilters.com` (in `src/site.js`) forwards through ImprovMX.
-  The DNS is done (MX `mx1.improvmx.com` 10 and `mx2.improvmx.com` 20, TXT
-  `v=spf1 include:spf.improvmx.com ~all`). Still needed: create the free ImprovMX account,
-  add compareairfilters.com, and forward to your inbox.
+- **Email:** done. compareairfilters.com is a secondary domain in the owner's Google
+  Workspace, and `hello@compareairfilters.com` (in `src/site.js`) is a free alias on an
+  existing mailbox. DNS: MX `smtp.google.com` (priority 1), TXT
+  `v=spf1 include:_spf.google.com ~all` and the Google verification TXT. Optional: turn on
+  DKIM for the domain (Admin console → Gmail → Authenticate email) before sending from it.
 - **Google Search Console:** add a Domain property for compareairfilters.com, verify it
   with the TXT record Google gives you (GoDaddy DNS), then submit `/sitemap.xml`.
   Bing already gets every deploy through IndexNow; Bing Webmaster Tools can import the
