@@ -51,7 +51,7 @@ ${body}
   <div class="wrap footer-inner">
     <p><strong>${SITE.name}</strong> ${esc(SITE.tagline)}</p>
     <p class="fine">We may earn a commission when you buy through links on this site, at no cost to you. It never changes the order of prices. <a href="/disclosure/">Affiliate disclosure</a></p>
-    <nav aria-label="Footer"><a href="/about/">About</a><a href="/cheapest-air-filter-store/">Cheapest store</a><a href="/guides/merv-8-vs-11-vs-13/">MERV 8 vs 11 vs 13</a><a href="/guides/fiberglass-vs-pleated/">Fiberglass vs pleated</a><a href="/how-we-compare/">How we compare</a><a href="/disclosure/">Disclosure</a><a href="/privacy/">Privacy</a><a href="/guides/how-often-to-change/">How often to change</a></nav>
+    <nav aria-label="Footer"><a href="/about/">About</a><a href="/cheapest-air-filter-store/">Cheapest store</a><a href="/guides/merv-8-vs-11-vs-13/">MERV 8 vs 11 vs 13</a><a href="/guides/fiberglass-vs-pleated/">Fiberglass vs pleated</a><a href="/guides/1-inch-vs-4-inch-air-filter/">1 vs 2 vs 4 inch</a><a href="/how-we-compare/">How we compare</a><a href="/disclosure/">Disclosure</a><a href="/privacy/">Privacy</a><a href="/guides/how-often-to-change/">How often to change</a></nav>
   </div>
 </footer>
 <script src="/app.js" defer></script>

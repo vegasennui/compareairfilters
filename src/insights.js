@@ -1,5 +1,5 @@
 // Pages built from the price data itself, so they update with every build.
-import { SIZES, POPULAR } from './lib/sizes.js';
+import { SIZES, POPULAR, changeMonths } from './lib/sizes.js';
 import { ratingGroup, rankOffers } from './lib/offers.js';
 import { page, esc, money, sizeLabel, breadcrumbs } from './lib/html.js';
 
@@ -177,5 +177,68 @@ export function fiberglassPage(offers, { sample }) {
     description: 'Fiberglass vs pleated furnace filters: what each catches, how often to change them, and which costs less per year.',
     body, sample,
     schema: breadcrumbs([['Home', '/'], ['Fiberglass vs pleated', '/guides/fiberglass-vs-pleated/']]),
+  });
+}
+
+// ---------- 1-inch vs 2-inch vs 4-inch ----------
+const DEPTHS = [1, 2, 4];
+
+// Cheapest MERV 8–10 filter for each face size at each depth, with a monthly cost.
+export function depthComparison(offers) {
+  const best = cheapest(offers, (o) => ratingGroup(o.rating));
+  const faces = new Map();
+  for (const size of SIZES) {
+    const [w, h, d] = size.split('x').map(Number);
+    if (!DEPTHS.includes(d)) continue;
+    const o = best.get(`${size}|merv-8-10`);
+    if (!o) continue;
+    const face = `${w}x${h}`;
+    if (!faces.has(face)) faces.set(face, {});
+    faces.get(face)[d] = { size, perFilter: o.perFilter, months: changeMonths(size), perMonth: o.perFilter / changeMonths(size) };
+  }
+  return [...faces].map(([face, byDepth]) => ({ face, byDepth }))
+    .filter((r) => r.byDepth[1] && (r.byDepth[2] || r.byDepth[4]));
+}
+
+export function depthPage(offers, { sample }) {
+  const rows = depthComparison(offers);
+  const ratio = (d) => median(rows.filter((r) => r.byDepth[d]).map((r) => r.byDepth[d].perMonth / r.byDepth[1].perMonth));
+  const r4 = ratio(4), r2 = ratio(2);
+  const cell = (x) => (x ? `<a href="/sizes/${x.size}/">${money(x.perFilter)}</a><br><span class="muted">${money(x.perMonth)}/month</span>` : '–');
+  const vs = (r) => (r == null ? '' : r < 1 ? `about ${Math.round((1 - r) * 100)}% less` : `about ${Math.round((r - 1) * 100)}% more`);
+  const body = `
+<article class="wrap section prose">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › 1-inch vs 2-inch vs 4-inch</nav>
+  <h1>1-inch vs 2-inch vs 4-inch air filters</h1>
+  <p class="lede">The depth has to match your filter slot, so you can't simply pick one. Thicker filters cost more each but last longer.${r4 != null ? ` On today's prices, changed every ${changeMonths('16x25x4')} months, a 4-inch MERV 8 filter costs ${vs(r4)} per month of use than a 1-inch one of the same face size; if yours lasts the full 12 months, it costs ${vs(r4 * changeMonths('16x25x4') / 12)}.` : ''}</p>
+  <h2>What changes with depth</h2>
+  <div class="table-wrap"><table class="simple">
+    <thead><tr><th></th><th>1-inch</th><th>2-inch</th><th>4-inch (media filter)</th></tr></thead>
+    <tbody>
+      <tr><td>Fits</td><td>Most return grilles and furnace slots</td><td>Some furnace slots and grilles</td><td>A media cabinet next to the furnace</td></tr>
+      <tr><td>Typical change</td><td>Every 1–3 months</td><td>Every 3–6 months</td><td>Every 6–12 months</td></tr>
+      <tr><td>Airflow</td><td>Most resistance for a given MERV</td><td>Less</td><td>Least: more pleated media in the same face</td></tr>
+      <tr><td>We count</td><td>${changeMonths('16x25x1')} months</td><td>${changeMonths('16x25x2')} months</td><td>${changeMonths('16x25x4')} months</td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted">Monthly costs below use the conservative intervals in the last row. Check your system's manual, and change sooner with pets, allergies or construction dust.</p>
+  ${rows.length ? `<h2>Today's prices, MERV 8–10</h2>
+  <p>Cheapest price per filter we found for each depth, any store and pack size, shipping included, and what that works out to per month of use.${r2 != null ? ` Across these sizes a 2-inch filter costs ${vs(r2)} per month than a 1-inch one.` : ''}</p>
+  <div class="table-wrap"><table class="simple">
+    <thead><tr><th>Face size</th>${DEPTHS.map((d) => `<th>${d}-inch</th>`).join('')}</tr></thead>
+    <tbody>${rows.map((r) => `<tr><td>${r.face.replace('x', ' × ')}</td>${DEPTHS.map((d) => `<td>${cell(r.byDepth[d])}</td>`).join('')}</tr>`).join('')}</tbody>
+  </table></div>` : ''}
+  <h2>Can I switch to a thicker filter?</h2>
+  <p>Not by just buying one: the slot or cabinet sets the depth. Going from a 1-inch slot to a 4-inch filter means an HVAC technician fitting a media cabinet, which costs a few hundred dollars installed. It can pay off over the years through less airflow resistance and, if your filters last toward 12 months, lower filter costs, but rarely in the first year.</p>
+  <p>Also check the label on your current filter: "nominal" sizes like 16 × 25 × 4 are often about 3.75 inches deep in reality, and brands such as Honeywell and Lennox make cabinet-specific filters at 4–5 inches that are not interchangeable.</p>
+  <p><a class="btn" href="/sizes/">Compare prices by size</a> <a href="/guides/find-your-filter-size/">How to find your size</a></p>
+  <p class="muted">Last updated ${MONTH()}.</p>
+</article>`;
+  return page({
+    path: '/guides/1-inch-vs-4-inch-air-filter/',
+    title: '1-Inch vs 2-Inch vs 4-Inch Air Filters: Cost Per Month Compared',
+    description: `How 1, 2 and 4-inch furnace filters differ, how long each lasts, and what each costs per month on today's prices${r4 != null ? ` (4-inch: ${vs(r4)} per month than 1-inch)` : ''}.`,
+    body, sample,
+    schema: breadcrumbs([['Home', '/'], ['1-inch vs 2-inch vs 4-inch', '/guides/1-inch-vs-4-inch-air-filter/']]),
   });
 }

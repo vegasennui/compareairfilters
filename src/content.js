@@ -70,6 +70,7 @@ export function contentPages(opts) {
 <tr><td>2 inch</td><td>Every 3–6 months</td></tr>
 <tr><td>4–5 inch</td><td>Every 6–12 months</td></tr>
 </tbody></table></div>
+<p>Is a thicker filter cheaper per month? See <a href="/guides/1-inch-vs-4-inch-air-filter/">1-inch vs 2-inch vs 4-inch filters</a>, priced daily.</p>
 <h2>Change it sooner if</h2>
 <ul>
 <li>You have pets, allergies, or smoke or construction dust nearby.</li>

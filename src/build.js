@@ -11,7 +11,7 @@ import { loadOffers } from './lib/pipeline.js';
 import { page } from './lib/html.js';
 import { homePage, sizesIndexPage, sizePage } from './pages.js';
 import { contentPages } from './content.js';
-import { storesPage, mervComparisonPage, fiberglassPage } from './insights.js';
+import { storesPage, mervComparisonPage, fiberglassPage, depthPage } from './insights.js';
 import { recordDay } from './lib/history.js';
 
 const sample = process.argv.includes('--sample');
@@ -42,6 +42,7 @@ for (const [path, html] of Object.entries(contentPages(opts))) pages.set(path, h
 pages.set('/cheapest-air-filter-store/', storesPage(published, opts));
 pages.set('/guides/merv-8-vs-11-vs-13/', mervComparisonPage(published, opts));
 pages.set('/guides/fiberglass-vs-pleated/', fiberglassPage(published, opts));
+pages.set('/guides/1-inch-vs-4-inch-air-filter/', depthPage(published, opts));
 
 for (const [path, html] of pages) {
   const file = join(OUT, path, 'index.html');
