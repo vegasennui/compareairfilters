@@ -16,7 +16,8 @@ async function getJson(url) {
   const text = await fetchPage(url);
   await pause();
   if (!text) return null;
-  try { return JSON.parse(text); } catch { return null; }
+  // A web page instead of JSON means the store is checking for bots: stop there.
+  try { return JSON.parse(text); } catch { console.warn(`Not JSON (probably a bot check): ${url.slice(0, 80)}`); return null; }
 }
 
 const attr = (v, name) => v.attributes?.find((a) => a.name.startsWith(name))?.value;
@@ -54,6 +55,10 @@ async function main() {
   for (let i = 0; i < SIZES.length; i += 25) {
     const slugs = SIZES.slice(i, i + 25).map((s) => `${s}-air-filter`).join(',');
     parents.push(...((await getJson(`${API}?slug=${slugs}&per_page=100`)) ?? []));
+  }
+  if (!parents.length) {
+    console.error('No products came back; keeping the previous file.');
+    process.exit(1);
   }
   for (const size of SIZES) {
     const parent = parents.find((p) => p.slug === `${size}-air-filter`);

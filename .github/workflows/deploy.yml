@@ -22,7 +22,11 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      # The branch tip, not the pushed commit: if this run waited behind a price
+      # refresh, it must build with the prices that refresh just saved.
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref }}
       - uses: actions/setup-node@v5
         with:
           node-version: 22
