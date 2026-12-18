@@ -189,7 +189,9 @@ ${near.length || otherDepths.length ? `<section class="wrap section">
   return page({
     path: sizePath(size),
     title: `${size} Air Filter Prices: Cheapest Per Filter${lowest ? ` from ${money(lowest.perFilter)}` : ''}`,
-    description: `Compare ${size} furnace and AC filter prices across stores by price per filter and MERV rating. Prices checked in the last 72 hours.`,
+    description: lowest
+      ? `${size} air filters from ${money(lowest.perFilter)} per filter (${ratingLabel(lowest.rating)}). Compare ${list.length} packs from ${new Set(list.map((o) => o.retailer)).size} stores by price per filter, shipping included. Checked daily.`
+      : `Compare ${size} furnace and AC filter prices across stores by price per filter and MERV rating. Prices checked in the last 72 hours.`,
     body, sample,
     noindex: list.length === 0,
     schema: breadcrumbs([['Home', '/'], ['Sizes', '/sizes/'], [size, sizePath(size)]]),
