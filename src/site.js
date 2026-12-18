@@ -13,5 +13,5 @@ export const SITE = {
   impactVerification: '4df028c1-b873-4f9b-bc7c-385bfe857477',
   // Google Analytics measurement ID (G-...). Empty means no analytics at all;
   // the privacy page follows this setting by itself.
-  gaMeasurementId: '',
+  gaMeasurementId: 'G-HZKT65JQ54',
 };
