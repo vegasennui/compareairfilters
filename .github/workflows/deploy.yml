@@ -38,6 +38,15 @@ jobs:
         if: steps.filterbuy.outcome == 'success'
         run: npm run import -- data/imports/filterbuy.csv --source filterbuy
 
+      - name: Collect Discount Filters prices
+        id: discountfilters
+        continue-on-error: true
+        run: node src/collectors/discountfilters.js
+
+      - name: Import Discount Filters prices
+        if: steps.discountfilters.outcome == 'success'
+        run: npm run import -- data/imports/discountfilters.csv --source discountfilters
+
       - name: Build site
         run: npm run build
 

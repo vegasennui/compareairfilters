@@ -143,3 +143,12 @@ table { border-collapse: collapse; width: 100%; }
   .c-checked { grid-row: 4; font-size: 0.85rem; }
   .c-go { grid-row: 5; }
 }
+
+/* Yearly cost, price history, store comparison */
+.best-card .best-year { margin-top: 6px; font-size: 0.85rem; color: var(--accent-ink); font-weight: 600; }
+.price-history .spark { display: block; max-width: 100%; height: auto; margin-top: 8px; }
+.win-list { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 8px 0 20px; }
+.store-table td.win { background: var(--accent-soft); font-weight: 700; color: var(--accent-ink); }
+.store-table td.win .muted { font-weight: 400; }
+.store-table caption { caption-side: top; text-align: left; color: var(--ink-2); font-size: 0.9rem; padding-bottom: 8px; }
+table.simple td:first-child a { white-space: nowrap; }

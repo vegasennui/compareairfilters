@@ -1,6 +1,8 @@
-import { SIZES, POPULAR, parseSize, typicalActual } from './lib/sizes.js';
+import { SIZES, POPULAR, parseSize, typicalActual, changeMonths } from './lib/sizes.js';
 import { RATING_GROUPS, ratingGroup, ratingLabel, rankOffers } from './lib/offers.js';
 import { page, esc, money, sizeLabel, breadcrumbs, timeAgo } from './lib/html.js';
+import { series, sparkline } from './lib/history.js';
+import { storeLink } from './affiliates.js';
 
 const sizePath = (s) => `/sizes/${s}/`;
 
@@ -65,20 +67,21 @@ export function homePage(offers, { sample }) {
     <li><b>Grouped by MERV.</b> Higher ratings catch finer particles and cost more. Compare like with like, then decide.</li>
     <li><b>Old prices hidden.</b> Every price shows when it was checked. Anything older than 72 hours or out of stock is left off.</li>
   </ol>
-  <p><a href="/how-we-compare/">Read our full method</a> · <a href="/guides/merv-ratings/">Which MERV do I need?</a></p>
+  <p><a href="/how-we-compare/">Read our full method</a> · <a href="/guides/merv-ratings/">Which MERV do I need?</a> · <a href="/cheapest-air-filter-store/">Which store is cheapest?</a></p>
 </section>`;
   return page({
     path: '/',
     title: 'Compare Air Filter Prices by Size | Cheapest Per Filter',
     description: 'Compare furnace, AC and HVAC air filter prices by size and MERV rating. See the cheapest price per filter, shipping included.',
     body, sample,
+    schema: { '@context': 'https://schema.org', '@type': 'WebSite', name: 'CompareAirFilters', url: 'https://compareairfilters.com/' },
   });
 }
 
 // ---------- All sizes ----------
 export function sizesIndexPage(offers, { sample }) {
   const best = cheapestBy(headline(offers), (o) => o.size);
-  const byDepth = [1, 2, 4, 5].map((d) => [d, SIZES.filter((s) => parseSize(s).d === d)]);
+  const byDepth = [1, 2, 4].map((d) => [d, SIZES.filter((s) => parseSize(s).d === d)]).filter(([, list]) => list.length);
   const body = `
 <div class="wrap section">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › All sizes</nav>
@@ -107,11 +110,11 @@ function offerRow(o, rank) {
     <td class="c-item"><span class="item-title">${esc(o.title)}</span><span class="muted">${esc(o.retailer)} · ${ratingLabel(o.rating)} · ${o.packCount}-pack</span></td>
     <td class="c-pack">${money(o.price)}<span class="muted">${ship}</span></td>
     <td class="c-checked muted"><span class="mobile-only">Checked </span>${timeAgo(o.checkedAt)}</td>
-    <td class="c-go"><a class="btn" href="${esc(o.url)}" rel="sponsored nofollow noopener" target="_blank">View at ${esc(o.retailer)}</a></td>
+    <td class="c-go"><a class="btn" href="${esc(storeLink(o))}" rel="sponsored nofollow noopener" target="_blank">View at ${esc(o.retailer)}</a></td>
   </tr>`;
 }
 
-export function sizePage(size, offers, { sample }) {
+export function sizePage(size, offers, { sample, history = {} }) {
   const { w, h, d } = parseSize(size);
   const list = rankOffers(offers.filter((o) => o.size === size));
   const best = cheapestBy(list, (o) => ratingGroup(o.rating));
@@ -119,12 +122,13 @@ export function sizePage(size, offers, { sample }) {
   const near = SIZES.filter((s) => s !== size && (parseSize(s).d === d) && (Math.abs(parseSize(s).w - w) + Math.abs(parseSize(s).h - h) <= 6)).slice(0, 6);
   const otherDepths = SIZES.filter((s) => s !== size && parseSize(s).w === w && parseSize(s).h === h);
   const lowest = rankOffers(headline(list))[0];
+  const months = changeMonths(size);
 
   const table = list.length ? `
   <div class="best-cards">
     ${groups.map((g) => {
       const o = best.get(g.id);
-      return `<div class="best-card"><p class="best-label">${g.label}</p><p class="best-price">${money(o.perFilter)}<span>/filter</span></p><p class="muted">${esc(o.retailer)} · ${o.packCount}-pack</p></div>`;
+      return `<div class="best-card"><p class="best-label">${g.label}</p><p class="best-price">${money(o.perFilter)}<span>/filter</span></p><p class="muted">${esc(o.retailer)} · ${o.packCount}-pack</p><p class="best-year">About ${money(o.perFilter * 12 / (g.id === 'merv-1-7' && d === 1 ? 1 : months))} a year</p></div>`;
     }).join('')}
   </div>
 
@@ -140,8 +144,21 @@ export function sizePage(size, offers, { sample }) {
     <tbody>${list.map((o, i) => offerRow(o, i)).join('')}</tbody>
   </table>
   </div>
+  <p class="hint">Yearly cost assumes a change every ${months} months, a typical interval for ${d}-inch pleated filters${d === 1 ? ' (fiberglass: every month)' : ''}. <a href="/guides/how-often-to-change/">How often to change</a></p>
   <p class="hint">Sorted by price per filter including shipping where the store publishes it. Prices and stock change often; the store's checkout price is final. We may earn a commission from these links. <a href="/disclosure/">Disclosure</a></p>
   ` : `<div class="empty"><h2>Prices for ${sizeLabel(size)} are on the way</h2><p>We only show prices we have checked in the last 72 hours. In the meantime, read <a href="/guides/merv-ratings/">which MERV rating you need</a>.</p></div>`;
+
+  const trendGroup = lowest ? ratingGroup(lowest.rating) : null;
+  const trend = trendGroup ? series(history, size, trendGroup, 90) : [];
+  const trendLabel = RATING_GROUPS.find((g) => g.id === trendGroup)?.label;
+  const lo = trend.reduce((a, p) => (!a || p.price < a.price ? p : a), null);
+  const hi = trend.reduce((a, p) => (!a || p.price > a.price ? p : a), null);
+  const fmtDay = (iso) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+  const historySection = trend.length >= 2 ? `<section class="wrap section price-history">
+  <h2>${size} price history</h2>
+  <p>Lowest ${trendLabel} price per filter on the last ${trend.length} days we checked: <b>${money(trend[trend.length - 1].price)}</b> now, lowest <b>${money(lo.price)}</b> (${fmtDay(lo.date)}), highest <b>${money(hi.price)}</b> (${fmtDay(hi.date)}).</p>
+  ${sparkline(trend)}
+</section>` : '';
 
   const faqs = [
     [`What is the actual size of a ${size} filter?`, `${size} is the nominal (rounded) size. The actual size is usually a little smaller, typically about ${typicalActual(size)} inches, but it varies by brand. Check both sets of numbers on your current filter before you order.`],
@@ -156,6 +173,8 @@ export function sizePage(size, offers, { sample }) {
   <p class="lede" data-price-lede>${lowest ? `The cheapest pleated ${size} filter we found is <b>${money(lowest.perFilter)} per filter</b> (${ratingLabel(lowest.rating)}, ${esc(lowest.retailer)}).` : `Compare ${size} furnace and AC filter packs by price per filter.`} Typical actual size: ${typicalActual(size)} in.</p>
   ${table}
 </div>
+
+${historySection}
 
 <section class="wrap section faq">
   <h2>${size} filter questions</h2>

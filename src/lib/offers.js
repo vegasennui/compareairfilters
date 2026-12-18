@@ -75,6 +75,7 @@ export function normaliseOffer(raw, now = new Date()) {
     brand: String(raw.brand ?? ''),
     title,
     url: raw.affiliateUrl || raw.url,
+    affiliate: Boolean(raw.affiliateUrl),
     size,
     rating,
     packCount,

@@ -11,6 +11,8 @@ import { loadOffers } from './lib/pipeline.js';
 import { page } from './lib/html.js';
 import { homePage, sizesIndexPage, sizePage } from './pages.js';
 import { contentPages } from './content.js';
+import { storesPage, mervComparisonPage, fiberglassPage } from './insights.js';
+import { recordDay } from './lib/history.js';
 
 const sample = process.argv.includes('--sample');
 const acceptChanges = process.argv.includes('--accept-price-changes');
@@ -23,14 +25,23 @@ if (acceptChanges) {
   held = held.filter((o) => !ok.includes(o));
 }
 
+// Price history: today's lowest prices are added before pages are drawn.
+const HISTORY = 'data/history.json';
+const today = new Date().toISOString().slice(0, 10);
+let history = existsSync(HISTORY) ? JSON.parse(readFileSync(HISTORY, 'utf8')) : {};
+if (!sample) history = recordDay(history, published, today);
+
 rmSync(OUT, { recursive: true, force: true });
 const pages = new Map();
-const opts = { sample };
+const opts = { sample, history, stores: [...new Set(published.map((o) => o.retailer))].sort() };
 
 pages.set('/', homePage(published, opts));
 pages.set('/sizes/', sizesIndexPage(published, opts));
 for (const s of SIZES) pages.set(`/sizes/${s}/`, sizePage(s, published, opts));
 for (const [path, html] of Object.entries(contentPages(opts))) pages.set(path, html);
+pages.set('/cheapest-air-filter-store/', storesPage(published, opts));
+pages.set('/guides/merv-8-vs-11-vs-13/', mervComparisonPage(published, opts));
+pages.set('/guides/fiberglass-vs-pleated/', fiberglassPage(published, opts));
 
 for (const [path, html] of pages) {
   const file = join(OUT, path, 'index.html');
@@ -44,8 +55,7 @@ writeFileSync(join(OUT, '404.html'), page({
 }));
 
 // Only pages with real prices go in the sitemap; empty size pages are noindex.
-const indexable = [...pages.keys()].filter((p) => !p.startsWith('/sizes/') || p === '/sizes/' || published.some((o) => `/sizes/${o.size}/` === p));
-const today = new Date().toISOString().slice(0, 10);
+const indexable = [...pages.keys()].filter((p) => !pages.get(p).includes('<meta name="robots" content="noindex">'));
 writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${sample ? '' : indexable.map((p) => `<url><loc>${SITE.url}${p}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
@@ -69,6 +79,7 @@ if (!sample) {
   const memory = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {};
   for (const o of published) memory[o.id] = { perFilter: o.perFilter, checkedAt: o.checkedAt };
   writeFileSync(file, JSON.stringify(memory, null, 2));
+  writeFileSync(HISTORY, JSON.stringify(history));
 }
 
 const reasons = {};

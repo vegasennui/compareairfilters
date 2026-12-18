@@ -1,12 +1,13 @@
 // Common residential HVAC filter sizes (nominal, in inches).
 // Each size gets its own page, which is where most search traffic lands.
 export const SIZES = [
-  '10x20x1', '12x20x1', '12x24x1', '14x20x1', '14x24x1', '14x25x1', '14x30x1',
-  '15x20x1', '16x20x1', '16x24x1', '16x25x1', '18x18x1', '18x20x1', '18x24x1',
-  '18x25x1', '20x20x1', '20x24x1', '20x25x1', '20x30x1', '24x24x1', '25x25x1',
-  '16x25x2', '20x20x2', '20x25x2',
-  '16x25x4', '20x20x4', '20x25x4',
-  '16x25x5', '20x25x5',
+  '10x10x1', '10x20x1', '10x24x1', '10x30x1', '12x12x1', '12x16x1', '12x18x1', '12x20x1',
+  '12x24x1', '12x25x1', '12x30x1', '14x14x1', '14x18x1', '14x20x1', '14x24x1', '14x25x1',
+  '14x30x1', '15x20x1', '15x25x1', '16x16x1', '16x20x1', '16x24x1', '16x25x1', '16x30x1',
+  '18x18x1', '18x20x1', '18x24x1', '18x25x1', '18x30x1', '20x20x1', '20x22x1', '20x24x1',
+  '20x25x1', '20x30x1', '20x36x1', '22x22x1', '24x24x1', '24x30x1', '25x25x1', '30x30x1',
+  '14x20x2', '16x20x2', '16x25x2', '20x20x2', '20x24x2', '20x25x2', '20x30x2', '24x24x2',
+  '16x20x4', '16x25x4', '20x20x4', '20x25x4',
 ];
 
 // The most searched sizes, shown first on the home page.
@@ -23,6 +24,11 @@ export function typicalActual(size) {
   const { w, h, d } = parseSize(size);
   const depth = { 1: 0.75, 2: 1.75, 4: 3.75, 5: 4.75 }[d] ?? d;
   return `${w - 0.5} x ${h - 0.5} x ${depth}`;
+}
+
+// Typical months between changes, by filter depth (see the how-often guide).
+export function changeMonths(size) {
+  return { 1: 3, 2: 4, 4: 6, 5: 12 }[parseSize(size).d] ?? 3;
 }
 
 // Normalise any written size ("25 x 16 x 1", "16X25X1") to "16x25x1",

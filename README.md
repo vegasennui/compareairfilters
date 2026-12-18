@@ -24,12 +24,20 @@ Formats: `manual`, `impact`, `cj`, `awin`. The network column mappings in
    you, then for example
    `npm run import -- filterbuy.csv --format impact --source filterbuy --retailer Filterbuy`.
 
-3. **Filterbuy, until its Impact feed is approved:** `node src/collectors/filterbuy.js`
-   reads Filterbuy's public size pages (allowed by its robots.txt), then
-   `npm run import -- data/imports/filterbuy.csv --source filterbuy`.
+3. **Store pages, checked daily:** `node src/collectors/filterbuy.js` and
+   `node src/collectors/discountfilters.js` read public size pages (allowed by each
+   site's robots.txt, one request every two seconds), then import with
+   `npm run import -- data/imports/<store>.csv --source <store>`. The daily workflow
+   does this automatically.
 
-Each import replaces `data/offers/<source>.json`. Put tracking links in the
-`affiliate_url` column; the site uses them in place of the plain store link.
+Each import replaces `data/offers/<source>.json`.
+
+### Affiliate links
+
+Once a program approves you, paste its deep-link template into
+`src/affiliates.js` (instructions are in the file). Every link to that store,
+including prices from the collectors, then goes through your tracking link. Feeds
+that already contain tracking links can use the `affiliate_url` column instead.
 
 ## What gets published
 
@@ -46,8 +54,9 @@ Size pages with no prices are marked `noindex` and left out of the sitemap.
 
 The site is hosted on GitHub Pages. `.github/workflows/deploy.yml` runs on every push to
 `main`, every morning at 11:17 UTC, and on demand (Actions tab → Run workflow). It runs the
-tests, refreshes Filterbuy prices, builds, commits the refreshed price data back, and
-publishes `dist/`. If the Filterbuy fetch fails, the previous prices are kept.
+tests, refreshes Filterbuy and Discount Filters prices, builds, commits the refreshed price
+data (and `data/history.json`, the daily lowest price per size) back, and publishes `dist/`.
+If a store's fetch fails, its previous prices are kept until they pass 72 hours.
 
 Home Depot and Walmart prices are not refreshed automatically; they drop off the site
 72 hours after they were collected, until their affiliate feeds are imported.

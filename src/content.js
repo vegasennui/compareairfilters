@@ -15,6 +15,7 @@ function article(path, crumb, title, description, html, opts) {
 }
 
 export function contentPages(opts) {
+  const stores = opts.stores?.length ? opts.stores : null;
   return {
     '/guides/merv-ratings/': article('/guides/merv-ratings/', 'MERV guide',
       'MERV Ratings Explained: Which Air Filter Rating Do You Need?',
@@ -35,6 +36,7 @@ export function contentPages(opts) {
 <p>Filtrete uses MPR (Microparticle Performance Rating) and The Home Depot uses FPR (Filter Performance Rating). Neither has an official conversion to MERV, so we list them in their own group instead of guessing. Many packs print a MERV rating as well; when they do, we use it.</p>
 <h2>Our suggestion</h2>
 <p>Start with MERV 8 unless you have pets, allergies or smoke nearby. Changing a cheap MERV 8 filter on time usually does more good than leaving an expensive MERV 13 in for too long.</p>
+<p>For live price differences between ratings, see <a href="/guides/merv-8-vs-11-vs-13/">MERV 8 vs 11 vs 13</a>.</p>
 <p><a class="btn" href="/sizes/">Compare prices by size</a></p>`, opts),
 
     '/guides/find-your-filter-size/': article('/guides/find-your-filter-size/', 'Find your size',
@@ -83,12 +85,14 @@ export function contentPages(opts) {
       'How CompareAirFilters collects, checks and ranks air filter prices.', `
 <h1>How we compare prices</h1>
 <ol>
-<li><b>We collect prices</b> from store product feeds supplied through affiliate networks, and from stores directly.</li>
+<li><b>We collect prices</b> from store product feeds supplied through affiliate networks, and from the public product pages of stores that allow it. We check prices every day.</li>
 <li><b>We read each listing</b> for its size, MERV (or MPR/FPR) rating and pack count.</li>
 <li><b>We calculate price per filter:</b> pack price plus shipping, where the store publishes shipping, divided by the number of filters.</li>
 <li><b>We rank cheapest first</b> within each size. Commission never changes the order.</li>
 </ol>
-<h2>What we leave out</h2>
+${stores ? `<h2>Stores we compare</h2>
+<p>Right now: ${stores.join(', ')}. We add stores as we confirm we can check their prices reliably.</p>
+` : ''}<h2>What we leave out</h2>
 <ul>
 <li>Prices not checked in the last 72 hours.</li>
 <li>Items listed as out of stock.</li>

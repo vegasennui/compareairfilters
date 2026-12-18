@@ -5,12 +5,9 @@
 //   node src/collectors/filterbuy.js && npm run import -- data/imports/filterbuy.csv --source filterbuy
 import { writeFileSync } from 'node:fs';
 import { SIZES } from '../lib/sizes.js';
+import { csvCell, fetchPage, pause } from './common.js';
 
 const PACKS = [4, 6, 12];
-const DELAY_MS = 2000;   // be polite: one page every two seconds
-const UA = 'Mozilla/5.0 (compatible; CompareAirFiltersBot/0.1; +https://compareairfilters.com/about/)';
-
-const csvCell = (v) => (/[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
 
 function extract(html) {
   // Next.js streams page data as JSON strings inside self.__next_f.push(...)
@@ -25,9 +22,9 @@ const header = ['id', 'retailer', 'brand', 'title', 'url', 'price', 'shipping', 
 const lines = [header.join(',')];
 for (const size of SIZES) {
   const url = `https://filterbuy.com/air-filters/${size}/`;
-  const res = await fetch(url, { headers: { 'user-agent': UA } });
-  if (!res.ok) { console.warn(`${size}: HTTP ${res.status}`); continue; }
-  const products = extract(await res.text()).filter((p) => p.size === size);
+  const html = await fetchPage(url);
+  if (!html) { console.warn(`${size}: page not available`); await pause(); continue; }
+  const products = extract(html).filter((p) => p.size === size);
   const checked = new Date().toISOString();
   for (const p of products) {
     for (const q of PACKS) {
@@ -38,7 +35,7 @@ for (const size of SIZES) {
     }
   }
   console.log(`${size}: ${products.length} ratings`);
-  await new Promise((r) => setTimeout(r, DELAY_MS));
+  await pause();
 }
 // Guard against a blocked request or a changed page layout wiping out good data.
 if (lines.length - 1 < 100) {

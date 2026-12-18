@@ -1,0 +1,78 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { recordDay, series, sparkline } from '../src/lib/history.js';
+import { changeMonths } from '../src/lib/sizes.js';
+import { storeComparison, mervPremiums } from '../src/insights.js';
+import { variantsOnProductPage, rowsFor } from '../src/collectors/discountfilters.js';
+
+const offer = (size, retailer, merv, perFilter) => ({
+  id: `${retailer}-${size}-${merv}-${perFilter}`, size, retailer,
+  rating: { system: 'MERV', value: merv }, perFilter, packCount: 6, shipping: 0,
+});
+
+test('history records the lowest price per rating group and drops old days', () => {
+  let h = recordDay({}, [offer('16x25x1', 'A', 8, 6), offer('16x25x1', 'B', 8, 5), offer('16x25x1', 'A', 13, 9)], '2026-12-17');
+  h = recordDay(h, [offer('16x25x1', 'A', 8, 5.5)], '2026-12-18');
+  assert.deepEqual(h['16x25x1']['2026-12-17'], { 'merv-8-10': 5, 'merv-13-plus': 9 });
+  assert.deepEqual(series(h, '16x25x1', 'merv-8-10', 90, '2026-12-18').map((p) => p.price), [5, 5.5]);
+  h = recordDay(h, [offer('16x25x1', 'A', 8, 5)], '2029-01-01');
+  assert.equal(Object.keys(h['16x25x1']).length, 1);
+});
+
+test('sparkline needs two points', () => {
+  assert.equal(sparkline([{ date: '2026-12-18', price: 5 }]), '');
+  assert.match(sparkline([{ date: 'a', price: 5 }, { date: 'b', price: 6 }]), /^<svg/);
+});
+
+test('change interval follows filter depth', () => {
+  assert.equal(changeMonths('16x25x1'), 3);
+  assert.equal(changeMonths('20x25x4'), 6);
+});
+
+test('store comparison counts the cheapest store per size', () => {
+  const offers = [
+    offer('16x25x1', 'A', 8, 5), offer('16x25x1', 'B', 8, 6),
+    offer('20x20x1', 'A', 8, 7), offer('20x20x1', 'B', 8, 4),
+    offer('20x25x1', 'A', 8, 4), offer('20x25x1', 'B', 8, 4.5),
+    offer('14x25x1', 'A', 8, 4), // only one store: not compared
+    offer('14x25x1', 'C', 8, 3), // C sells too few sizes to get a column
+  ];
+  const { stores, rows, wins } = storeComparison(offers);
+  assert.deepEqual(stores, ['A', 'B']);
+  assert.equal(rows.length, 3);
+  assert.deepEqual(wins, { A: 2, B: 1 });
+});
+
+test('MERV premium is the median ratio to MERV 8', () => {
+  const { p11, p13 } = mervPremiums([
+    offer('16x25x1', 'A', 8, 10), offer('16x25x1', 'A', 11, 12), offer('16x25x1', 'A', 13, 15),
+    offer('20x20x1', 'A', 8, 10), offer('20x20x1', 'A', 11, 14), offer('20x20x1', 'A', 13, 15),
+  ]);
+  assert.equal(Math.round(p11 * 100), 130);
+  assert.equal(Math.round(p13 * 100), 150);
+});
+
+test('Discount Filters variants become rows with their shipping rule', () => {
+  const v = (sku, qty, price, merv, dims = [16, 25, 1]) => JSON.stringify({
+    id: sku, sku, qty: String(qty), title: `Filter ${qty}-Pack`, url: `https:\\/\\/example.com\\/p${sku}\\/`,
+    display_price: price, merv: String(merv), dim_x: dims[0], dim_y: dims[1], dim_z: dims[2], available: true, mfg_name: 'AIRx',
+  });
+  const html = `<script>var x = [${v('1', 4, '49.95', 8)},${v('2', 12, '89.95', 8)},${v('3', 6, '20.00', 8, [20, 20, 1])}];</script>`;
+  const variants = variantsOnProductPage(html);
+  assert.equal(variants.length, 3);
+  const rows = rowsFor('16x25x1', variants, '2026-12-18T00:00:00Z');
+  assert.equal(rows.length, 2); // the 20x20x1 variant is another size
+  assert.equal(rows[0][6], '5.99'); // under $70 pays shipping
+  assert.equal(rows[1][6], '0'); // $70 and over ships free
+  assert.equal(rows[0][4], 'https://example.com/p1/');
+});
+
+test('store links use the affiliate template when one is set', async () => {
+  const { AFFILIATE_LINKS, storeLink } = await import('../src/affiliates.js');
+  const o = { retailer: 'Test Store', url: 'https://shop.example/a b/' };
+  assert.equal(storeLink(o), o.url);
+  AFFILIATE_LINKS['Test Store'] = 'https://track.example/c/1?u={url}';
+  assert.equal(storeLink(o), 'https://track.example/c/1?u=https%3A%2F%2Fshop.example%2Fa%20b%2F');
+  assert.equal(storeLink({ ...o, affiliate: true }), o.url);
+  delete AFFILIATE_LINKS['Test Store'];
+});
