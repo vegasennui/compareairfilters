@@ -1,7 +1,7 @@
 {
   "source": "homedepot",
   "format": "manual",
-  "importedAt": "2026-12-16T23:36:23.418Z",
+  "importedAt": "2026-12-18T06:28:59.542Z",
   "offers": [
     {
       "retailer": "Home Depot",
@@ -12,7 +12,7 @@
       "packCount": "1",
       "size": "16x25x1",
       "inStock": "true",
-      "checkedAt": "2026-12-16T23:36:22.196Z",
+      "checkedAt": "2026-12-18T06:28:45.183Z",
       "id": "Home Depot-315164978",
       "source": "manual:homedepot"
     },
@@ -25,7 +25,7 @@
       "packCount": "3",
       "size": "16x25x1",
       "inStock": "true",
-      "checkedAt": "2026-12-16T23:36:22.196Z",
+      "checkedAt": "2026-12-18T06:28:45.183Z",
       "id": "Home Depot-314671247",
       "source": "manual:homedepot"
     },
@@ -33,12 +33,12 @@
       "retailer": "Home Depot",
       "title": "HDX16 in. x 25 in. x 1 in. Standard Pleated Furnace Air Filter FPR 5, MERV 8 (12-Pack)",
       "url": "https://www.homedepot.com/p/HDX-16-in-x-25-in-x-1-in-Standard-Pleated-Furnace-Air-Filter-FPR-5-MERV-8-12-Pack-HDXCP5-011625/332831167",
-      "price": "69.97",
+      "price": "62.96",
       "shipping": "0",
       "packCount": "12",
       "size": "16x25x1",
       "inStock": "true",
-      "checkedAt": "2026-12-16T23:36:22.196Z",
+      "checkedAt": "2026-12-18T06:28:45.183Z",
       "id": "Home Depot-332831167",
       "source": "manual:homedepot"
     },
@@ -51,7 +51,7 @@
       "packCount": "1",
       "size": "16x25x1",
       "inStock": "true",
-      "checkedAt": "2026-12-16T23:36:22.196Z",
+      "checkedAt": "2026-12-18T06:28:45.183Z",
       "id": "Home Depot-314671403",
       "source": "manual:homedepot"
     },
@@ -59,12 +59,12 @@
       "retailer": "Home Depot",
       "title": "Simply16 in. x 25 in. x 1 in. MERV 11 FPR 7 Pleated Furnace Air Filter (6-Pack)",
       "url": "https://www.homedepot.com/p/Simply-16-in-x-25-in-x-1-in-MERV-11-FPR-7-Pleated-Furnace-Air-Filter-6-Pack-S-11-06-16251/337106315",
-      "price": "45.97",
+      "price": "41.37",
       "shipping": "0",
       "packCount": "6",
       "size": "16x25x1",
       "inStock": "true",
-      "checkedAt": "2026-12-16T23:36:22.196Z",
+      "checkedAt": "2026-12-18T06:28:45.183Z",
       "id": "Home Depot-337106315",
       "source": "manual:homedepot"
     },
@@ -77,7 +77,7 @@
       "packCount": "2",
       "size": "16x25x1",
       "inStock": "true",
-      "checkedAt": "2026-12-16T23:36:22.196Z",
+      "checkedAt": "2026-12-18T06:28:45.183Z",
       "id": "Home Depot-314671495",
       "source": "manual:homedepot"
     },
@@ -90,7 +90,7 @@
       "packCount": "1",
       "size": "16x25x1",
       "inStock": "true",
-      "checkedAt": "2026-12-16T23:36:22.196Z",
+      "checkedAt": "2026-12-18T06:28:45.183Z",
       "id": "Home Depot-315964923",
       "source": "manual:homedepot"
     },
@@ -103,7 +103,7 @@
       "packCount": "1",
       "size": "20x20x1",
       "inStock": "true",
-      "checkedAt": "2026-12-16T23:36:22.196Z",
+      "checkedAt": "2026-12-18T06:28:45.183Z",
       "id": "Home Depot-315164974",
       "source": "manual:homedepot"
     },
@@ -116,7 +116,7 @@
       "packCount": "3",
       "size": "20x20x1",
       "inStock": "true",
-      "checkedAt": "2026-12-16T23:36:22.196Z",
+      "checkedAt": "2026-12-18T06:28:45.183Z",
       "id": "Home Depot-314671372",
       "source": "manual:homedepot"
     },
@@ -129,7 +129,7 @@
       "packCount": "6",
       "size": "20x20x1",
       "inStock": "true",
-      "checkedAt": "2026-12-16T23:36:22.196Z",
+      "checkedAt": "2026-12-18T06:28:45.183Z",
       "id": "Home Depot-342884656",
       "source": "manual:homedepot"
     },
@@ -137,12 +137,12 @@
       "retailer": "Home Depot",
       "title": "HDX20 in. x 20 in. x 1 in. Standard Pleated Furnace Air Filter FPR 5, MERV 8 (12-Pack)",
       "url": "https://www.homedepot.com/p/HDX-20-in-x-20-in-x-1-in-Standard-Pleated-Furnace-Air-Filter-FPR-5-MERV-8-12-Pack-HDXCP5-012020/332831164",
-      "price": "69.97",
+      "price": "62.96",
       "shipping": "0",
       "packCount": "12",
       "size": "20x20x1",
       "inStock": "true",
-      "checkedAt": "2026-12-16T23:36:22.196Z",
+      "checkedAt": "2026-12-18T06:28:45.183Z",
       "id": "Home Depot-332831164",
       "source": "manual:homedepot"
     },
@@ -155,7 +155,7 @@
       "packCount": "1",
       "size": "20x20x1",
       "inStock": "true",
-      "checkedAt": "2026-12-16T23:36:22.196Z",
+      "checkedAt": "2026-12-18T06:28:45.183Z",
       "id": "Home Depot-314671393",
       "source": "manual:homedepot"
     },
@@ -181,7 +181,7 @@
       "packCount": "2",
       "size": "20x20x1",
       "inStock": "true",
-      "checkedAt": "2026-12-16T23:36:22.196Z",
+      "checkedAt": "2026-12-18T06:28:45.183Z",
       "id": "Home Depot-314671405",
       "source": "manual:homedepot"
     },
@@ -194,7 +194,7 @@
       "packCount": "1",
       "size": "20x25x1",
       "inStock": "true",
-      "checkedAt": "2026-12-16T23:36:22.196Z",
+      "checkedAt": "2026-12-18T06:28:45.183Z",
       "id": "Home Depot-315164975",
       "source": "manual:homedepot"
     },
@@ -207,7 +207,7 @@
       "packCount": "3",
       "size": "20x25x1",
       "inStock": "true",
-      "checkedAt": "2026-12-16T23:36:22.196Z",
+      "checkedAt": "2026-12-18T06:28:45.183Z",
       "id": "Home Depot-314671256",
       "source": "manual:homedepot"
     },
@@ -215,12 +215,12 @@
       "retailer": "Home Depot",
       "title": "HDX20 in. x 25 in. x 1 in. Standard Pleated Furnace Air Filter FPR 5, MERV 8 (12-Pack)",
       "url": "https://www.homedepot.com/p/HDX-20-in-x-25-in-x-1-in-Standard-Pleated-Furnace-Air-Filter-FPR-5-MERV-8-12-Pack-HDXCP5-012025/332831186",
-      "price": "72.97",
+      "price": "65.67",
       "shipping": "0",
       "packCount": "12",
       "size": "20x25x1",
       "inStock": "true",
-      "checkedAt": "2026-12-16T23:36:22.196Z",
+      "checkedAt": "2026-12-18T06:28:45.183Z",
       "id": "Home Depot-332831186",
       "source": "manual:homedepot"
     },
@@ -233,7 +233,7 @@
       "packCount": "1",
       "size": "20x25x1",
       "inStock": "true",
-      "checkedAt": "2026-12-16T23:36:22.196Z",
+      "checkedAt": "2026-12-18T06:28:45.183Z",
       "id": "Home Depot-314671401",
       "source": "manual:homedepot"
     },
@@ -259,7 +259,7 @@
       "packCount": "2",
       "size": "20x25x1",
       "inStock": "true",
-      "checkedAt": "2026-12-16T23:36:22.196Z",
+      "checkedAt": "2026-12-18T06:28:45.183Z",
       "id": "Home Depot-314671395",
       "source": "manual:homedepot"
     },
@@ -272,7 +272,7 @@
       "packCount": "1",
       "size": "20x25x1",
       "inStock": "true",
-      "checkedAt": "2026-12-16T23:36:22.196Z",
+      "checkedAt": "2026-12-18T06:28:45.183Z",
       "id": "Home Depot-315964960",
       "source": "manual:homedepot"
     },
@@ -285,7 +285,7 @@
       "packCount": "1",
       "size": "16x20x1",
       "inStock": "true",
-      "checkedAt": "2026-12-16T23:36:22.196Z",
+      "checkedAt": "2026-12-18T06:28:45.183Z",
       "id": "Home Depot-315164976",
       "source": "manual:homedepot"
     },
@@ -298,7 +298,7 @@
       "packCount": "3",
       "size": "16x20x1",
       "inStock": "true",
-      "checkedAt": "2026-12-16T23:36:22.196Z",
+      "checkedAt": "2026-12-18T06:28:45.183Z",
       "id": "Home Depot-314671497",
       "source": "manual:homedepot"
     },
@@ -311,7 +311,7 @@
       "packCount": "6",
       "size": "16x20x1",
       "inStock": "true",
-      "checkedAt": "2026-12-16T23:36:22.196Z",
+      "checkedAt": "2026-12-18T06:28:45.183Z",
       "id": "Home Depot-342884685",
       "source": "manual:homedepot"
     },
@@ -319,12 +319,12 @@
       "retailer": "Home Depot",
       "title": "HDX16 in. x 20 in. x 1 in. Standard Pleated Furnace Air Filter FPR 5, MERV 8 (12-Pack)",
       "url": "https://www.homedepot.com/p/HDX-16-in-x-20-in-x-1-in-Standard-Pleated-Furnace-Air-Filter-FPR-5-MERV-8-12-Pack-HDXCP5-011620/332831178",
-      "price": "69.97",
+      "price": "62.97",
       "shipping": "0",
       "packCount": "12",
       "size": "16x20x1",
       "inStock": "true",
-      "checkedAt": "2026-12-16T23:36:22.196Z",
+      "checkedAt": "2026-12-18T06:28:45.183Z",
       "id": "Home Depot-332831178",
       "source": "manual:homedepot"
     },
@@ -337,7 +337,7 @@
       "packCount": "1",
       "size": "16x20x1",
       "inStock": "true",
-      "checkedAt": "2026-12-16T23:36:22.196Z",
+      "checkedAt": "2026-12-18T06:28:45.183Z",
       "id": "Home Depot-314671380",
       "source": "manual:homedepot"
     },
@@ -363,7 +363,7 @@
       "packCount": "2",
       "size": "16x20x1",
       "inStock": "true",
-      "checkedAt": "2026-12-16T23:36:22.196Z",
+      "checkedAt": "2026-12-18T06:28:45.183Z",
       "id": "Home Depot-314671251",
       "source": "manual:homedepot"
     }

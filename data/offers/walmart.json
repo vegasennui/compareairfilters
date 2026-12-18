@@ -1,7 +1,7 @@
 {
   "source": "walmart",
   "format": "manual",
-  "importedAt": "2026-12-16T23:36:24.017Z",
+  "importedAt": "2026-12-18T06:28:59.610Z",
   "offers": [
     {
       "retailer": "Walmart",
@@ -24,7 +24,7 @@
       "packCount": "12",
       "size": "16x25x1",
       "inStock": "true",
-      "checkedAt": "2026-12-16T23:36:22.196Z",
+      "checkedAt": "2026-12-18T06:28:45.183Z",
       "id": "Walmart-38446215",
       "source": "manual:walmart"
     },
@@ -37,7 +37,7 @@
       "packCount": "12",
       "size": "16x25x1",
       "inStock": "true",
-      "checkedAt": "2026-12-16T23:36:22.196Z",
+      "checkedAt": "2026-12-18T06:28:45.183Z",
       "id": "Walmart-170100183",
       "source": "manual:walmart"
     },
@@ -63,7 +63,7 @@
       "packCount": "6",
       "size": "16x25x1",
       "inStock": "true",
-      "checkedAt": "2026-12-16T23:36:22.196Z",
+      "checkedAt": "2026-12-18T06:28:45.183Z",
       "id": "Walmart-830694052",
       "source": "manual:walmart"
     },
@@ -76,7 +76,7 @@
       "packCount": "6",
       "size": "16x25x1",
       "inStock": "true",
-      "checkedAt": "2026-12-16T23:36:22.196Z",
+      "checkedAt": "2026-12-18T06:28:45.183Z",
       "id": "Walmart-1592756357",
       "source": "manual:walmart"
     },
@@ -89,7 +89,7 @@
       "packCount": "4",
       "size": "16x25x1",
       "inStock": "true",
-      "checkedAt": "2026-12-16T23:36:22.196Z",
+      "checkedAt": "2026-12-18T06:28:45.183Z",
       "id": "Walmart-123939683",
       "source": "manual:walmart"
     },
@@ -102,7 +102,7 @@
       "packCount": "24",
       "size": "20x20x1",
       "inStock": "true",
-      "checkedAt": "2026-12-16T23:36:22.196Z",
+      "checkedAt": "2026-12-18T06:28:45.183Z",
       "id": "Walmart-5467393369",
       "source": "manual:walmart"
     },
@@ -115,7 +115,7 @@
       "packCount": "6",
       "size": "20x20x1",
       "inStock": "true",
-      "checkedAt": "2026-12-16T23:36:22.196Z",
+      "checkedAt": "2026-12-18T06:28:45.183Z",
       "id": "Walmart-216805489",
       "source": "manual:walmart"
     },
@@ -128,7 +128,7 @@
       "packCount": "8",
       "size": "20x20x1",
       "inStock": "true",
-      "checkedAt": "2026-12-16T23:36:22.196Z",
+      "checkedAt": "2026-12-18T06:28:45.183Z",
       "id": "Walmart-5467932101",
       "source": "manual:walmart"
     },
@@ -141,7 +141,7 @@
       "packCount": "4",
       "size": "20x20x1",
       "inStock": "true",
-      "checkedAt": "2026-12-16T23:36:22.196Z",
+      "checkedAt": "2026-12-18T06:28:45.183Z",
       "id": "Walmart-238630865",
       "source": "manual:walmart"
     },
@@ -180,7 +180,7 @@
       "packCount": "4",
       "size": "20x20x1",
       "inStock": "true",
-      "checkedAt": "2026-12-16T23:36:22.196Z",
+      "checkedAt": "2026-12-18T06:28:45.183Z",
       "id": "Walmart-540028924",
       "source": "manual:walmart"
     },
@@ -206,7 +206,7 @@
       "packCount": "12",
       "size": "20x25x1",
       "inStock": "true",
-      "checkedAt": "2026-12-16T23:36:22.196Z",
+      "checkedAt": "2026-12-18T06:28:45.183Z",
       "id": "Walmart-21236772722",
       "source": "manual:walmart"
     },
@@ -219,7 +219,7 @@
       "packCount": "12",
       "size": "20x25x1",
       "inStock": "true",
-      "checkedAt": "2026-12-16T23:36:22.196Z",
+      "checkedAt": "2026-12-18T06:28:45.183Z",
       "id": "Walmart-5611357832",
       "source": "manual:walmart"
     },
@@ -232,7 +232,7 @@
       "packCount": "6",
       "size": "20x25x1",
       "inStock": "true",
-      "checkedAt": "2026-12-16T23:36:22.196Z",
+      "checkedAt": "2026-12-18T06:28:45.183Z",
       "id": "Walmart-10320610104",
       "source": "manual:walmart"
     },
@@ -258,7 +258,7 @@
       "packCount": "4",
       "size": "20x25x1",
       "inStock": "true",
-      "checkedAt": "2026-12-16T23:36:22.196Z",
+      "checkedAt": "2026-12-18T06:28:45.183Z",
       "id": "Walmart-359140982",
       "source": "manual:walmart"
     },
@@ -297,7 +297,7 @@
       "packCount": "6",
       "size": "16x20x1",
       "inStock": "true",
-      "checkedAt": "2026-12-16T23:36:22.196Z",
+      "checkedAt": "2026-12-18T06:28:45.183Z",
       "id": "Walmart-276777224",
       "source": "manual:walmart"
     },
@@ -310,7 +310,7 @@
       "packCount": "6",
       "size": "16x20x1",
       "inStock": "true",
-      "checkedAt": "2026-12-16T23:36:22.196Z",
+      "checkedAt": "2026-12-18T06:28:45.183Z",
       "id": "Walmart-15417300880",
       "source": "manual:walmart"
     },
@@ -323,7 +323,7 @@
       "packCount": "6",
       "size": "16x20x1",
       "inStock": "true",
-      "checkedAt": "2026-12-16T23:36:22.196Z",
+      "checkedAt": "2026-12-18T06:28:45.183Z",
       "id": "Walmart-5474287139",
       "source": "manual:walmart"
     },
