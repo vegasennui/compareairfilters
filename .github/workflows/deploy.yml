@@ -31,6 +31,7 @@ jobs:
 
       - name: Collect Filterbuy prices
         id: filterbuy
+        if: github.event_name != 'push'   # code pushes rebuild from saved prices
         continue-on-error: true   # a failed fetch keeps yesterday's prices
         run: node src/collectors/filterbuy.js
 
@@ -40,6 +41,7 @@ jobs:
 
       - name: Collect Discount Filters prices
         id: discountfilters
+        if: github.event_name != 'push'   # code pushes rebuild from saved prices
         continue-on-error: true
         run: node src/collectors/discountfilters.js
 
@@ -49,6 +51,7 @@ jobs:
 
       - name: Collect Nordic Pure prices
         id: nordicpure
+        if: github.event_name != 'push'   # code pushes rebuild from saved prices
         continue-on-error: true
         run: node src/collectors/nordicpure.js
 
