@@ -29,7 +29,7 @@ FlexOffers. Amazon Associates can wait: new accounts must make 3 sales in 180 da
 
 **Site / property name:** CompareAirFilters
 
-**Contact email:** hello@compareairfilters.com (forwards to your inbox through ImprovMX)
+**Contact email:** hello@compareairfilters.com (an alias that arrives in sales@packassure.com)
 
 **Category:** Home & Garden → Home Improvement (HVAC / air filters)
 
