@@ -76,3 +76,16 @@ test('store links use the affiliate template when one is set', async () => {
   assert.equal(storeLink({ ...o, affiliate: true }), o.url);
   delete AFFILIATE_LINKS['Test Store'];
 });
+
+test('Nordic Pure keeps plain pleated MERV 8–13 in 4, 6 and 12 packs', async () => {
+  const { wantedVariations, pickVariants } = await import('../src/collectors/nordicpure.js');
+  const parent = { variations: [
+    [1, 'merv-8', 6], [2, 'merv-8-carbon', 6], [3, 'merv-13', 12], [4, 'merv-16', 6], [5, 'merv-11', 24], [6, 'merv-11', 4],
+  ].map(([id, merv, pack]) => ({ id, attributes: [{ name: 'MERV', value: merv }, { name: 'Number Per Box (M)', value: String(pack) }] })) };
+  const wanted = wantedVariations(parent);
+  assert.deepEqual([...wanted.keys()], [1, 3, 6]);
+  const priced = (id, cents, stock = true) => ({ id, permalink: `https://shop.example/${id}`, is_in_stock: stock, is_purchasable: true, prices: { price: String(cents), currency_minor_unit: 2 } });
+  const picked = pickVariants(wanted, [priced(3, 12999), priced(1, 4599), priced(6, 3999, false), priced(2, 100)]);
+  assert.deepEqual(picked.map((p) => [p.id, p.merv, p.pack, p.price, p.inStock]),
+    [[1, 8, 6, 45.99, true], [6, 11, 4, 39.99, false], [3, 13, 12, 129.99, true]]);
+});

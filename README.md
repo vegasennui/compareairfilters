@@ -24,9 +24,10 @@ Formats: `manual`, `impact`, `cj`, `awin`. The network column mappings in
    you, then for example
    `npm run import -- filterbuy.csv --format impact --source filterbuy --retailer Filterbuy`.
 
-3. **Store pages, checked daily:** `node src/collectors/filterbuy.js` and
-   `node src/collectors/discountfilters.js` read public size pages (allowed by each
-   site's robots.txt, one request every two seconds), then import with
+3. **Store pages, checked daily:** `node src/collectors/filterbuy.js`,
+   `node src/collectors/discountfilters.js` and `node src/collectors/nordicpure.js`
+   read public size pages or store data (allowed by each site's robots.txt, one
+   request every two seconds), then import with
    `npm run import -- data/imports/<store>.csv --source <store>`. The daily workflow
    does this automatically.
 
@@ -54,7 +55,7 @@ Size pages with no prices are marked `noindex` and left out of the sitemap.
 
 The site is hosted on GitHub Pages. `.github/workflows/deploy.yml` runs on every push to
 `main`, every morning at 11:17 UTC, and on demand (Actions tab → Run workflow). It runs the
-tests, refreshes Filterbuy and Discount Filters prices, builds, commits the refreshed price
+tests, refreshes Filterbuy, Discount Filters and Nordic Pure prices, builds, commits the refreshed price
 data (and `data/history.json`, the daily lowest price per size) back, and publishes `dist/`.
 If a store's fetch fails, its previous prices are kept until they pass 72 hours.
 

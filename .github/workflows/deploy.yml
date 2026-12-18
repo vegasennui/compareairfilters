@@ -47,6 +47,15 @@ jobs:
         if: steps.discountfilters.outcome == 'success'
         run: npm run import -- data/imports/discountfilters.csv --source discountfilters
 
+      - name: Collect Nordic Pure prices
+        id: nordicpure
+        continue-on-error: true
+        run: node src/collectors/nordicpure.js
+
+      - name: Import Nordic Pure prices
+        if: steps.nordicpure.outcome == 'success'
+        run: npm run import -- data/imports/nordicpure.csv --source nordicpure
+
       - name: Build site
         run: npm run build
 
