@@ -8,4 +8,7 @@ export const SITE = {
   // Set to true only once you are accepted into Amazon Associates; the
   // disclosure page then adds the statement Amazon requires.
   amazonAssociate: false,
+  // Impact (Filterbuy, Home Depot, Walmart) site-ownership check; goes in the
+  // homepage <head>. Keep it while the Impact account exists.
+  impactVerification: '4df028c1-b873-4f9b-bc7c-385bfe857477',
 };

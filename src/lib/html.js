@@ -24,6 +24,7 @@ export function page({ path, title, description, body, sample = false, noindex =
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${canonical}">
 ${noindex || sample ? '<meta name="robots" content="noindex">' : ''}
+${path === '/' ? `<meta name='impact-site-verification' value='${SITE.impactVerification}'>` : ''}
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${canonical}">
