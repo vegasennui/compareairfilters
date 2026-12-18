@@ -72,15 +72,17 @@ showing stale prices.
 The site is live at https://compareairfilters.com with HTTPS enforced. These steps need
 the owner's own accounts, so they are not automated:
 
-- **Email:** `hello@compareairfilters.com` (in `src/site.js`) needs forwarding to a real
-  inbox: GoDaddy's free forwarding if the plan includes it, or an ImprovMX account (then
-  add its MX and TXT records in GoDaddy DNS).
+- **Email:** `hello@compareairfilters.com` (in `src/site.js`) forwards through ImprovMX.
+  The DNS is done (MX `mx1.improvmx.com` 10 and `mx2.improvmx.com` 20, TXT
+  `v=spf1 include:spf.improvmx.com ~all`). Still needed: create the free ImprovMX account,
+  add compareairfilters.com, and forward to your inbox.
 - **Google Search Console:** add a Domain property for compareairfilters.com, verify it
   with the TXT record Google gives you (GoDaddy DNS), then submit `/sitemap.xml`.
   Bing already gets every deploy through IndexNow; Bing Webmaster Tools can import the
   Search Console property.
-- **Affiliate programs:** apply to Filterbuy, Home Depot and Walmart (Impact), Discount
-  Filters and Nordic Pure; then paste each deep-link template into `src/affiliates.js`.
+- **Affiliate programs:** Filterbuy, Home Depot and Walmart (Impact), Nordic Pure (Awin),
+  Discount Filters (Rakuten Advertising or FlexOffers). Answers ready to paste are in
+  `docs/affiliate-applications.md`. Then paste each deep-link template into `src/affiliates.js`.
   Set `amazonAssociate: true` in `src/site.js` only once Amazon accepts the site.
 - **Analytics (optional):** a privacy-friendly service such as Plausible or GoatCounter;
   add its script tag in `src/lib/html.js` and mention it on the privacy page.
