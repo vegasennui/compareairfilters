@@ -10,16 +10,17 @@
 //   'Filterbuy': 'https://filterbuy.sjv.io/c/1234567/890123/45678?u={url}',
 //
 // Awin: publisher id 3192389. Applied Dec 17, 2026; uncomment a line only
-// once that store approves you (advertiser ids: Nordic Pure 88957,
-// Filter King 125512, Aerostar 60685, Filters Delivered 89147,
+// once that store approves you. Nordic Pure (88957) approved Dec 18, 2026.
+// Still pending (advertiser ids: Filter King 125512, Aerostar 60685, Filters Delivered 89147,
 // DiscountFilterStore 126373, FiltersFast 73760):
-//   'Nordic Pure': 'https://www.awin1.com/cread.php?awinmid=88957&awinaffid=3192389&ued={url}',
+//   'STORE': 'https://www.awin1.com/cread.php?awinmid=ADVERTISER&awinaffid=3192389&ued={url}',
 //
 // Rakuten Advertising (Discount Filters): use your site id and the advertiser id:
 //   'Discount Filters': 'https://click.linksynergy.com/deeplink?id=SITEID&mid=ADVERTISER&murl={url}',
 //
 // Leave a store out to link to it directly.
 export const AFFILIATE_LINKS = {
+  'Nordic Pure': 'https://www.awin1.com/cread.php?awinmid=88957&awinaffid=3192389&ued={url}',
 };
 
 export function storeLink(offer) {

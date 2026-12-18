@@ -13,7 +13,8 @@ site is below.
   (/earn-with-filterbuy, /partner) were gone on this date, so its program may
   have closed.
 - **Awin:** approved, publisher ID 3192389. Profile complete (logo from
-  `design/logo-400.png`). Applied to six filter stores, all pending:
+  `design/logo-400.png`). Applied to six filter stores. Nordic Pure approved
+  December 18, 2026 and its links are live; the other five are pending:
 
   | Store | Awin ID | Commission | Cookie | Product feed | Payment record |
   |---|---|---|---|---|---|
