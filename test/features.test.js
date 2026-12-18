@@ -93,6 +93,14 @@ test('Nordic Pure keeps plain pleated MERV 8–13 in 4, 6 and 12 packs', async (
     [[1, 8, 6, 45.99, true], [6, 11, 4, 39.99, false], [3, 13, 12, 129.99, true]]);
 });
 
+test('Nordic Pure sizes listed twice are read from both listings', async () => {
+  const { parentsFor, dropRepeats } = await import('../src/collectors/nordicpure.js');
+  const products = ['20x25x1-air-filter', '20x25x1-air-filter-2', '120x25x1-air-filter-2', '20x25x1-air-filter-25'].map((slug) => ({ slug }));
+  assert.deepEqual(parentsFor('20x25x1', products).map((p) => p.slug), ['20x25x1-air-filter', '20x25x1-air-filter-2']);
+  const v = (id, merv, pack, price, inStock = true) => ({ id, merv, pack, price, inStock });
+  assert.deepEqual(dropRepeats([v(1, 8, 6, 50), v(2, 8, 6, 45), v(3, 8, 12, 70, false), v(4, 8, 12, 90)]).map((o) => o.id), [2, 4]);
+});
+
 test('depth comparison pairs face sizes and costs each per month', async () => {
   const { depthComparison } = await import('../src/insights.js');
   const o = (size, price, pack) => ({ id: `${size}-${price}`, retailer: 'A', size, rating: { system: 'MERV', value: 8 }, price, shipping: 0, packCount: pack, perFilter: price / pack, inStock: true });

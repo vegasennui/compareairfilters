@@ -46,14 +46,30 @@ export function pickVariants(wanted, priced) {
   return out.sort((a, b) => a.merv - b.merv || a.pack - b.pack);
 }
 
+// The store lists some sizes twice: "20x25x1-air-filter" holds only special
+// media, and the ordinary pleated filters are at "20x25x1-air-filter-2".
+export const slugsFor = (size) => [`${size}-air-filter`, `${size}-air-filter-2`];
+export const parentsFor = (size, products) => products.filter((p) => slugsFor(size).includes(p.slug));
+
+// If both listings sell the same rating and pack, keep the cheaper one.
+export function dropRepeats(picked) {
+  const best = new Map();
+  for (const v of picked) {
+    const key = `${v.merv}/${v.pack}`;
+    const have = best.get(key);
+    if (!have || (v.inStock && !have.inStock) || (v.inStock === have.inStock && v.price < have.price)) best.set(key, v);
+  }
+  return [...best.values()];
+}
+
 const header = ['id', 'retailer', 'brand', 'title', 'url', 'price', 'shipping', 'pack_count', 'size', 'merv', 'in_stock', 'checked_at'];
 
 async function main() {
   const lines = [header.join(',')];
-  // One request finds every size's product; slugs look like "16x25x1-air-filter".
+  // One request finds every size's product; slugs look like "16x25x1-air-filter" (see slugsFor).
   const parents = [];
   for (let i = 0; i < SIZES.length; i += 25) {
-    const slugs = SIZES.slice(i, i + 25).map((s) => `${s}-air-filter`).join(',');
+    const slugs = SIZES.slice(i, i + 25).flatMap(slugsFor).join(',');
     parents.push(...((await getJson(`${API}?slug=${slugs}&per_page=100`)) ?? []));
   }
   if (!parents.length) {
@@ -61,13 +77,13 @@ async function main() {
     process.exit(1);
   }
   for (const size of SIZES) {
-    const parent = parents.find((p) => p.slug === `${size}-air-filter`);
-    if (!parent) { console.log(`${size}: not sold`); continue; }
-    const wanted = wantedVariations(parent);
+    const own = parentsFor(size, parents);
+    if (!own.length) { console.log(`${size}: not sold`); continue; }
+    const wanted = new Map(own.flatMap((p) => [...wantedVariations(p)]));
     if (!wanted.size) { console.log(`${size}: no plain pleated packs`); continue; }
     const priced = (await getJson(`${API}?type=variation&include=${[...wanted.keys()].join(',')}&per_page=100`)) ?? [];
     const checked = new Date().toISOString();
-    const picked = pickVariants(wanted, priced);
+    const picked = dropRepeats(pickVariants(wanted, priced));
     for (const v of picked) {
       lines.push([`nordicpure-${v.id}`, 'Nordic Pure', 'Nordic Pure', `${size} Nordic Pure Pleated Air Filter, MERV ${v.merv}, ${v.pack}-Pack`,
         v.url, v.price.toFixed(2), '0', v.pack, size, v.merv, v.inStock, checked].map(csvCell).join(','));
