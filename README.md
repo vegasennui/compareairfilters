@@ -44,8 +44,13 @@ Size pages with no prices are marked `noindex` and left out of the sitemap.
 
 ## Deploying
 
-Any static host works (Vercel, Cloudflare Pages, Netlify): build command
-`npm run build`, output folder `dist`.
+The site is hosted on GitHub Pages. `.github/workflows/deploy.yml` runs on every push to
+`main`, every morning at 11:17 UTC, and on demand (Actions tab → Run workflow). It runs the
+tests, refreshes Filterbuy prices, builds, commits the refreshed price data back, and
+publishes `dist/`. If the Filterbuy fetch fails, the previous prices are kept.
+
+Home Depot and Walmart prices are not refreshed automatically; they drop off the site
+72 hours after they were collected, until their affiliate feeds are imported.
 
 **Rebuild at least daily**, after refreshing feeds. Prices older than 72 hours are also
 hidden in the browser as a safety net, so a missed rebuild empties pages rather than
