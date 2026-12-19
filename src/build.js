@@ -13,6 +13,12 @@ import { homePage, sizesIndexPage, sizePage } from './pages.js';
 import { contentPages } from './content.js';
 import { storesPage, mervComparisonPage, fiberglassPage, depthPage } from './insights.js';
 import { recordDay } from './lib/history.js';
+import { createHash } from 'node:crypto';
+import { sizeSvg, directionSvg } from './lib/drawing.js';
+import {
+  MERV_HUBS, mervHubPage, STORE_PAIRS, pairPath, storeVsPage, COST_PATH, costPage, pricesCsv,
+  CHART_PATH, sizeChartPage, SCALES_PATH, scalesPage, DIRECTION_PATH, directionPage,
+} from './landing.js';
 
 const sample = process.argv.includes('--sample');
 const acceptChanges = process.argv.includes('--accept-price-changes');
@@ -43,6 +49,12 @@ pages.set('/cheapest-air-filter-store/', storesPage(published, opts));
 pages.set('/guides/merv-8-vs-11-vs-13/', mervComparisonPage(published, opts));
 pages.set('/guides/fiberglass-vs-pleated/', fiberglassPage(published, opts));
 pages.set('/guides/1-inch-vs-4-inch-air-filter/', depthPage(published, opts));
+for (const [merv, hub] of Object.entries(MERV_HUBS)) pages.set(hub.path, mervHubPage(Number(merv), published, opts));
+for (const [a, b] of STORE_PAIRS) pages.set(pairPath(a, b), storeVsPage(a, b, published, opts));
+pages.set(COST_PATH, costPage(published, opts));
+pages.set(CHART_PATH, sizeChartPage(published, opts));
+pages.set(SCALES_PATH, scalesPage(opts));
+pages.set(DIRECTION_PATH, directionPage(opts));
 
 for (const [path, html] of pages) {
   const file = join(OUT, path, 'index.html');
@@ -55,11 +67,28 @@ writeFileSync(join(OUT, '404.html'), page({
   body: '<div class="wrap section"><h1>Page not found</h1><p><a href="/sizes/">Browse all filter sizes</a></p></div>',
 }));
 
+const put = (path, text) => { const file = join(OUT, path); mkdirSync(dirname(file), { recursive: true }); writeFileSync(file, text); };
+for (const s of SIZES) put(`img/${s}-air-filter-size.svg`, sizeSvg(s));
+put('img/air-filter-direction.svg', directionSvg());
+if (!sample) put('data/air-filter-prices.csv', pricesCsv(published, today));
+
+// The sitemap's dates must be honest or search engines ignore them, so a page's date
+// moves only when its content does ("checked 3 h ago" times don't count).
+const MODIFIED = 'data/lastmod.json';
+const seen = existsSync(MODIFIED) ? JSON.parse(readFileSync(MODIFIED, 'utf8')) : {};
+const modified = {};
+for (const [path, html] of pages) {
+  const main = html.slice(html.indexOf('<title>'), html.indexOf('</main>')).replace(/<time[^>]*>.*?<\/time>/g, '').replace(/ data-checked="[^"]*"/g, '').replace(/"dateModified":"[^"]*"/g, '');
+  const hash = createHash('sha256').update(main).digest('hex').slice(0, 16);
+  modified[path] = seen[path]?.hash === hash ? seen[path] : { hash, date: today };
+}
+if (!sample) writeFileSync(MODIFIED, JSON.stringify(modified, null, 1));
+
 // Only pages with real prices go in the sitemap; empty size pages are noindex.
 const indexable = [...pages.keys()].filter((p) => !pages.get(p).includes('<meta name="robots" content="noindex">'));
 writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${sample ? '' : indexable.map((p) => `<url><loc>${SITE.url}${p}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
+${sample ? '' : indexable.map((p) => `<url><loc>${SITE.url}${p}</loc><lastmod>${modified[p].date}</lastmod></url>`).join('\n')}
 </urlset>
 `);
 writeFileSync(join(OUT, 'robots.txt'), sample

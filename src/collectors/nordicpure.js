@@ -4,13 +4,14 @@
 //
 //   node src/collectors/nordicpure.js && npm run import -- data/imports/nordicpure.csv --source nordicpure
 import { writeFileSync } from 'node:fs';
-import { SIZES } from '../lib/sizes.js';
+import { SIZES, MEDIA } from '../lib/sizes.js';
 import { csvCell, fetchPage, pause } from './common.js';
 
 const API = 'https://www.nordicpure.com/wp-json/wc/store/v1/products';
 // Same ratings and packs we show for other stores, so the tables stay readable.
 const MERVS = [8, 10, 11, 12, 13];
 const PACKS = [4, 6, 12];
+const MEDIA_PACKS = [1, 2, 4]; // 5-inch filters come in small boxes
 
 async function getJson(url) {
   const text = await fetchPage(url);
@@ -24,12 +25,12 @@ const attr = (v, name) => v.attributes?.find((a) => a.name.startsWith(name))?.va
 
 // The parent product lists each variation's MERV and pack as slugs. Keep plain
 // pleated ones ("merv-8", not "merv-8-carbon" or "merv-8-tru-mini-pleat").
-export function wantedVariations(parent) {
+export function wantedVariations(parent, packs = PACKS) {
   const out = new Map();
   for (const v of parent.variations ?? []) {
     const m = String(attr(v, 'MERV') ?? '').match(/^merv-(\d+)$/);
     const pack = Number(attr(v, 'Number Per Box'));
-    if (m && MERVS.includes(Number(m[1])) && PACKS.includes(pack)) out.set(v.id, { merv: Number(m[1]), pack });
+    if (m && MERVS.includes(Number(m[1])) && packs.includes(pack)) out.set(v.id, { merv: Number(m[1]), pack });
   }
   return out;
 }
@@ -79,13 +80,13 @@ async function main() {
   for (const size of SIZES) {
     const own = parentsFor(size, parents);
     if (!own.length) { console.log(`${size}: not sold`); continue; }
-    const wanted = new Map(own.flatMap((p) => [...wantedVariations(p)]));
+    const wanted = new Map(own.flatMap((p) => [...wantedVariations(p, MEDIA[size] ? MEDIA_PACKS : PACKS)]));
     if (!wanted.size) { console.log(`${size}: no plain pleated packs`); continue; }
     const priced = (await getJson(`${API}?type=variation&include=${[...wanted.keys()].join(',')}&per_page=100`)) ?? [];
     const checked = new Date().toISOString();
     const picked = dropRepeats(pickVariants(wanted, priced));
     for (const v of picked) {
-      lines.push([`nordicpure-${v.id}`, 'Nordic Pure', 'Nordic Pure', `${size} Nordic Pure Pleated Air Filter, MERV ${v.merv}, ${v.pack}-Pack`,
+      lines.push([`nordicpure-${v.id}`, 'Nordic Pure', 'Nordic Pure', `${size} Nordic Pure Pleated Air Filter${MEDIA[size] ? ` (${MEDIA[size].actual.split(' x ')[2]} in. deep)` : ''}, MERV ${v.merv}, ${v.pack}-Pack`,
         v.url, v.price.toFixed(2), '0', v.pack, size, v.merv, v.inStock, checked].map(csvCell).join(','));
     }
     console.log(`${size}: ${picked.length} offers`);

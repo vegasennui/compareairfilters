@@ -6,7 +6,7 @@
 //
 //   node src/collectors/discountfilters.js && npm run import -- data/imports/discountfilters.csv --source discountfilters
 import { writeFileSync } from 'node:fs';
-import { SIZES, normaliseSize } from '../lib/sizes.js';
+import { SIZES, MEDIA, normaliseSize } from '../lib/sizes.js';
 import { csvCell, fetchPage, pause } from './common.js';
 
 const BASE = 'https://www.discountfilters.com/furnace-air-filters';
@@ -82,9 +82,28 @@ export function rowsFor(size, variants, checked) {
   return rows;
 }
 
+// 5-inch filters: one product page lists every brand's version. Keep the Honeywell
+// style only (the store files some of these as 4 inches deep, so match the part number).
+export function mediaRows(size, variants, checked) {
+  const { part } = MEDIA[size];
+  const mine = variants.filter((v) => v.title.includes(`Honeywell ${part}`)).map((v) => {
+    const [dim_x, dim_y, dim_z] = size.split('x');
+    return { ...v, dim_x, dim_y, dim_z };
+  });
+  return rowsFor(size, mine, checked);
+}
+
 async function main() {
   const lines = [header.join(',')];
   for (const size of SIZES) {
+    if (MEDIA[size]) {
+      const page = await fetchPage(`${BASE}/${MEDIA[size].discountfilters}/`);
+      await pause();
+      const rows = page ? mediaRows(size, variantsOnProductPage(page), new Date().toISOString()) : [];
+      for (const r of rows) lines.push(r.map(csvCell).join(','));
+      console.log(`${size}: ${rows.length} offers`);
+      continue;
+    }
     const sizePage = await fetchPage(`${BASE}/${size}/`);
     await pause();
     if (!sizePage) { console.log(`${size}: no size page`); continue; }

@@ -33,6 +33,24 @@ Formats: `manual`, `impact`, `cj`, `awin`. The network column mappings in
 
 Each import replaces `data/offers/<source>.json`.
 
+Filterbuy changed the layout of its page data on December 18 or 19, 2026, which stopped
+the reader. It now looks fields up by name, and the workflow's `stores-ok` job fails (so
+GitHub emails the owner) when Filterbuy or Discount Filters can't be read.
+
+### Sizes
+
+`SIZES` in `src/lib/sizes.js` decides which size pages exist. Only add a size that people
+search for and that at least two stores sell; thin pages hurt the whole site in search.
+5-inch filters need an entry in `MEDIA` as well: three styles share each nominal size and
+don't fit each other, so we price only the Honeywell style (4-3/8 inches deep).
+
+### Pages for searches
+
+`src/landing.js` has the pages aimed at particular searches: cheapest MERV 8/11/13, store
+against store, cost and calculator, size chart, rating scales and filter direction. The
+open data file is `/data/air-filter-prices.csv`. Sitemap dates come from
+`data/lastmod.json` and move only when a page's content changes.
+
 ### Affiliate links
 
 Once a program approves you, paste its deep-link template into

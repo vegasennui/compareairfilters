@@ -21,6 +21,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      filterbuy: ${{ steps.filterbuy.outcome }}
+      discountfilters: ${{ steps.discountfilters.outcome }}
     steps:
       # The branch tip, not the pushed commit: if this run waited behind a price
       # refresh, it must build with the prices that refresh just saved.
@@ -94,6 +97,19 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # The site still deploys with yesterday's prices when a store can't be read, so fail
+  # here to get GitHub's email before those prices expire. (Nordic Pure isn't listed:
+  # it blocks GitHub's servers, so its prices are collected elsewhere.)
+  stores-ok:
+    needs: [build, deploy]
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - if: needs.build.outputs.filterbuy == 'failure' || needs.build.outputs.discountfilters == 'failure'
+        run: |
+          echo "Filterbuy: ${{ needs.build.outputs.filterbuy }}, Discount Filters: ${{ needs.build.outputs.discountfilters }}"
+          exit 1
 
   # After code changes, tell IndexNow search engines (Bing and others) about the pages.
   indexnow:

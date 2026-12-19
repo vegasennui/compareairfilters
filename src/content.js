@@ -1,5 +1,5 @@
 import { SITE } from './site.js';
-import { page, breadcrumbs } from './lib/html.js';
+import { page, articleSchema } from './lib/html.js';
 
 // Guides and policy pages. Plain HTML so they are easy to edit.
 const UPDATED = 'December 2026';
@@ -11,7 +11,7 @@ function article(path, crumb, title, description, html, opts) {
   ${html}
   <p class="muted">Last updated ${UPDATED}.</p>
 </article>`;
-  return page({ path, title, description, body, ...opts, schema: breadcrumbs([['Home', '/'], [crumb, path]]) });
+  return page({ path, title, description, body, ...opts, schema: articleSchema(path, title, crumb) });
 }
 
 export function contentPages(opts) {
@@ -33,10 +33,10 @@ export function contentPages(opts) {
 <h2>Can a higher MERV hurt my system?</h2>
 <p>It can. A denser filter makes the blower work harder, especially if the filter is left in too long. If you want MERV 13, check your system's manual or ask an HVAC technician whether it is rated for it. Deeper 4- or 5-inch filters spread the air over more material and are often easier on airflow at high ratings.</p>
 <h2>MPR and FPR are brand scales</h2>
-<p>Filtrete uses MPR (Microparticle Performance Rating) and The Home Depot uses FPR (Filter Performance Rating). Neither has an official conversion to MERV, so we list them in their own group instead of guessing. Many packs print a MERV rating as well; when they do, we use it.</p>
+<p>Filtrete uses MPR (Microparticle Performance Rating) and The Home Depot uses FPR (Filter Performance Rating). Neither has an official conversion to MERV, so we list them in their own group instead of guessing. Many packs print a MERV rating as well; when they do, we use it. Our <a href="/guides/merv-vs-mpr-vs-fpr/">MERV vs MPR vs FPR chart</a> shows the rough match.</p>
 <h2>Our suggestion</h2>
 <p>Start with MERV 8 unless you have pets, allergies or smoke nearby. Changing a cheap MERV 8 filter on time usually does more good than leaving an expensive MERV 13 in for too long.</p>
-<p>For live price differences between ratings, see <a href="/guides/merv-8-vs-11-vs-13/">MERV 8 vs 11 vs 13</a>.</p>
+<p>For live price differences between ratings, see <a href="/guides/merv-8-vs-11-vs-13/">MERV 8 vs 11 vs 13</a>. To shop by rating: <a href="/merv-8-air-filters/">cheapest MERV 8</a>, <a href="/merv-11-air-filters/">MERV 11</a> and <a href="/merv-13-air-filters/">MERV 13</a> by size.</p>
 <p><a class="btn" href="/sizes/">Compare prices by size</a></p>`, opts),
 
     '/guides/find-your-filter-size/': article('/guides/find-your-filter-size/', 'Find your size',
@@ -53,9 +53,11 @@ export function contentPages(opts) {
 <li>Round each number <b>up</b> to the nearest inch. 15.5 × 24.5 × 0.75 becomes 16 × 25 × 1.</li>
 </ol>
 <h2>Width or height first?</h2>
-<p>It doesn't matter: 16 × 25 × 1 and 25 × 16 × 1 are the same filter. We list the smaller number first.</p>
+<p>It doesn't matter: 16 × 25 × 1 and 25 × 16 × 1 are the same filter. We list the smaller number first. The <a href="/guides/air-filter-size-chart/">size chart</a> lists every common size with its usual actual size.</p>
+<h2>Is it 4 or 5 inches deep?</h2>
+<p>Be careful with thick filters. Several brands sell filters labeled 16 × 25 × 5 or 20 × 25 × 5 that measure differently and don't fit each other's cabinets. Match the part number on the old filter, or its actual size. See <a href="/sizes/16x25x5/">which 16 × 25 × 5 fits which system</a>.</p>
 <h2>Fit it the right way round</h2>
-<p>Filters have an arrow on the edge. It points the way the air flows: toward the furnace or blower, away from the return grille.</p>
+<p>Filters have an arrow on the edge. It points the way the air flows: toward the furnace or blower, away from the return grille. No arrow? See <a href="/guides/air-filter-direction/">which way an air filter goes</a>.</p>
 <p><a class="btn" href="/sizes/">Compare prices for your size</a></p>`, opts),
 
     '/guides/how-often-to-change/': article('/guides/how-often-to-change/', 'How often to change',
@@ -78,7 +80,7 @@ export function contentPages(opts) {
 <li>The filter looks grey and clogged when you hold it up to the light.</li>
 </ul>
 <h2>Buying in bulk</h2>
-<p>If you change a 1-inch filter every two months you will use about six a year, which is why 6- and 12-packs are usually the cheapest per filter. Our size pages compare every pack by price per filter.</p>
+<p>If you change a 1-inch filter every two months you will use about six a year, which is why 6- and 12-packs are usually the cheapest per filter. Our size pages compare every pack by price per filter, and the <a href="/guides/how-much-do-air-filters-cost/">cost calculator</a> works out what you'll spend in a year.</p>
 <p><a class="btn" href="/sizes/">Compare packs by size</a></p>`, opts),
 
     '/how-we-compare/': article('/how-we-compare/', 'How we compare',
@@ -126,10 +128,19 @@ ${SITE.gaMeasurementId ? `<li><b>Google Analytics.</b> It tells us which pages p
 <p>Contact: <a href="mailto:${SITE.email}">${SITE.email}</a></p>`, opts),
 
     '/about/': article('/about/', 'About',
-      'About CompareAirFilters', 'Why CompareAirFilters exists.', `
+      'About CompareAirFilters: Who We Are and How We Work', 'CompareAirFilters checks air filter prices daily and ranks them by price per filter. How it works, how it earns money, and how to reach us.', `
 <h1>About ${SITE.name}</h1>
 <p>Air filters are a small, repeat purchase that's surprisingly hard to shop for. Pack sizes differ, shipping is often hidden until checkout, and the same filter can cost twice as much in one store as in another.</p>
 <p>${SITE.name} does one thing: shows what each filter really costs, size by size, so you can buy the right one for less.</p>
+<h2>How we work</h2>
+<ul>
+<li><b>Prices come from the stores.</b> Software reads them from store pages and feeds, then works out the price per filter with shipping. Our <a href="/how-we-compare/">method</a> explains what we include and leave out.</li>
+<li><b>Nobody can pay to rank higher.</b> Lists are sorted by price, including stores that pay us nothing. See <a href="/disclosure/">how we earn money</a>.</li>
+<li><b>We compare prices, not performance.</b> We don't lab-test filters. Ratings are the ones each store publishes.</li>
+</ul>
+<h2>Writing about air filters?</h2>
+<p>You're welcome to use our figures with a link. Start with <a href="/guides/how-much-do-air-filters-cost/">what air filters cost</a>, which has a daily price file to download.</p>
+<p>Found a wrong price or a size we should add? Tell us and we'll look at it.</p>
 <p>Contact: <a href="mailto:${SITE.email}">${SITE.email}</a></p>`, opts),
   };
 }

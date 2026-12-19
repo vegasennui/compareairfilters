@@ -1,9 +1,9 @@
 // Pages built from the price data itself, so they update with every build.
 import { SIZES, POPULAR, changeMonths } from './lib/sizes.js';
 import { ratingGroup, rankOffers } from './lib/offers.js';
-import { page, esc, money, sizeLabel, breadcrumbs } from './lib/html.js';
+import { page, esc, money, sizeLabel, articleSchema } from './lib/html.js';
 
-const MONTH = () => new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+export const MONTH = () => new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 // Cheapest per-filter offer for each (size, key) pair.
 function cheapest(offers, keyFn) {
@@ -15,7 +15,7 @@ function cheapest(offers, keyFn) {
   return out;
 }
 
-const median = (xs) => {
+export const median = (xs) => {
   if (!xs.length) return null;
   const s = [...xs].sort((a, b) => a - b);
   const m = Math.floor(s.length / 2);
@@ -77,7 +77,7 @@ export function storesPage(offers, { sample }) {
     title: 'Cheapest Place to Buy Air Filters Online (Updated Daily)',
     description: 'Which online store sells the cheapest furnace and AC filters? We compare price per filter, shipping included, for every common size.',
     body, sample, noindex: rows.length === 0,
-    schema: breadcrumbs([['Home', '/'], ['Cheapest store', '/cheapest-air-filter-store/']]),
+    schema: articleSchema('/cheapest-air-filter-store/', 'Cheapest Place to Buy Air Filters Online (Updated Daily)', 'Cheapest store'),
   });
 }
 
@@ -135,7 +135,7 @@ export function mervComparisonPage(offers, { sample }) {
     title: 'MERV 8 vs 11 vs 13: Price Difference and Which to Buy',
     description: 'How much more MERV 11 and MERV 13 air filters cost per filter than MERV 8, what each catches, and when the upgrade is worth it.',
     body, sample,
-    schema: breadcrumbs([['Home', '/'], ['MERV 8 vs 11 vs 13', '/guides/merv-8-vs-11-vs-13/']]),
+    schema: articleSchema('/guides/merv-8-vs-11-vs-13/', 'MERV 8 vs 11 vs 13: Price Difference and Which to Buy', 'MERV 8 vs 11 vs 13'),
   });
 }
 
@@ -176,7 +176,7 @@ export function fiberglassPage(offers, { sample }) {
     title: 'Fiberglass vs Pleated Air Filters: Cost Per Year Compared',
     description: 'Fiberglass vs pleated furnace filters: what each catches, how often to change them, and which costs less per year.',
     body, sample,
-    schema: breadcrumbs([['Home', '/'], ['Fiberglass vs pleated', '/guides/fiberglass-vs-pleated/']]),
+    schema: articleSchema('/guides/fiberglass-vs-pleated/', 'Fiberglass vs Pleated Air Filters: Cost Per Year Compared', 'Fiberglass vs pleated'),
   });
 }
 
@@ -239,6 +239,6 @@ export function depthPage(offers, { sample }) {
     title: '1-Inch vs 2-Inch vs 4-Inch Air Filters: Cost Per Month Compared',
     description: `How 1, 2 and 4-inch furnace filters differ, how long each lasts, and what each costs per month on today's prices${r4 != null ? ` (4-inch: ${vs(r4)} per month than 1-inch)` : ''}.`,
     body, sample,
-    schema: breadcrumbs([['Home', '/'], ['1-inch vs 2-inch vs 4-inch', '/guides/1-inch-vs-4-inch-air-filter/']]),
+    schema: articleSchema('/guides/1-inch-vs-4-inch-air-filter/', '1-Inch vs 2-Inch vs 4-Inch Air Filters: Cost Per Month Compared', '1-inch vs 2-inch vs 4-inch'),
   });
 }

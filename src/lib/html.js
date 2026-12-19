@@ -6,10 +6,33 @@ export const sizeLabel = (size) => size.replace(/x/g, ' × ');
 
 const NAV = [
   ['/sizes/', 'All sizes'],
+  ['/guides/air-filter-size-chart/', 'Size chart'],
   ['/guides/merv-ratings/', 'MERV guide'],
-  ['/guides/find-your-filter-size/', 'Find your size'],
-  ['/how-we-compare/', 'How we compare'],
+  ['/cheapest-air-filter-store/', 'Cheapest store'],
+  ['/guides/how-much-do-air-filters-cost/', 'Cost calculator'],
 ];
+
+const FOOTER = [
+  ['Compare prices', [
+    ['/sizes/', 'All sizes'], ['/merv-8-air-filters/', 'Cheapest MERV 8'], ['/merv-11-air-filters/', 'Cheapest MERV 11'], ['/merv-13-air-filters/', 'Cheapest MERV 13'],
+    ['/cheapest-air-filter-store/', 'Cheapest store'], ['/compare/filterbuy-vs-nordic-pure/', 'Filterbuy vs Nordic Pure'],
+    ['/compare/filterbuy-vs-discount-filters/', 'Filterbuy vs Discount Filters'], ['/compare/nordic-pure-vs-discount-filters/', 'Nordic Pure vs Discount Filters'],
+  ]],
+  ['Guides', [
+    ['/guides/how-much-do-air-filters-cost/', 'What filters cost'], ['/guides/air-filter-size-chart/', 'Size chart'], ['/guides/find-your-filter-size/', 'Find your size'],
+    ['/guides/merv-ratings/', 'Which MERV?'], ['/guides/merv-8-vs-11-vs-13/', 'MERV 8 vs 11 vs 13'], ['/guides/merv-vs-mpr-vs-fpr/', 'MERV vs MPR vs FPR'],
+    ['/guides/fiberglass-vs-pleated/', 'Fiberglass vs pleated'], ['/guides/1-inch-vs-4-inch-air-filter/', '1 vs 2 vs 4 inch'],
+    ['/guides/how-often-to-change/', 'How often to change'], ['/guides/air-filter-direction/', 'Which way it goes'],
+  ]],
+  ['This site', [['/about/', 'About'], ['/how-we-compare/', 'How we compare'], ['/disclosure/', 'Disclosure'], ['/privacy/', 'Privacy']]],
+];
+
+// Structured data for a guide: breadcrumb plus article.
+export function articleSchema(path, headline, crumb) {
+  const { '@context': context, ...trail } = breadcrumbs([['Home', '/'], [crumb, path]]);
+  const org = { '@type': 'Organization', name: SITE.name, url: `${SITE.url}/` };
+  return { '@context': context, '@graph': [trail, { '@type': 'Article', headline, mainEntityOfPage: SITE.url + path, image: `${SITE.url}/og.png`, author: org, publisher: org }] };
+}
 
 const LOGO = `<svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" fill="var(--accent)"/><path d="M8 11c3-2 5 2 8 0s5-2 8 0M8 16c3-2 5 2 8 0s5-2 8 0M8 21c3-2 5 2 8 0s5-2 8 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`;
 
@@ -75,7 +98,7 @@ ${body}
   <div class="wrap footer-inner">
     <p><strong>${SITE.name}</strong> ${esc(SITE.tagline)}</p>
     <p class="fine">We may earn a commission when you buy through links on this site, at no cost to you. It never changes the order of prices. <a href="/disclosure/">Affiliate disclosure</a></p>
-    <nav aria-label="Footer"><a href="/about/">About</a><a href="/cheapest-air-filter-store/">Cheapest store</a><a href="/guides/merv-8-vs-11-vs-13/">MERV 8 vs 11 vs 13</a><a href="/guides/fiberglass-vs-pleated/">Fiberglass vs pleated</a><a href="/guides/1-inch-vs-4-inch-air-filter/">1 vs 2 vs 4 inch</a><a href="/how-we-compare/">How we compare</a><a href="/disclosure/">Disclosure</a><a href="/privacy/">Privacy</a><a href="/guides/how-often-to-change/">How often to change</a></nav>
+    <nav class="footer-nav" aria-label="Footer">${FOOTER.map(([title, links]) => `<div><p>${title}</p><ul>${links.map(([href, label]) => `<li><a href="${href}">${label}</a></li>`).join('')}</ul></div>`).join('')}</nav>
   </div>
 </footer>
 <script src="/app.js" defer></script>

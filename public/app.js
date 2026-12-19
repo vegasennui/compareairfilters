@@ -22,7 +22,7 @@
 (() => {
   const rows = [...document.querySelectorAll('.offers tbody tr')];
   const stale = rows.filter((r) => (Date.now() - new Date(r.querySelector('time')?.dateTime)) / 36e5 > 72);
-  document.querySelectorAll('.best-card[data-checked]').forEach((c) => {
+  document.querySelectorAll('[data-checked]').forEach((c) => {
     if ((Date.now() - new Date(c.dataset.checked)) / 36e5 > 72) c.remove();
   });
   if (!stale.length) return;
@@ -79,6 +79,30 @@ document.querySelectorAll('.filter-tabs').forEach((bar) => {
   });
   const start = buttons.find((b) => b.dataset.filter === current() && !b.hidden) ?? buttons.find((b) => !b.hidden);
   if (start) show(start.dataset.filter, false);
+});
+
+// Cost calculator.
+document.querySelectorAll('[data-calc]').forEach((form) => {
+  const prices = JSON.parse(form.dataset.prices);
+  const { size, group, count, months } = form.elements;
+  const out = form.querySelector('[data-out]');
+  const usd = (n) => n.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+  const run = () => {
+    const each = prices[size.value]?.[group.value];
+    const n = Math.min(20, Math.max(1, Math.round(Number(count.value)) || 1));
+    if (!each) { out.textContent = 'We have no current price for that rating in this size. Try another rating.'; return; }
+    const perYear = n * 12 / Number(months.value);
+    const total = document.createElement('b');
+    total.textContent = `About ${usd(each * perYear)} a year`;
+    const link = document.createElement('a');
+    link.href = `/sizes/${size.value}/`;
+    link.textContent = `Compare ${size.value} prices`;
+    out.replaceChildren(total, `: ${Math.round(perYear * 10) / 10} filters at ${usd(each)} each, the cheapest pack today. `, link);
+  };
+  size.addEventListener('change', () => { months.value = size.selectedOptions[0].dataset.months; });
+  form.addEventListener('input', run);
+  form.addEventListener('change', run);
+  run();
 });
 
 // "Checked 3 hours ago" from the exact time.
