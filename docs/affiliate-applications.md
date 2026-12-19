@@ -4,7 +4,7 @@ Ready-to-paste answers for the affiliate network forms. The owner creates each
 account and fills in the personal, tax and payout sections; everything about the
 site is below.
 
-## Status (December 17, 2026)
+## Status (December 19, 2026)
 
 - **Impact:** applied; the marketplace application was declined automatically
   within seconds (new site, little traffic). The site is verified there (the
@@ -14,7 +14,9 @@ site is below.
   have closed.
 - **Awin:** approved, publisher ID 3192389. Profile complete (logo from
   `design/logo-400.png`). Applied to six filter stores. Nordic Pure approved
-  December 18, 2026 and its links are live; the other five are pending:
+  December 18, 2026 and its links are live. AlorAir (for the dehumidifier pages)
+  was applied to on December 19, 2026. On that date it and the other five filter
+  stores were pending, and none had been rejected:
 
   | Store | Awin ID | Commission | Cookie | Product feed | Payment record |
   |---|---|---|---|---|---|
@@ -24,6 +26,7 @@ site is below.
   | Filters Delivered | 89147 | not listed | 90 days | No | Good |
   | DiscountFilterStore.com | 126373 | not listed | 30 days | Yes (2,773 products) | Pays only after the store pays Awin; averages 87 days |
   | FiltersFast.com | 73760 | not listed | 30 days | Yes (20,453 products) | Accelerated payments; averages 70 days |
+  | AlorAir crawl space store | 104549 | 13% | 90 days | Yes (373 products) | Good; averages 21 days |
 
   Filter King, Aerostar, DiscountFilterStore and FiltersFast aren't on the
   site yet (their sites blocked price collection or weren't tried). Their
