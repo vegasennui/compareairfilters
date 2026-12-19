@@ -83,11 +83,14 @@ Home Depot and Walmart prices are not refreshed automatically; they drop off the
 last re-checked by hand from the stores' search pages on December 18, 2026 (UTC), so
 they drop off around December 21 unless re-checked again.
 
-Nordic Pure is collected by the daily run too, but on December 18, 2026 the store sent
-GitHub's servers something other than price data (probably a bot check), so that step kept
-the old file. Run it from a normal connection and push:
-`node src/collectors/nordicpure.js && npm run import -- data/imports/nordicpure.csv --source nordicpure`.
-Otherwise its prices drop off after 72 hours like the others.
+Nordic Pure can't be read from GitHub's servers (since December 18, 2026 they get something
+other than price data), so the owner's Windows computer does it. A scheduled task named
+"CompareAirFilters - Nordic Pure prices" runs `node tools/update-nordicpure.mjs` every
+morning in its own copy of this repo (a folder named `CompareAirFilters` in the user's home
+folder) and pushes the new prices, which redeploys the site. It runs while the owner is
+signed in, and catches up after a missed start. Its log is `reports/nordicpure-update.log`
+in that copy. If prices stop arriving for 36 hours, the daily workflow's `stores-ok` job
+fails and GitHub emails the owner.
 
 **Rebuild at least daily**, after refreshing feeds. Prices older than 72 hours are also
 hidden in the browser as a safety net, so a missed rebuild empties pages rather than

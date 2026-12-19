@@ -24,6 +24,7 @@ jobs:
     outputs:
       filterbuy: ${{ steps.filterbuy.outcome }}
       discountfilters: ${{ steps.discountfilters.outcome }}
+      nordicpure_hours: ${{ steps.nordicpure_age.outputs.hours }}
     steps:
       # The branch tip, not the pushed commit: if this run waited behind a price
       # refresh, it must build with the prices that refresh just saved.
@@ -66,6 +67,10 @@ jobs:
         if: steps.nordicpure.outcome == 'success'
         run: npm run import -- data/imports/nordicpure.csv --source nordicpure
 
+      - name: See how old the Nordic Pure prices are
+        id: nordicpure_age
+        run: echo "hours=$(node tools/price-age.mjs nordicpure)" >> "$GITHUB_OUTPUT"
+
       - name: Build site
         run: npm run build
 
@@ -99,8 +104,9 @@ jobs:
         uses: actions/deploy-pages@v4
 
   # The site still deploys with yesterday's prices when a store can't be read, so fail
-  # here to get GitHub's email before those prices expire. (Nordic Pure isn't listed:
-  # it blocks GitHub's servers, so its prices are collected elsewhere.)
+  # here to get GitHub's email before those prices expire. Nordic Pure can't be read from
+  # GitHub's servers; the owner's computer pushes its prices every morning
+  # (tools/update-nordicpure.mjs), so check that they are still arriving.
   stores-ok:
     needs: [build, deploy]
     if: github.event_name != 'push'
@@ -110,11 +116,15 @@ jobs:
         run: |
           echo "Filterbuy: ${{ needs.build.outputs.filterbuy }}, Discount Filters: ${{ needs.build.outputs.discountfilters }}"
           exit 1
+      - if: always() && fromJSON(needs.build.outputs.nordicpure_hours) > 36
+        run: |
+          echo "Nordic Pure prices are ${{ needs.build.outputs.nordicpure_hours }} hours old and expire at 72. Is the daily job on the owner's computer running?"
+          exit 1
 
   # After code changes, tell IndexNow search engines (Bing and others) about the pages.
   indexnow:
     needs: deploy
-    if: github.event_name == 'push'
+    if: github.event_name == 'push' && !startsWith(github.event.head_commit.message, 'Refresh')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
