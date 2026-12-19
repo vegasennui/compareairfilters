@@ -23,7 +23,9 @@ function log(line) {
 const env = { ...process.env, GIT_TERMINAL_PROMPT: '0', GCM_INTERACTIVE: 'never' };
 function run(cmd, args, { ok = [0] } = {}) {
   const r = spawnSync(cmd, args, { encoding: 'utf8', env, windowsHide: true, timeout: 20 * 60 * 1000 });
-  const last = `${r.stdout ?? ''}${r.stderr ?? ''}`.trim().split('\n').at(-1);
+  // Warnings go to stderr, so a success reports stdout and a failure reports stderr.
+  const tail = (t) => (t ?? '').trim().split('\n').at(-1);
+  const last = r.status === 0 ? tail(r.stdout) : tail(r.stderr) || tail(r.stdout);
   if (r.error || !ok.includes(r.status)) throw new Error(`${cmd} ${args.slice(0, 2).join(' ')}: ${r.error?.message ?? last}`);
   return { status: r.status, last };
 }
