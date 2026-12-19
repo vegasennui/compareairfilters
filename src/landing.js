@@ -120,7 +120,8 @@ export function storeVsPage(a, b, offers, { sample }) {
   const path = pairPath(a, b);
   const aWins = winsA >= winsB;
   const [win, lose, n] = aWins ? [a, b, winsA] : [b, a, winsB];
-  const gap = ratio == null ? 0 : aWins ? ratio - 1 : 1 / ratio - 1;
+  // "X% cheaper" is measured from the dearer store: $10 against $15 is 33% cheaper, not 50%.
+  const gap = ratio == null ? 0 : aWins ? 1 - 1 / ratio : 1 - ratio;
   const mine = (store) => offers.filter((o) => o.retailer === store);
   const stat = (store) => {
     const xs = mine(store);

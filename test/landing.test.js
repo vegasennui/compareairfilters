@@ -67,6 +67,10 @@ test('store match-ups compare only the same size, rating and pack', () => {
   const m = matchStores('Filterbuy', 'Nordic Pure', offers);
   assert.deepEqual([m.pairs.length, m.winsA, m.winsB], [3, 2, 1]);
   assert.match(storeVsPage('Filterbuy', 'Nordic Pure', offers, opts), /noindex/, 'too few pairs to index');
+  const ten = SIZES.slice(0, 10);
+  const dear = [...ten.map((s) => offer(s, 'Filterbuy', 8, 10)), ...ten.map((s) => offer(s, 'Nordic Pure', 8, 15))];
+  assert.match(storeVsPage('Filterbuy', 'Nordic Pure', dear, opts), /cheaper in 10<\/b>, by a median of 33%/);
+  assert.match(storeVsPage('Nordic Pure', 'Discount Filters', [...ten.map((s) => offer(s, 'Nordic Pure', 8, 20)), ...ten.map((s) => offer(s, 'Discount Filters', 8, 15))], opts), /Discount Filters was cheaper in 10<\/b>, by a median of 25%/);
 });
 
 test('rating hubs list only that rating', () => {
