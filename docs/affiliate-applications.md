@@ -32,7 +32,8 @@ site is below.
 - **Rakuten Advertising**: account active since December 18, 2026. Discount
   Filters isn't there, despite what affiliate directories say. Filterbuy
   shows up in search, but its program pages are gone. Factory Direct Filters
-  (40213) is open, deep links and a product catalog included; not applied yet.
+  (40213): applied December 18, 2026, pending. It has deep links and a product
+  catalog; Rakuten Support must switch on product feeds for the account first.
   Its terms keep commission rates confidential, so don't write them here.
 
 ## Where each store's program is
