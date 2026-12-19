@@ -10,6 +10,7 @@ const NAV = [
   ['/guides/merv-ratings/', 'MERV guide'],
   ['/cheapest-air-filter-store/', 'Cheapest store'],
   ['/guides/how-much-do-air-filters-cost/', 'Cost calculator'],
+  ['/dehumidifiers/', 'Dehumidifiers'],
 ];
 
 const FOOTER = [
@@ -23,6 +24,11 @@ const FOOTER = [
     ['/guides/merv-ratings/', 'Which MERV?'], ['/guides/merv-8-vs-11-vs-13/', 'MERV 8 vs 11 vs 13'], ['/guides/merv-vs-mpr-vs-fpr/', 'MERV vs MPR vs FPR'],
     ['/guides/fiberglass-vs-pleated/', 'Fiberglass vs pleated'], ['/guides/1-inch-vs-4-inch-air-filter/', '1 vs 2 vs 4 inch'],
     ['/guides/how-often-to-change/', 'How often to change'], ['/guides/air-filter-direction/', 'Which way it goes'],
+  ]],
+  ['Crawl space dehumidifiers', [
+    ['/dehumidifiers/', 'Prices compared'], ['/dehumidifiers/what-size/', 'What size you need'], ['/dehumidifiers/pint-ratings/', 'Pint ratings explained'],
+    ['/dehumidifiers/running-cost/', 'Running cost'], ['/dehumidifiers/alorair/', 'AlorAir models'],
+    ['/dehumidifiers/alorair-vs-santa-fe/', 'AlorAir vs Santa Fe'], ['/dehumidifiers/alorair-vs-aprilaire/', 'AlorAir vs AprilAire'],
   ]],
   ['This site', [['/about/', 'About'], ['/how-we-compare/', 'How we compare'], ['/price-data/', 'Price data'], ['/disclosure/', 'Disclosure'], ['/privacy/', 'Privacy']]],
 ];

@@ -198,3 +198,37 @@ figcaption { font-size: 0.9rem; color: var(--ink-2); margin-top: 6px; }
 
 /* Jump links land below the sticky header. */
 html { scroll-padding-top: 96px; }
+
+/* Dehumidifiers */
+.dehu td { vertical-align: middle; font-variant-numeric: tabular-nums; }
+.dehu td .muted { font-size: 0.85rem; }
+.dehu td[data-label="Price"] .muted { display: block; }
+.dehu .d-name { min-width: 170px; }
+.dehu .d-go { text-align: right; }
+.versus { margin: 12px 0; }
+.versus tbody th { font-weight: 600; width: 38%; }
+.calc-out ol { margin: 8px 0 0; padding-left: 1.3em; }
+.calc-out li { margin-bottom: 4px; }
+.bars { max-width: 760px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow); }
+.bars figcaption { margin: 0 0 12px; font-weight: 600; font-size: 1rem; color: var(--ink); }
+.bar-row { display: grid; grid-template-columns: 230px 1fr 92px; gap: 14px; align-items: center; padding: 6px 0; }
+.bar-row p { margin: 0; line-height: 1.35; }
+.bar-row p span { display: block; font-size: 0.88rem; color: var(--ink-2); }
+.bar { height: 20px; background: var(--accent); border-radius: 0 4px 4px 0; }
+.bar-track { border-left: 1px solid #b9c6c2; }
+.bar-value { font-variant-numeric: tabular-nums; }
+@media (max-width: 720px) {
+  .bar-row { grid-template-columns: 1fr auto; gap: 4px 12px; padding: 10px 0; }
+  .bar-row > p:first-child { grid-column: 1 / -1; }
+  .dehu thead { display: none; }
+  .dehu, .dehu tbody { display: block; }
+  .dehu tr { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; padding: 14px; border-bottom: 1px solid var(--line); }
+  .dehu td { display: block; border: 0; padding: 0; }
+  .dehu td::before { content: attr(data-label); display: block; font-size: 0.8rem; color: var(--ink-2); }
+  .dehu .d-name::before, .dehu .d-go::before { content: none; }
+  .dehu .d-name, .dehu .d-go { grid-column: 1 / -1; }
+  .dehu .d-go .btn { display: block; text-align: center; }
+  .versus th, .versus td { padding: 8px; font-size: 0.92rem; }
+}
+.dehu td[data-label="Covers up to"], .dehu-page .simple:not(.dehu) td:first-child { white-space: nowrap; }
+@media (max-width: 720px) { .versus tbody th { width: auto; } .versus .btn { white-space: normal; padding: 7px 8px; } }

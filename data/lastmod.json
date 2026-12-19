@@ -1,542 +1,570 @@
 {
  "/": {
-  "hash": "00137019dc0aeb3d",
+  "hash": "f3adfb59bc10c194",
   "date": "2026-12-19"
  },
  "/sizes/": {
-  "hash": "9ee5d220660c9442",
+  "hash": "39adc5ab43a14be5",
   "date": "2026-12-19"
  },
  "/sizes/8x8x1/": {
-  "hash": "e776c04faf052643",
+  "hash": "22d9239734475ffc",
   "date": "2026-12-19"
  },
  "/sizes/8x20x1/": {
-  "hash": "7771f3baf0d381f3",
+  "hash": "940fa0904cca7133",
   "date": "2026-12-19"
  },
  "/sizes/8x24x1/": {
-  "hash": "86f653ebb00fc723",
+  "hash": "bde9661a35d89798",
   "date": "2026-12-19"
  },
  "/sizes/8x30x1/": {
-  "hash": "674c2a101f9782f0",
+  "hash": "1898c22a9ddc298c",
   "date": "2026-12-19"
  },
  "/sizes/10x10x1/": {
-  "hash": "4230405498e32894",
+  "hash": "7b7c097c5fb7476e",
   "date": "2026-12-19"
  },
  "/sizes/10x20x1/": {
-  "hash": "563a6f2fc1bc5f0d",
+  "hash": "8b86c89883068966",
   "date": "2026-12-19"
  },
  "/sizes/10x24x1/": {
-  "hash": "d99496a7094fe80a",
+  "hash": "ad87797322f9288a",
   "date": "2026-12-19"
  },
  "/sizes/10x25x1/": {
-  "hash": "86e0995e8357a6cf",
+  "hash": "a3563920972ff188",
   "date": "2026-12-19"
  },
  "/sizes/10x30x1/": {
-  "hash": "530f8537c13ff070",
+  "hash": "fef4d1155ee0a85c",
   "date": "2026-12-19"
  },
  "/sizes/12x12x1/": {
-  "hash": "4c3fe25050afe1fe",
+  "hash": "eaf94b15cfa147a7",
   "date": "2026-12-19"
  },
  "/sizes/12x14x1/": {
-  "hash": "373ba67a05f9d1ac",
+  "hash": "c3436d99767870a9",
   "date": "2026-12-19"
  },
  "/sizes/12x16x1/": {
-  "hash": "1f7b879198acc9f8",
+  "hash": "7fe40be96d2ce424",
   "date": "2026-12-19"
  },
  "/sizes/12x18x1/": {
-  "hash": "6ab45eb7e34f0357",
+  "hash": "d2d1370f5d107dcc",
   "date": "2026-12-19"
  },
  "/sizes/12x20x1/": {
-  "hash": "a92959aebcaade99",
+  "hash": "2d07e6856b285bf9",
   "date": "2026-12-19"
  },
  "/sizes/12x24x1/": {
-  "hash": "fe570e442c78a4ef",
+  "hash": "be48824f2756d8b0",
   "date": "2026-12-19"
  },
  "/sizes/12x25x1/": {
-  "hash": "bbc2570d5359b02a",
+  "hash": "f424827b4ee569cd",
   "date": "2026-12-19"
  },
  "/sizes/12x30x1/": {
-  "hash": "4ab14faff9f62eed",
+  "hash": "4ce1f0131cfac15e",
   "date": "2026-12-19"
  },
  "/sizes/12x36x1/": {
-  "hash": "cd10067ff0d6e02b",
+  "hash": "6da47800cd632c15",
   "date": "2026-12-19"
  },
  "/sizes/13x20x1/": {
-  "hash": "6e210d511f6d6f48",
+  "hash": "9cb6cc2ed0b8dca5",
   "date": "2026-12-19"
  },
  "/sizes/13x21x1/": {
-  "hash": "2f0f24138984cc96",
+  "hash": "06c24dd41bee4739",
   "date": "2026-12-19"
  },
  "/sizes/13x25x1/": {
-  "hash": "a786f33e67a3b094",
+  "hash": "2495571f40913624",
   "date": "2026-12-19"
  },
  "/sizes/14x14x1/": {
-  "hash": "3f7d6655d8e55982",
+  "hash": "0777834a7df18753",
   "date": "2026-12-19"
  },
  "/sizes/14x16x1/": {
-  "hash": "631789dc91712f1d",
+  "hash": "4ec1f5c3ce05a36c",
   "date": "2026-12-19"
  },
  "/sizes/14x18x1/": {
-  "hash": "c9af8f8b033d3c2a",
+  "hash": "654fcbb7f2d6a1ca",
   "date": "2026-12-19"
  },
  "/sizes/14x20x1/": {
-  "hash": "cda60032d2a0c1fa",
+  "hash": "bc1a3667ec2b8737",
   "date": "2026-12-19"
  },
  "/sizes/14x22x1/": {
-  "hash": "07354e3b3831cd00",
+  "hash": "fb6932b50278f377",
   "date": "2026-12-19"
  },
  "/sizes/14x24x1/": {
-  "hash": "42c13379f7674ded",
+  "hash": "8f2ac56bd0a1b5f5",
   "date": "2026-12-19"
  },
  "/sizes/14x25x1/": {
-  "hash": "b0dffa1a6b3c3bfb",
+  "hash": "a0f0a775261e388c",
   "date": "2026-12-19"
  },
  "/sizes/14x28x1/": {
-  "hash": "e22febfac85ecccf",
+  "hash": "f3b526a93b6e5f74",
   "date": "2026-12-19"
  },
  "/sizes/14x30x1/": {
-  "hash": "315a102b13a17644",
+  "hash": "98bc5c65669226e1",
   "date": "2026-12-19"
  },
  "/sizes/14x36x1/": {
-  "hash": "ea9fea0dbdd1a146",
+  "hash": "ad0a9e4723f41068",
   "date": "2026-12-19"
  },
  "/sizes/15x20x1/": {
-  "hash": "2c116b3405eeb1c2",
+  "hash": "28365d6eba3aa334",
   "date": "2026-12-19"
  },
  "/sizes/15x25x1/": {
-  "hash": "9e282af0b7734f33",
+  "hash": "81d30f0e34f876a3",
   "date": "2026-12-19"
  },
  "/sizes/15x30x1/": {
-  "hash": "5dff88cd682dbe45",
+  "hash": "4ff7c4aefcfc59c0",
   "date": "2026-12-19"
  },
  "/sizes/16x16x1/": {
-  "hash": "356ccafbe9cc888d",
+  "hash": "5d7d5bf9c397e6d2",
   "date": "2026-12-19"
  },
  "/sizes/16x18x1/": {
-  "hash": "b68eee493108ead8",
+  "hash": "db52f3dbfd184584",
   "date": "2026-12-19"
  },
  "/sizes/16x20x1/": {
-  "hash": "e48f80d73e9bc7fe",
+  "hash": "2f9e07879253909d",
   "date": "2026-12-19"
  },
  "/sizes/16x21x1/": {
-  "hash": "291b1b80f0903562",
+  "hash": "2317e76871b74939",
   "date": "2026-12-19"
  },
  "/sizes/16x22x1/": {
-  "hash": "41c87955c75c38e2",
+  "hash": "eb3900dcf267194b",
   "date": "2026-12-19"
  },
  "/sizes/16x24x1/": {
-  "hash": "7d571683a0e49148",
+  "hash": "309ae0decc6bd684",
   "date": "2026-12-19"
  },
  "/sizes/16x25x1/": {
-  "hash": "e8a86415b854bca3",
+  "hash": "2686cd3922de07f8",
   "date": "2026-12-19"
  },
  "/sizes/16x30x1/": {
-  "hash": "4a4af445ec201f47",
+  "hash": "c217c957ce5b6470",
   "date": "2026-12-19"
  },
  "/sizes/16x36x1/": {
-  "hash": "fbe5b11966b2ee22",
+  "hash": "03a7ba498368ebac",
   "date": "2026-12-19"
  },
  "/sizes/17x17x1/": {
-  "hash": "54ad52b386f055f5",
+  "hash": "5820fd4f807a8dbd",
   "date": "2026-12-19"
  },
  "/sizes/17x20x1/": {
-  "hash": "f864517ee583d2dc",
+  "hash": "153743205112e31d",
   "date": "2026-12-19"
  },
  "/sizes/17x21x1/": {
-  "hash": "87bfdce4537aa7ea",
+  "hash": "c76ffd12c972f4fe",
   "date": "2026-12-19"
  },
  "/sizes/17x22x1/": {
-  "hash": "2b0e81866579f1ed",
+  "hash": "7ef54ee9060ad096",
   "date": "2026-12-19"
  },
  "/sizes/17x25x1/": {
-  "hash": "b81cea2a4756aeee",
+  "hash": "52ca707190467cbe",
   "date": "2026-12-19"
  },
  "/sizes/18x18x1/": {
-  "hash": "f971582d1fca4af4",
+  "hash": "c55f49e3ab32c60e",
   "date": "2026-12-19"
  },
  "/sizes/18x20x1/": {
-  "hash": "6f1d95cfa15e0216",
+  "hash": "f6c3ccc133c45318",
   "date": "2026-12-19"
  },
  "/sizes/18x22x1/": {
-  "hash": "1446a8eccfb72a44",
+  "hash": "10608c8b29f666fe",
   "date": "2026-12-19"
  },
  "/sizes/18x24x1/": {
-  "hash": "e9fd575b1a430f8e",
+  "hash": "d3f393e0ae098021",
   "date": "2026-12-19"
  },
  "/sizes/18x25x1/": {
-  "hash": "6786cecdc329c630",
+  "hash": "7210d8b94d3a129a",
   "date": "2026-12-19"
  },
  "/sizes/18x30x1/": {
-  "hash": "936aabdd0222549c",
+  "hash": "98d1fe3588049892",
   "date": "2026-12-19"
  },
  "/sizes/18x36x1/": {
-  "hash": "bf8433a8a1fbb49e",
+  "hash": "c09df8bd07f1a395",
   "date": "2026-12-19"
  },
  "/sizes/19x19x1/": {
-  "hash": "ad3717a5e667df36",
+  "hash": "1466c960f412def6",
   "date": "2026-12-19"
  },
  "/sizes/20x20x1/": {
-  "hash": "764eb7819c1b039a",
+  "hash": "13a477ad8e5f5e68",
   "date": "2026-12-19"
  },
  "/sizes/20x21x1/": {
-  "hash": "fe7c88876dd77524",
+  "hash": "52bdd18c84022fd1",
   "date": "2026-12-19"
  },
  "/sizes/20x22x1/": {
-  "hash": "79d319800ef4fca2",
+  "hash": "56cc4b3ad6b5056f",
   "date": "2026-12-19"
  },
  "/sizes/20x23x1/": {
-  "hash": "7162af83096a988f",
+  "hash": "ef8e2fbf5684d48c",
   "date": "2026-12-19"
  },
  "/sizes/20x24x1/": {
-  "hash": "a69922a282710e79",
+  "hash": "a91477a4f3da3707",
   "date": "2026-12-19"
  },
  "/sizes/20x25x1/": {
-  "hash": "2bedc53a3bac26fc",
+  "hash": "7864efd01a52c3b7",
   "date": "2026-12-19"
  },
  "/sizes/20x30x1/": {
-  "hash": "30a9b408886118db",
+  "hash": "ed7d3503eb7b1390",
   "date": "2026-12-19"
  },
  "/sizes/20x36x1/": {
-  "hash": "6b64be393c821969",
+  "hash": "2ba2cc019b0bc402",
   "date": "2026-12-19"
  },
  "/sizes/21x21x1/": {
-  "hash": "5565b55aa3c577ac",
+  "hash": "37cb6b36c2da5dd7",
   "date": "2026-12-19"
  },
  "/sizes/21x22x1/": {
-  "hash": "12d1adcca4073e84",
+  "hash": "791ed78cc11ff7d3",
   "date": "2026-12-19"
  },
  "/sizes/21x23x1/": {
-  "hash": "fcc2c46da2cecf09",
+  "hash": "57b48f22e33e332b",
   "date": "2026-12-19"
  },
  "/sizes/22x22x1/": {
-  "hash": "c02cb6fbeeddc81c",
+  "hash": "bf8fce75d17b1f3b",
   "date": "2026-12-19"
  },
  "/sizes/22x24x1/": {
-  "hash": "b9d16c6e6549fdfa",
+  "hash": "43bbcbee7b2e2c00",
   "date": "2026-12-19"
  },
  "/sizes/24x24x1/": {
-  "hash": "3bcca42f5eeb70f2",
+  "hash": "81e25e138271959d",
   "date": "2026-12-19"
  },
  "/sizes/24x25x1/": {
-  "hash": "4338fe067b83bab5",
+  "hash": "d328a45aac0ae5c8",
   "date": "2026-12-19"
  },
  "/sizes/24x30x1/": {
-  "hash": "a90a7cc2d2930f96",
+  "hash": "00bbc0c516dacc7b",
   "date": "2026-12-19"
  },
  "/sizes/24x36x1/": {
-  "hash": "59c83140b9260aab",
+  "hash": "c850b88fc99f52bd",
   "date": "2026-12-19"
  },
  "/sizes/25x25x1/": {
-  "hash": "a1c8673210be8dc7",
+  "hash": "25f4010ed60b8ef5",
   "date": "2026-12-19"
  },
  "/sizes/25x28x1/": {
-  "hash": "85e886388fbc8a8f",
+  "hash": "83d655747e2baf0e",
   "date": "2026-12-19"
  },
  "/sizes/25x32x1/": {
-  "hash": "1ff77c3b501caaad",
+  "hash": "97963df4ca5a430c",
   "date": "2026-12-19"
  },
  "/sizes/30x30x1/": {
-  "hash": "5a098f79a3067a3d",
+  "hash": "a8c1a2837ab71a9d",
   "date": "2026-12-19"
  },
  "/sizes/12x24x2/": {
-  "hash": "5da9c8f3342d2c9e",
+  "hash": "0d00c9883ea6eaca",
   "date": "2026-12-19"
  },
  "/sizes/14x20x2/": {
-  "hash": "496b097a3064bb98",
+  "hash": "7a65816ff8827df2",
   "date": "2026-12-19"
  },
  "/sizes/14x25x2/": {
-  "hash": "197a3a2d367908dd",
+  "hash": "cfd3b0d51122f73b",
   "date": "2026-12-19"
  },
  "/sizes/15x20x2/": {
-  "hash": "a66316818d414270",
+  "hash": "8fbcc49ff901b839",
   "date": "2026-12-19"
  },
  "/sizes/16x16x2/": {
-  "hash": "fd7908f263cf64ce",
+  "hash": "66554c22e1c71f00",
   "date": "2026-12-19"
  },
  "/sizes/16x20x2/": {
-  "hash": "3a13a6519ce1ff8d",
+  "hash": "e6c27a1bcd524f82",
   "date": "2026-12-19"
  },
  "/sizes/16x24x2/": {
-  "hash": "a37f72ecb1894c0a",
+  "hash": "bf2b0bf9989ddd50",
   "date": "2026-12-19"
  },
  "/sizes/16x25x2/": {
-  "hash": "da194159e5d92aa8",
+  "hash": "615c92c5056854cf",
   "date": "2026-12-19"
  },
  "/sizes/18x18x2/": {
-  "hash": "ebf252f5118c356e",
+  "hash": "9d81f8fc50e30d67",
   "date": "2026-12-19"
  },
  "/sizes/18x20x2/": {
-  "hash": "213d2334fd6cb5a9",
+  "hash": "f7ddd97192decdc0",
   "date": "2026-12-19"
  },
  "/sizes/18x24x2/": {
-  "hash": "ed93b9fae3111510",
+  "hash": "25ee592bf9ac96e9",
   "date": "2026-12-19"
  },
  "/sizes/18x25x2/": {
-  "hash": "52912ac44c90d141",
+  "hash": "846325bb0a232b6d",
   "date": "2026-12-19"
  },
  "/sizes/20x20x2/": {
-  "hash": "840323d27f7f8dbd",
+  "hash": "0d3f9f702e53ab5e",
   "date": "2026-12-19"
  },
  "/sizes/20x24x2/": {
-  "hash": "8c33b77cb2328781",
+  "hash": "20219462b6043f3e",
   "date": "2026-12-19"
  },
  "/sizes/20x25x2/": {
-  "hash": "6eec76cd5082a4df",
+  "hash": "0e12b9f18099725b",
   "date": "2026-12-19"
  },
  "/sizes/20x30x2/": {
-  "hash": "0415ac2d152a997c",
+  "hash": "3d5a3a56dd85fc5f",
   "date": "2026-12-19"
  },
  "/sizes/24x24x2/": {
-  "hash": "ca0941f84bde36e5",
+  "hash": "fa47c0b26e6f69f7",
   "date": "2026-12-19"
  },
  "/sizes/24x30x2/": {
-  "hash": "a28384de7c26ab2c",
+  "hash": "969eabcf4083d909",
   "date": "2026-12-19"
  },
  "/sizes/25x25x2/": {
-  "hash": "9e16f741fc6b61d6",
+  "hash": "5e4077e552657b8a",
   "date": "2026-12-19"
  },
  "/sizes/28x30x2/": {
-  "hash": "cd05485e098cd6ac",
+  "hash": "5280cf4619151839",
   "date": "2026-12-19"
  },
  "/sizes/30x32x2/": {
-  "hash": "fe3c1e21d8a4b187",
+  "hash": "c70835fedebd93eb",
   "date": "2026-12-19"
  },
  "/sizes/30x36x2/": {
-  "hash": "efcc16f007ae148d",
+  "hash": "861cdc64eaec3724",
   "date": "2026-12-19"
  },
  "/sizes/12x24x4/": {
-  "hash": "52a373dc3f175da8",
+  "hash": "b19276a75cf75e89",
   "date": "2026-12-19"
  },
  "/sizes/16x20x4/": {
-  "hash": "b5455b2cc40feac1",
+  "hash": "603644d7bf83450c",
   "date": "2026-12-19"
  },
  "/sizes/16x24x4/": {
-  "hash": "0f5a2f8af12beb60",
+  "hash": "3cdc87372f2b1346",
   "date": "2026-12-19"
  },
  "/sizes/16x25x4/": {
-  "hash": "1a7db41177921a24",
+  "hash": "38c5489a0b3f24ec",
   "date": "2026-12-19"
  },
  "/sizes/18x24x4/": {
-  "hash": "109c80a1aef007b8",
+  "hash": "ea733ebf99b979a6",
   "date": "2026-12-19"
  },
  "/sizes/20x20x4/": {
-  "hash": "e064bafc0cbccecf",
+  "hash": "1447468ea3daa7cb",
   "date": "2026-12-19"
  },
  "/sizes/20x24x4/": {
-  "hash": "5a52864a55bf97ba",
+  "hash": "663c8ea3b0f26b89",
   "date": "2026-12-19"
  },
  "/sizes/20x25x4/": {
-  "hash": "66b7a5b38ac8e76c",
+  "hash": "701d77d6d702de10",
   "date": "2026-12-19"
  },
  "/sizes/24x24x4/": {
-  "hash": "762e5f9239370102",
+  "hash": "3ab58ff74cf7f1ad",
   "date": "2026-12-19"
  },
  "/sizes/16x25x5/": {
-  "hash": "130502e11cff11cf",
+  "hash": "0a4aa92f0fdc132a",
   "date": "2026-12-19"
  },
  "/sizes/20x20x5/": {
-  "hash": "dfb529027512227d",
+  "hash": "c0a66748cbab8a9c",
   "date": "2026-12-19"
  },
  "/sizes/20x25x5/": {
-  "hash": "1281ce36f2a648c2",
+  "hash": "5be3e3f84109bb88",
   "date": "2026-12-19"
  },
  "/guides/merv-ratings/": {
-  "hash": "af67abf7a2353f75",
+  "hash": "4a19b83ab2d1a45d",
   "date": "2026-12-19"
  },
  "/guides/find-your-filter-size/": {
-  "hash": "0cb0ce7d218352b5",
+  "hash": "d3144ee14c0f90f3",
   "date": "2026-12-19"
  },
  "/guides/how-often-to-change/": {
-  "hash": "c8904085eb667faf",
+  "hash": "c6e44be9607f8f8f",
   "date": "2026-12-19"
  },
  "/how-we-compare/": {
-  "hash": "89f8a78a6e9a63d8",
+  "hash": "eaae2982e184ef2f",
   "date": "2026-12-19"
  },
  "/disclosure/": {
-  "hash": "c7666cfabd2a6bf4",
+  "hash": "99383fd1f049ecdf",
   "date": "2026-12-19"
  },
  "/privacy/": {
-  "hash": "47798dfbb3941625",
+  "hash": "04b37d7d59d7c4a5",
   "date": "2026-12-19"
  },
  "/about/": {
-  "hash": "4e3859317a362022",
+  "hash": "6e1892ea3c363f4e",
   "date": "2026-12-19"
  },
  "/cheapest-air-filter-store/": {
-  "hash": "85c9a7be944e27bb",
+  "hash": "393c281ac487010b",
   "date": "2026-12-19"
  },
  "/guides/merv-8-vs-11-vs-13/": {
-  "hash": "ec2dd33e4e508f05",
+  "hash": "22f1e414bc233b2a",
   "date": "2026-12-19"
  },
  "/guides/fiberglass-vs-pleated/": {
-  "hash": "a96fb4ed08088fe6",
+  "hash": "ce87ba5775d6b8c9",
   "date": "2026-12-19"
  },
  "/guides/1-inch-vs-4-inch-air-filter/": {
-  "hash": "153e9b93310be1eb",
+  "hash": "72c02f1725d4fcd0",
   "date": "2026-12-19"
  },
  "/merv-8-air-filters/": {
-  "hash": "a2717629af15c649",
+  "hash": "405630b7111838f9",
   "date": "2026-12-19"
  },
  "/merv-11-air-filters/": {
-  "hash": "77de906358ded6e3",
+  "hash": "3ede516786d243d8",
   "date": "2026-12-19"
  },
  "/merv-13-air-filters/": {
-  "hash": "5053ff2a2548359b",
+  "hash": "cf430b43e8a6a291",
   "date": "2026-12-19"
  },
  "/compare/filterbuy-vs-nordic-pure/": {
-  "hash": "973623e1b4e5aca7",
+  "hash": "e9af6f9f87cb4f5c",
   "date": "2026-12-19"
  },
  "/compare/filterbuy-vs-discount-filters/": {
-  "hash": "3c5c6fad0f005845",
+  "hash": "5d47559a447b77a1",
   "date": "2026-12-19"
  },
  "/compare/nordic-pure-vs-discount-filters/": {
-  "hash": "a2f6445ccc122c7e",
+  "hash": "b4cb9ed9e64eb360",
   "date": "2026-12-19"
  },
  "/guides/how-much-do-air-filters-cost/": {
-  "hash": "39453e5bc287919b",
+  "hash": "36af0bb2954493b6",
   "date": "2026-12-19"
  },
  "/guides/air-filter-size-chart/": {
-  "hash": "e842ca2ba2366e9a",
+  "hash": "ad8cc79fbe595799",
   "date": "2026-12-19"
  },
  "/guides/merv-vs-mpr-vs-fpr/": {
-  "hash": "542359bd31b0cbc3",
+  "hash": "593817bc3bee2f94",
   "date": "2026-12-19"
  },
  "/guides/air-filter-direction/": {
-  "hash": "acdfe0dcc369dc60",
+  "hash": "cc86f8fa383929e3",
   "date": "2026-12-19"
  },
  "/price-data/": {
-  "hash": "d35b6437ca1db0b0",
+  "hash": "c02d67e1aa0d7a11",
+  "date": "2026-12-19"
+ },
+ "/dehumidifiers/": {
+  "hash": "5b9a355ba25180df",
+  "date": "2026-12-19"
+ },
+ "/dehumidifiers/alorair/": {
+  "hash": "35cdf1b37ff1da17",
+  "date": "2026-12-19"
+ },
+ "/dehumidifiers/alorair-vs-santa-fe/": {
+  "hash": "a4e202af56da35ab",
+  "date": "2026-12-19"
+ },
+ "/dehumidifiers/alorair-vs-aprilaire/": {
+  "hash": "c97e9412abe58383",
+  "date": "2026-12-19"
+ },
+ "/dehumidifiers/what-size/": {
+  "hash": "a5d7622dd427bf07",
+  "date": "2026-12-19"
+ },
+ "/dehumidifiers/pint-ratings/": {
+  "hash": "5c1212701c8f5365",
+  "date": "2026-12-19"
+ },
+ "/dehumidifiers/running-cost/": {
+  "hash": "70cfa412c9ea8fda",
   "date": "2026-12-19"
  }
 }

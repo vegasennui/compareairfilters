@@ -102,6 +102,8 @@ ${stores ? `<h2>Stores we compare</h2>
 <li>Listings where we can't read the size or pack count with confidence.</li>
 <li>Prices that changed sharply since our last check, until we have confirmed them.</li>
 </ul>
+<h2>Dehumidifiers</h2>
+<p>We rank <a href="/dehumidifiers/">crawl space dehumidifiers</a> by price per pint of daily capacity at 80°F and 60% humidity. AlorAir prices are read from its store every day and hidden after 72 hours. Santa Fe and AprilAire don't publish prices, so we look theirs up at Sylvane by hand and show the date.</p>
 <h2>Limits</h2>
 <p>Prices can change between our check and your visit, and some stores add tax or shipping at checkout. The price at the store's checkout is the one that counts. Coupons, subscriptions and membership prices are not included unless a store lists them as the regular price.</p>
 <p>Spotted a wrong price? Email <a href="mailto:${SITE.email}">${SITE.email}</a>.</p>`, opts),

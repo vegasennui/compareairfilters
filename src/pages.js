@@ -87,6 +87,7 @@ export function homePage(offers, { sample }) {
     ['/compare/filterbuy-vs-nordic-pure/', 'Filterbuy vs Nordic Pure', 'Like-for-like prices, checked daily'],
     ['/guides/merv-vs-mpr-vs-fpr/', 'MERV vs MPR vs FPR', 'Match the three rating scales'],
     ['/guides/air-filter-direction/', 'Which way it goes', 'What the arrow on the frame means'],
+    ['/dehumidifiers/', 'Crawl space dehumidifiers', 'Prices compared by real capacity'],
   ].map(([href, title, text]) => `<a class="link-card" href="${href}"><b>${title}</b><span>${text}</span></a>`).join('')}</div>
 </section>`;
   return page({

@@ -25,6 +25,7 @@ jobs:
       filterbuy: ${{ steps.filterbuy.outcome }}
       discountfilters: ${{ steps.discountfilters.outcome }}
       nordicpure_hours: ${{ steps.nordicpure_age.outputs.hours }}
+      alorair: ${{ steps.alorair.outcome }}
     steps:
       # The branch tip, not the pushed commit: if this run waited behind a price
       # refresh, it must build with the prices that refresh just saved.
@@ -66,6 +67,12 @@ jobs:
       - name: Import Nordic Pure prices
         if: steps.nordicpure.outcome == 'success'
         run: npm run import -- data/imports/nordicpure.csv --source nordicpure
+
+      - name: Collect AlorAir dehumidifier prices
+        id: alorair
+        if: github.event_name != 'push'   # code pushes rebuild from saved prices
+        continue-on-error: true
+        run: node src/collectors/alorair.js
 
       - name: See how old the Nordic Pure prices are
         id: nordicpure_age
@@ -112,9 +119,9 @@ jobs:
     if: github.event_name != 'push'
     runs-on: ubuntu-latest
     steps:
-      - if: needs.build.outputs.filterbuy == 'failure' || needs.build.outputs.discountfilters == 'failure'
+      - if: needs.build.outputs.filterbuy == 'failure' || needs.build.outputs.discountfilters == 'failure' || needs.build.outputs.alorair == 'failure'
         run: |
-          echo "Filterbuy: ${{ needs.build.outputs.filterbuy }}, Discount Filters: ${{ needs.build.outputs.discountfilters }}"
+          echo "Filterbuy: ${{ needs.build.outputs.filterbuy }}, Discount Filters: ${{ needs.build.outputs.discountfilters }}, AlorAir: ${{ needs.build.outputs.alorair }}"
           exit 1
       - if: always() && fromJSON(needs.build.outputs.nordicpure_hours) > 36
         run: |

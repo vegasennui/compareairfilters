@@ -20,6 +20,7 @@ import {
   CHART_PATH, sizeChartPage, SCALES_PATH, scalesPage, DIRECTION_PATH, directionPage,
 } from './landing.js';
 import { DATA_PATH, dataPage, dataFiles } from './ai.js';
+import { loadDehumidifiers, dehumidifierPages, dehumidifierJson } from './dehumidifiers.js';
 
 const sample = process.argv.includes('--sample');
 const acceptChanges = process.argv.includes('--accept-price-changes');
@@ -57,6 +58,8 @@ pages.set(CHART_PATH, sizeChartPage(published, opts));
 pages.set(SCALES_PATH, scalesPage(opts));
 pages.set(DIRECTION_PATH, directionPage(opts));
 pages.set(DATA_PATH, dataPage(published, opts));
+const dehumidifiers = loadDehumidifiers();
+for (const [path, html] of Object.entries(dehumidifierPages(dehumidifiers, opts))) pages.set(path, html);
 
 for (const [path, html] of pages) {
   const file = join(OUT, path, 'index.html');
@@ -75,6 +78,7 @@ put('img/air-filter-direction.svg', directionSvg());
 if (!sample) {
   put('data/air-filter-prices.csv', pricesCsv(published, today));
   for (const [path, text] of Object.entries(dataFiles(published))) put(path, text);
+  put('data/dehumidifiers.json', dehumidifierJson(dehumidifiers));
 }
 
 // The sitemap's dates must be honest or search engines ignore them, so a page's date

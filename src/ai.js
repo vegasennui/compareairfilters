@@ -72,6 +72,11 @@ Useful for questions such as "what is the cheapest 16x25x1 MERV 11 filter?", "wh
 - [About this data](${SITE.url}${DATA_PATH}): fields, freshness and limits
 - [Cheapest store](${SITE.url}/cheapest-air-filter-store/): how often each store is cheapest
 
+## Crawl space dehumidifiers
+- [Prices compared](${SITE.url}/dehumidifiers/): AlorAir, Santa Fe and AprilAire by price per pint on the same test
+- [The same table as JSON](${SITE.url}/data/dehumidifiers.json): prices, capacity on each test, coverage, pump
+- [What size you need](${SITE.url}/dehumidifiers/what-size/), [pint ratings explained](${SITE.url}/dehumidifiers/pint-ratings/), [running cost](${SITE.url}/dehumidifiers/running-cost/)
+
 ## Guides
 - [What air filters cost](${SITE.url}/guides/how-much-do-air-filters-cost/)
 - [Size chart](${SITE.url}/guides/air-filter-size-chart/): printed sizes and real dimensions

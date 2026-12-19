@@ -1,0 +1,65 @@
+{
+ "checkedAt": "2026-12-19T17:58:23.764Z",
+ "prices": {
+  "HD35PS": {
+   "price": 399.72,
+   "inStock": true
+  },
+  "HD35P": {
+   "price": 431.69,
+   "inStock": true
+  },
+  "D35": {
+   "price": 337.24,
+   "inStock": true
+  },
+  "HD55": {
+   "price": 509.71,
+   "inStock": true
+  },
+  "HD55S": {
+   "price": 505.95,
+   "inStock": true
+  },
+  "HDi55": {
+   "price": 626.99,
+   "inStock": true
+  },
+  "HD55P": {
+   "price": 583.28,
+   "inStock": true
+  },
+  "HDi65S": {
+   "price": 604.53,
+   "inStock": true
+  },
+  "G60": {
+   "price": 559.73,
+   "inStock": true
+  },
+  "G60P": {
+   "price": 637.68,
+   "inStock": true
+  },
+  "G85P": {
+   "price": 719.28,
+   "inStock": true
+  },
+  "HD90": {
+   "price": 837.69,
+   "inStock": true
+  },
+  "HDi90": {
+   "price": 917.69,
+   "inStock": true
+  },
+  "HDi100": {
+   "price": 1050,
+   "inStock": true
+  },
+  "HDi120": {
+   "price": 1279.2,
+   "inStock": true
+  }
+ }
+}

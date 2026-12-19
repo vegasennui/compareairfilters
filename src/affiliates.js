@@ -15,6 +15,11 @@
 // DiscountFilterStore 126373, FiltersFast 73760):
 //   'STORE': 'https://www.awin1.com/cread.php?awinmid=ADVERTISER&awinaffid=3192389&ued={url}',
 //
+// Dehumidifiers: the AlorAir crawl space store is Awin advertiser 104549 (not 124284 or
+// 126513, which are other AlorAir listings). Not applied to yet on Dec 19, 2026. Once approved, add:
+//   'AlorAir': 'https://www.awin1.com/cread.php?awinmid=104549&awinaffid=3192389&ued={url}',
+// Sylvane's program is on CJ Affiliate.
+//
 // Rakuten Advertising: account active since Dec 18, 2026. Once a store approves
 // you, create a deep link in the dashboard and copy its id= value (a short code,
 // not the numeric site id). Factory Direct Filters is advertiser 40213:

@@ -105,6 +105,58 @@ document.querySelectorAll('[data-calc]').forEach((form) => {
   run();
 });
 
+// Dehumidifier size calculator: what covers the space, cheapest first. AlorAir prices are
+// left out if the page is stale (the marker is removed with the old prices above).
+document.querySelectorAll('[data-dehu-size]').forEach((form) => {
+  const models = JSON.parse(form.dataset.models);
+  const fresh = Boolean(form.querySelector('[data-live]'));
+  const { area, seal, pump } = form.elements;
+  const out = form.querySelector('[data-out]');
+  const el = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
+  const usd = (n) => n.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+  const priceOf = (m) => (m.live && !fresh ? null : m.price);
+  const run = () => {
+    const need = Number(area.value);
+    if (!(need > 0)) { out.textContent = 'Enter your square feet to see what fits.'; return; }
+    const fits = models.filter((m) => m.covers[seal.value] >= need && (!pump.value || m.pump))
+      .sort((a, b) => (priceOf(a) ?? 1e9) - (priceOf(b) ?? 1e9) || a.pints - b.pints);
+    if (!fits.length) { out.textContent = 'No single model here covers that. Use two units, or seal the space better first.'; return; }
+    const list = document.createElement('ol');
+    for (const m of fits.slice(0, 3)) {
+      const li = document.createElement('li');
+      const a = Object.assign(el('a', `View at ${m.store}`), { href: m.url, target: '_blank', rel: 'sponsored nofollow noopener' });
+      a.dataset.store = m.store; a.dataset.product = m.id;
+      const price = priceOf(m);
+      li.append(el('strong', m.name), `: ${price ? `${usd(price)}, ` : ''}${m.pints} pints a day, covers about ${m.covers[seal.value].toLocaleString('en-US')} sq ft${m.pump ? ', built-in pump' : ''}. `, a);
+      list.append(li);
+    }
+    out.replaceChildren(el('b', fits.length === 1 ? '1 model fits' : `${fits.length} models fit`), el('span', fits.length > 3 ? '. The 3 cheapest:' : fits.length > 1 ? ', cheapest first:' : ':'), list);
+  };
+  form.addEventListener('input', run);
+  form.addEventListener('change', run);
+  run();
+});
+
+// Dehumidifier running cost.
+document.querySelectorAll('[data-dehu-cost]').forEach((form) => {
+  const { model, pints, months, rate } = form.elements;
+  const out = form.querySelector('[data-out]');
+  const usd = (n) => n.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+  const run = () => {
+    const most = Number(model.selectedOptions[0].dataset.most);
+    const p = Number(pints.value), n = Math.min(12, Number(months.value)), r = Number(rate.value) / 100;
+    if (!(p > 0 && n > 0 && r > 0)) { out.textContent = 'Fill in every box to see the cost.'; return; }
+    const used = Math.min(p, most);
+    const month = used * 0.473176 / Number(model.value) * r * 365 / 12;
+    const total = document.createElement('b');
+    total.textContent = `About ${usd(month)} a month`;
+    out.replaceChildren(total, `, or ${usd(month * n)} a year.${p > most ? ` This model removed at most ${most} pints a day in its test, so that is the cost of running non-stop.` : ''}`);
+  };
+  form.addEventListener('input', run);
+  form.addEventListener('change', run);
+  run();
+});
+
 // "Checked 3 hours ago" from the exact time.
 document.querySelectorAll('time[data-ago]').forEach((t) => {
   const h = (Date.now() - new Date(t.dateTime)) / 36e5;
@@ -113,9 +165,9 @@ document.querySelectorAll('time[data-ago]').forEach((t) => {
   t.title = new Date(t.dateTime).toLocaleString();
 });
 
-// Count clicks through to stores, by store and filter size (no-op without analytics).
+// Count clicks through to stores, by store and filter size or product (no-op without analytics).
 document.addEventListener('click', (e) => {
   const link = e.target.closest?.('a[data-store]');
   if (!link || !window.gtag) return;
-  gtag('event', 'store_click', { store: link.dataset.store, filter_size: location.pathname.match(/^\/sizes\/([^/]+)/)?.[1] });
+  gtag('event', 'store_click', { store: link.dataset.store, filter_size: location.pathname.match(/^\/sizes\/([^/]+)/)?.[1], product: link.dataset.product });
 });
