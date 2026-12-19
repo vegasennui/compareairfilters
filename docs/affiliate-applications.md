@@ -29,10 +29,11 @@ site is below.
   site yet (their sites blocked price collection or weren't tried). Their
   Awin product feeds would add their prices once approved. Custom Filters
   Direct's Awin page (107097) was gone on December 17, 2026.
-- **Rakuten Advertising** (Discount Filters): sign-up form filled with the
-  name and hello@compareairfilters.com, waiting for the owner to set a
-  password and press Register. Then verify the email and finish the
-  onboarding; Discount Filters is listed there at about 5%.
+- **Rakuten Advertising**: account active since December 18, 2026. Discount
+  Filters isn't there, despite what affiliate directories say. Filterbuy
+  shows up in search, but its program pages are gone. Factory Direct Filters
+  (40213) is open, deep links and a product catalog included; not applied yet.
+  Its terms keep commission rates confidential, so don't write them here.
 
 ## Where each store's program is
 
@@ -42,10 +43,10 @@ site is below.
 | Home Depot | Impact | Same Impact account. Big retailers often turn down brand-new sites; reapply once there is traffic. |
 | Walmart | Impact | Same as Home Depot. |
 | Nordic Pure | Awin | Their [affiliate page](https://www.nordicpure.com/welcome-to-our-affiliate-network/) says to join Awin and search for "Nordic Pure". No brand-keyword ads allowed. |
-| Discount Filters | Rakuten Advertising, also listed on FlexOffers | Listed at about 4–10% with a 10–30 day cookie, depending on the listing. Check the live terms. |
+| Discount Filters | None found | Not on Rakuten or FlexOffers on December 18, 2026. Sovrn Commerce has a page for it; rates show only after sign-up. |
 
-Order: Impact first (one account covers three stores), then Awin, then Rakuten or
-FlexOffers. Amazon Associates can wait: new accounts must make 3 sales in 180 days.
+Order: Impact first (one account covers three stores), then Awin, then Rakuten.
+Amazon Associates can wait: new accounts must make 3 sales in 180 days.
 
 ## Have ready (goes only into the network's own forms)
 

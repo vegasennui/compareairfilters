@@ -90,7 +90,7 @@ the owner's own accounts, so they are not automated:
   `/sitemap.xml` is submitted; Google read it and found 83 pages. Bing already gets every
   deploy through IndexNow; Bing Webmaster Tools can import the Search Console property.
 - **Affiliate programs:** Filterbuy, Home Depot and Walmart (Impact), Nordic Pure (Awin),
-  Discount Filters (Rakuten Advertising or FlexOffers). Answers ready to paste are in
+  Factory Direct Filters (Rakuten; not applied yet). Answers ready to paste are in
   `docs/affiliate-applications.md`. Then paste each deep-link template into `src/affiliates.js`.
   Set `amazonAssociate: true` in `src/site.js` only once Amazon accepts the site.
 - **Google Analytics:** on since December 18, 2026, in the owner's Google account (account

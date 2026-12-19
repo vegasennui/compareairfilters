@@ -15,8 +15,11 @@
 // DiscountFilterStore 126373, FiltersFast 73760):
 //   'STORE': 'https://www.awin1.com/cread.php?awinmid=ADVERTISER&awinaffid=3192389&ued={url}',
 //
-// Rakuten Advertising (Discount Filters): use your site id and the advertiser id:
-//   'Discount Filters': 'https://click.linksynergy.com/deeplink?id=SITEID&mid=ADVERTISER&murl={url}',
+// Rakuten Advertising: account active since Dec 18, 2026. Once a store approves
+// you, create a deep link in the dashboard and copy its id= value (a short code,
+// not the numeric site id). Factory Direct Filters is advertiser 40213:
+//   'STORE': 'https://click.linksynergy.com/deeplink?id=CODE&mid=ADVERTISER&murl={url}',
+// Discount Filters had no program there on Dec 18, 2026.
 //
 // Leave a store out to link to it directly.
 export const AFFILIATE_LINKS = {
