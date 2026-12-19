@@ -259,7 +259,10 @@ export function costPage(offers, { sample }) {
     description: 'Lowest and median online price per filter, in US dollars, for common furnace and AC filter sizes and MERV rating groups. Includes shipping where the store publishes it. Updated daily.',
     url: SITE.url + COST_PATH, isAccessibleForFree: true, dateModified: new Date().toISOString().slice(0, 10),
     creator: { '@type': 'Organization', name: SITE.name, url: `${SITE.url}/` },
-    distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: `${SITE.url}/data/air-filter-prices.csv` }],
+    distribution: [
+      { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: `${SITE.url}/data/air-filter-prices.csv` },
+      { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: `${SITE.url}/data/prices.json` },
+    ],
   });
   return page({
     path: COST_PATH, body, sample, noindex: !sum.length, schema,

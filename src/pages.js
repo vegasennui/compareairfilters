@@ -3,6 +3,7 @@ import { RATING_GROUPS, ratingGroup, ratingLabel, rankOffers } from './lib/offer
 import { page, esc, money, sizeLabel, breadcrumbs, timeAgo } from './lib/html.js';
 import { series, sparkline } from './lib/history.js';
 import { storeLink } from './affiliates.js';
+import { sizePrices } from './ai.js';
 
 const sizePath = (s) => `/sizes/${s}/`;
 
@@ -294,6 +295,7 @@ ${near.length || otherDepths.length ? `<section class="wrap section">
       : `Compare ${size} furnace and AC filter prices across stores by price per filter and MERV rating. Prices checked in the last 72 hours.`,
     body, sample,
     noindex: list.length === 0,
+    json: sizePrices(size, list) ? `/data/sizes/${size}.json` : null,
     schema: breadcrumbs([['Home', '/'], ['Sizes', '/sizes/'], [size, sizePath(size)]]),
   });
 }

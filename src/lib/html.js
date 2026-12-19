@@ -24,7 +24,7 @@ const FOOTER = [
     ['/guides/fiberglass-vs-pleated/', 'Fiberglass vs pleated'], ['/guides/1-inch-vs-4-inch-air-filter/', '1 vs 2 vs 4 inch'],
     ['/guides/how-often-to-change/', 'How often to change'], ['/guides/air-filter-direction/', 'Which way it goes'],
   ]],
-  ['This site', [['/about/', 'About'], ['/how-we-compare/', 'How we compare'], ['/disclosure/', 'Disclosure'], ['/privacy/', 'Privacy']]],
+  ['This site', [['/about/', 'About'], ['/how-we-compare/', 'How we compare'], ['/price-data/', 'Price data'], ['/disclosure/', 'Disclosure'], ['/privacy/', 'Privacy']]],
 ];
 
 // Structured data for a guide: breadcrumb plus article.
@@ -57,7 +57,7 @@ if (location.hostname === '${new URL(SITE.url).hostname}') {
 </script>`;
 }
 
-export function page({ path, title, description, body, sample = false, noindex = false, schema = null }) {
+export function page({ path, title, description, body, sample = false, noindex = false, schema = null, json = null }) {
   const canonical = SITE.url + path;
   return `<!DOCTYPE html>
 <html lang="en">
@@ -67,6 +67,7 @@ export function page({ path, title, description, body, sample = false, noindex =
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${canonical}">
+${json && !sample ? `<link rel="alternate" type="application/json" href="${json}">` : ''}
 ${noindex || sample ? '<meta name="robots" content="noindex">' : ''}
 ${path === '/' ? `<meta name='impact-site-verification' value='${SITE.impactVerification}'>` : ''}
 <meta property="og:title" content="${esc(title)}">

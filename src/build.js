@@ -19,6 +19,7 @@ import {
   MERV_HUBS, mervHubPage, STORE_PAIRS, pairPath, storeVsPage, COST_PATH, costPage, pricesCsv,
   CHART_PATH, sizeChartPage, SCALES_PATH, scalesPage, DIRECTION_PATH, directionPage,
 } from './landing.js';
+import { DATA_PATH, dataPage, dataFiles } from './ai.js';
 
 const sample = process.argv.includes('--sample');
 const acceptChanges = process.argv.includes('--accept-price-changes');
@@ -55,6 +56,7 @@ pages.set(COST_PATH, costPage(published, opts));
 pages.set(CHART_PATH, sizeChartPage(published, opts));
 pages.set(SCALES_PATH, scalesPage(opts));
 pages.set(DIRECTION_PATH, directionPage(opts));
+pages.set(DATA_PATH, dataPage(published, opts));
 
 for (const [path, html] of pages) {
   const file = join(OUT, path, 'index.html');
@@ -70,7 +72,10 @@ writeFileSync(join(OUT, '404.html'), page({
 const put = (path, text) => { const file = join(OUT, path); mkdirSync(dirname(file), { recursive: true }); writeFileSync(file, text); };
 for (const s of SIZES) put(`img/${s}-air-filter-size.svg`, sizeSvg(s));
 put('img/air-filter-direction.svg', directionSvg());
-if (!sample) put('data/air-filter-prices.csv', pricesCsv(published, today));
+if (!sample) {
+  put('data/air-filter-prices.csv', pricesCsv(published, today));
+  for (const [path, text] of Object.entries(dataFiles(published))) put(path, text);
+}
 
 // The sitemap's dates must be honest or search engines ignore them, so a page's date
 // moves only when its content does ("checked 3 h ago" times don't count).
