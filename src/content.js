@@ -89,7 +89,7 @@ export function contentPages(opts) {
 <li><b>We collect prices</b> from store product feeds supplied through affiliate networks, and from the public product pages of stores that allow it. We check prices every day.</li>
 <li><b>We read each listing</b> for its size, MERV (or MPR/FPR) rating and pack count.</li>
 <li><b>We calculate price per filter:</b> pack price plus shipping, where the store publishes shipping, divided by the number of filters.</li>
-<li><b>We rank cheapest first</b> within each size. Commission never changes the order.</li>
+<li><b>We rank cheapest first</b> within each size. Commission never changes the order. Pages open on pleated filters (MERV 8 and up), the type most homes use; basic MERV 1–7 filters have their own tab.</li>
 </ol>
 ${stores ? `<h2>Stores we compare</h2>
 <p>Right now: ${stores.join(', ')}. We add stores as we confirm we can check their prices reliably.</p>

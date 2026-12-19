@@ -128,3 +128,23 @@ test('analytics loads only with a measurement ID, and the privacy page says so',
     assert.throws(render);
   } finally { SITE.gaMeasurementId = saved; }
 });
+
+test('size pages open on the 10 cheapest pleated filters, with basic ones in their own tab', async () => {
+  const { sizePage, FIRST_ROWS } = await import('../src/pages.js');
+  const at = new Date().toISOString();
+  const o = (merv, perFilter) => ({ ...offer('16x25x1', 'Store', merv, perFilter), title: `MERV ${merv} at ${perFilter}`, url: 'https://shop.example/', price: perFilter * 6, checkedAt: at });
+  const rowsOf = (html) => [...html.matchAll(/<tr data-group="([^"]+)"( data-pleated)?( hidden)?>[\s\S]*?<\/tr>/g)];
+  const html = sizePage('16x25x1', [o(4, 3), ...Array.from({ length: 12 }, (_, i) => o(i % 2 ? 8 : 13, 6 + i))], { sample: false });
+  const rows = rowsOf(html);
+  const visible = rows.filter((r) => !r[3]);
+  assert.equal(rows.length, 13);
+  assert.equal(visible.length, FIRST_ROWS);
+  assert.ok(visible.every((r) => r[2]), 'only pleated rows are visible');
+  assert.match(visible[0][0], /Cheapest/);
+  assert.equal(html.match(/class="badge">Cheapest/g).length, 1);
+  assert.match(html, /aria-pressed="true" data-filter="pleated"/);
+  assert.match(html, /Show all 12</);
+  assert.equal(html.match(/class="best-card"/g).length, 2, 'no card for basic filters when there are pleated ones');
+  const basicOnly = rowsOf(sizePage('16x25x1', [o(4, 3)], { sample: false }));
+  assert.equal(basicOnly.filter((r) => !r[3]).length, 1, 'a size with only basic filters still shows them');
+});

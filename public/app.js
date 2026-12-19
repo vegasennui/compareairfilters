@@ -22,6 +22,9 @@
 (() => {
   const rows = [...document.querySelectorAll('.offers tbody tr')];
   const stale = rows.filter((r) => (Date.now() - new Date(r.querySelector('time')?.dateTime)) / 36e5 > 72);
+  document.querySelectorAll('.best-card[data-checked]').forEach((c) => {
+    if ((Date.now() - new Date(c.dataset.checked)) / 36e5 > 72) c.remove();
+  });
   if (!stale.length) return;
   stale.forEach((r) => r.remove());
   const table = document.querySelector('.offers');
@@ -33,29 +36,49 @@
   table.closest('.table-wrap').before(note);
   if (stale.length === rows.length) {
     table.closest('.table-wrap').remove();
-    document.querySelectorAll('.best-cards, .filter-tabs').forEach((el) => el.remove());
+    document.querySelectorAll('.best-cards, .filter-tabs, .show-all').forEach((el) => el.remove());
     const lede = document.querySelector('[data-price-lede]');
     if (lede) lede.textContent = 'Compare packs for this size by price per filter.';
   }
 })();
 
-// Rating filter on size pages.
+// Rating tabs on size pages. Each tab shows its 10 cheapest rows until "Show all".
 document.querySelectorAll('.filter-tabs').forEach((bar) => {
-  const rows = document.querySelectorAll('.offers tbody tr');
+  const rows = [...document.querySelectorAll('.offers tbody tr')];
+  const buttons = [...bar.querySelectorAll('button')];
+  const more = document.querySelector('.show-all');
+  const moreBtn = more.querySelector('button');
+  const first = Number(moreBtn.dataset.first);
+  const inTab = (r, tab) => tab === 'all' || (tab === 'pleated' ? 'pleated' in r.dataset : r.dataset.group === tab);
+  const show = (tab, all) => {
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === tab)));
+    const list = rows.filter((r) => inTab(r, tab));
+    const shown = new Set(all ? list : list.slice(0, first));
+    rows.forEach((r) => {
+      r.hidden = !shown.has(r);
+      r.querySelector('.c-rank').innerHTML = r === list[0] ? '<span class="badge">Cheapest</span>' : '';
+    });
+    more.hidden = list.length <= shown.size;
+    moreBtn.textContent = `Show all ${list.length}`;
+    return list;
+  };
+  const current = () => buttons.find((b) => b.getAttribute('aria-pressed') === 'true').dataset.filter;
   bar.addEventListener('click', (e) => {
     const btn = e.target.closest('button');
-    if (!btn) return;
-    bar.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-    const f = btn.dataset.filter;
-    let first = true;
-    rows.forEach((r) => {
-      const show = f === 'all' || r.dataset.group === f;
-      r.hidden = !show;
-      const badge = r.querySelector('.c-rank');
-      if (badge) badge.innerHTML = show && first ? '<span class="badge">Cheapest</span>' : '';
-      if (show) first = false;
-    });
+    if (btn) show(btn.dataset.filter, false);
   });
+  moreBtn.addEventListener('click', () => {
+    const list = show(current(), true);
+    list[first]?.querySelector('a').focus({ preventScroll: true }); // keep keyboard users in place
+  });
+  // Old prices may have been removed above, so recount and refill the first rows.
+  buttons.forEach((b) => {
+    const n = rows.filter((r) => inTab(r, b.dataset.filter)).length;
+    b.querySelector('[data-count]').textContent = n;
+    if (!n) b.hidden = true;
+  });
+  const start = buttons.find((b) => b.dataset.filter === current() && !b.hidden) ?? buttons.find((b) => !b.hidden);
+  if (start) show(start.dataset.filter, false);
 });
 
 // "Checked 3 hours ago" from the exact time.

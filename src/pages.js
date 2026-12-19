@@ -8,7 +8,11 @@ const sizePath = (s) => `/sizes/${s}/`;
 
 // Headline prices use pleated filters (MERV 8+, or a brand rating). Cheap
 // fiberglass MERV 1–7 filters are still listed but would mislead as "from" prices.
-const headline = (offers) => offers.filter((o) => o.rating && ratingGroup(o.rating) !== 'merv-1-7');
+const isPleated = (o) => Boolean(o.rating) && ratingGroup(o.rating) !== 'merv-1-7';
+const headline = (offers) => offers.filter(isPleated);
+
+// Size pages open on pleated filters and show this many rows until "Show all".
+export const FIRST_ROWS = 10;
 
 function cheapestBy(offers, fn) {
   const best = new Map();
@@ -102,10 +106,10 @@ export function sizesIndexPage(offers, { sample }) {
 }
 
 // ---------- One size ----------
-function offerRow(o, rank) {
+function offerRow(o, { hidden, cheapest }) {
   const ship = o.shipping === null ? '<span class="muted">+ shipping</span>' : o.shipping === 0 ? 'Free shipping' : `+ ${money(o.shipping)} shipping`;
-  return `<tr data-group="${ratingGroup(o.rating)}">
-    <td class="c-rank">${rank === 0 ? '<span class="badge">Cheapest</span>' : ''}</td>
+  return `<tr data-group="${ratingGroup(o.rating)}"${isPleated(o) ? ' data-pleated' : ''}${hidden ? ' hidden' : ''}>
+    <td class="c-rank">${cheapest ? '<span class="badge">Cheapest</span>' : ''}</td>
     <td class="c-per"><b>${money(o.perFilter)}</b><span class="muted"> / filter</span></td>
     <td class="c-item"><span class="item-title">${esc(o.title)}</span><span class="muted">${esc(o.retailer)} · ${ratingLabel(o.rating)} · ${o.packCount}-pack</span></td>
     <td class="c-pack">${money(o.price)}<span class="muted">${ship}</span></td>
@@ -126,26 +130,40 @@ export function sizePage(size, offers, { sample, history = {} }) {
   const lowest = rankOffers(headline(list))[0];
   const months = changeMonths(size);
 
+  // Tabs: pleated first, then each rating, then everything.
+  const pleated = headline(list);
+  const view = pleated.length ? pleated : list;
+  const firstRows = new Set(view.slice(0, FIRST_ROWS));
+  const tabs = [
+    ...(pleated.length ? [['pleated', 'Pleated, MERV 8+', pleated.length]] : []),
+    ...groups.map((g) => [g.id, g.label, list.filter((o) => ratingGroup(o.rating) === g.id).length]),
+    ...(pleated.length < list.length ? [['all', 'All', list.length]] : []),
+  ];
+  const startTab = pleated.length ? 'pleated' : 'all';
+  const basic = best.get('merv-1-7');
+
   const table = list.length ? `
   <div class="best-cards">
-    ${groups.map((g) => {
+    ${groups.filter((g) => !pleated.length || g.id !== 'merv-1-7').map((g) => {
       const o = best.get(g.id);
-      return `<div class="best-card"><p class="best-label">${g.label}</p><p class="best-price">${money(o.perFilter)}<span>/filter</span></p><p class="muted">${esc(o.retailer)} · ${o.packCount}-pack</p><p class="best-year">About ${money(o.perFilter * 12 / (g.id === 'merv-1-7' && d === 1 ? 1 : months))} a year</p></div>`;
+      return `<div class="best-card" data-checked="${esc(o.checkedAt)}"><p class="best-label">${g.label}</p><p class="best-note">${g.note}</p><p class="best-price">${money(o.perFilter)}<span>/filter</span></p><p class="muted">${esc(o.retailer)} · ${o.packCount}-pack</p><p class="best-year">About ${money(o.perFilter * 12 / (g.id === 'merv-1-7' && d === 1 ? 1 : months))} a year</p><a class="btn" href="${esc(storeLink(o))}" data-store="${esc(o.retailer)}" rel="sponsored nofollow noopener" target="_blank">View at ${esc(o.retailer)}</a></div>`;
     }).join('')}
   </div>
 
   <div class="filter-tabs" role="toolbar" aria-label="Filter by rating">
-    <button type="button" aria-pressed="true" data-filter="all">All (${list.length})</button>
-    ${groups.map((g) => `<button type="button" aria-pressed="false" data-filter="${g.id}">${g.label} (${list.filter((o) => ratingGroup(o.rating) === g.id).length})</button>`).join('')}
+    ${tabs.map(([id, label, n]) => `<button type="button" aria-pressed="${id === startTab}" data-filter="${id}">${label} (<span data-count>${n}</span>)</button>`).join('')}
   </div>
+  ${pleated.length && basic ? `<p class="hint">Basic MERV 1–7 filters start at ${money(basic.perFilter)} and have their own tab. <a href="/guides/fiberglass-vs-pleated/">Fiberglass vs pleated</a></p>` : ''}
 
   <div class="table-wrap">
   <table class="offers">
     <caption class="sr-only">${sizeLabel(size)} filter prices, cheapest per filter first</caption>
     <thead><tr><th class="c-rank"><span class="sr-only">Rank</span></th><th>Per filter</th><th>Pack</th><th>Pack price</th><th>Checked</th><th><span class="sr-only">Link</span></th></tr></thead>
-    <tbody>${list.map((o, i) => offerRow(o, i)).join('')}</tbody>
+    <tbody>${list.map((o) => offerRow(o, { hidden: !firstRows.has(o), cheapest: o === view[0] })).join('')}</tbody>
   </table>
   </div>
+  <noscript><style>.offers tr[hidden] { display: revert; } .show-all { display: none; }</style></noscript>
+  <p class="show-all"${view.length > FIRST_ROWS ? '' : ' hidden'}><button type="button" class="btn btn-quiet" data-first="${FIRST_ROWS}">Show all ${view.length}</button></p>
   <p class="hint">Yearly cost assumes a change every ${months} months, a typical interval for ${d}-inch pleated filters${d === 1 ? ' (fiberglass: every month)' : ''}. <a href="/guides/how-often-to-change/">How often to change</a></p>
   <p class="hint">Sorted by price per filter including shipping where the store publishes it. Prices and stock change often; the store's checkout price is final. We may earn a commission from these links. <a href="/disclosure/">Disclosure</a></p>
   ` : `<div class="empty"><h2>Prices for ${sizeLabel(size)} are on the way</h2><p>We only show prices we have checked in the last 72 hours. In the meantime, read <a href="/guides/merv-ratings/">which MERV rating you need</a>.</p></div>`;
