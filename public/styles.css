@@ -33,6 +33,10 @@ h2 { font-size: 1.35rem; margin: 1.6em 0 0.6em; }
 
 .sample-banner { background: var(--warn-soft); border-bottom: 1px solid #f0d98a; padding: 8px 20px; text-align: center; font-size: 0.92rem; }
 
+/* Affiliate networks require this above the fold, in colour, at body-text size. */
+.disclosure { margin: 0; padding: 8px 0; background: var(--accent-soft); color: var(--accent-ink); font-size: 1rem; }
+.disclosure .wrap { display: block; }
+
 .site-header { background: var(--card); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; flex-wrap: wrap; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-size: 1.1rem; }

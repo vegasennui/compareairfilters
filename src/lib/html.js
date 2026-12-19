@@ -67,6 +67,7 @@ ${sample ? '<div class="sample-banner" role="note"><strong>Preview with sample p
     <nav aria-label="Main">${NAV.map(([href, label]) => `<a href="${href}"${path.startsWith(href) ? ' aria-current="page"' : ''}>${label}</a>`).join('')}</nav>
   </div>
 </header>
+<p class="disclosure" role="note"><span class="wrap"><b>Disclosure:</b> We earn a commission when you buy through some of our store links. It never changes the order of prices.</span></p>
 <main id="main">
 ${body}
 </main>

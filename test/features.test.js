@@ -148,3 +148,9 @@ test('size pages open on the 10 cheapest pleated filters, with basic ones in the
   const basicOnly = rowsOf(sizePage('16x25x1', [o(4, 3)], { sample: false }));
   assert.equal(basicOnly.filter((r) => !r[3]).length, 1, 'a size with only basic filters still shows them');
 });
+
+test('every page shows the affiliate disclosure before its content', () => {
+  const html = page({ path: '/', title: 't', description: 'd', body: 'BODY' });
+  const at = html.indexOf('<b>Disclosure:</b> We earn a commission');
+  assert.ok(at > 0 && at < html.indexOf('<main'));
+});
