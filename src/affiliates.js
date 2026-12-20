@@ -16,8 +16,7 @@
 //   'STORE': 'https://www.awin1.com/cread.php?awinmid=ADVERTISER&awinaffid=3192389&ued={url}',
 //
 // Dehumidifiers: the AlorAir crawl space store is Awin advertiser 104549 (not 124284 or
-// 126513, which are other AlorAir listings). Applied Dec 19, 2026, pending. Once approved, add:
-//   'AlorAir': 'https://www.awin1.com/cread.php?awinmid=104549&awinaffid=3192389&ued={url}',
+// 126513, which are other AlorAir listings). Approved Dec 20, 2026.
 // Sylvane's program is on CJ Affiliate.
 //
 // Rakuten Advertising: account active since Dec 18, 2026. Once a store approves
@@ -29,6 +28,7 @@
 // Leave a store out to link to it directly.
 export const AFFILIATE_LINKS = {
   'Nordic Pure': 'https://www.awin1.com/cread.php?awinmid=88957&awinaffid=3192389&ued={url}',
+  'AlorAir': 'https://www.awin1.com/cread.php?awinmid=104549&awinaffid=3192389&ued={url}',
 };
 
 export function storeLink(offer) {
