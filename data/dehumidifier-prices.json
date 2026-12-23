@@ -1,12 +1,12 @@
 {
- "checkedAt": "2026-12-22T18:12:04.049Z",
+ "checkedAt": "2026-12-23T18:03:55.652Z",
  "prices": {
   "HD35PS": {
    "price": 399.72,
    "inStock": true
   },
   "HD35P": {
-   "price": 431.69,
+   "price": 356.57,
    "inStock": true
   },
   "D35": {
@@ -22,7 +22,7 @@
    "inStock": true
   },
   "HDi55": {
-   "price": 626.99,
+   "price": 592.16,
    "inStock": true
   },
   "HD55P": {

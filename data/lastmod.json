@@ -1,7 +1,7 @@
 {
  "/": {
-  "hash": "34b59c223d3fde4a",
-  "date": "2026-12-22"
+  "hash": "441fb7ddfd7d8c34",
+  "date": "2026-12-23"
  },
  "/sizes/": {
   "hash": "bfe5492914cae1ed",
@@ -232,7 +232,7 @@
   "date": "2026-12-23"
  },
  "/sizes/20x20x1/": {
-  "hash": "36c8f062fd7389ad",
+  "hash": "006e8e372af1ea9a",
   "date": "2026-12-23"
  },
  "/sizes/20x21x1/": {
@@ -488,8 +488,8 @@
   "date": "2026-12-21"
  },
  "/guides/fiberglass-vs-pleated/": {
-  "hash": "febfacfa917ed802",
-  "date": "2026-12-22"
+  "hash": "8700b3a529fd9b5e",
+  "date": "2026-12-23"
  },
  "/guides/1-inch-vs-4-inch-air-filter/": {
   "hash": "d9fc60d36de3dc44",
@@ -520,8 +520,8 @@
   "date": "2026-12-19"
  },
  "/guides/how-much-do-air-filters-cost/": {
-  "hash": "78f57f752c944283",
-  "date": "2026-12-22"
+  "hash": "d89f62d7e6856ed4",
+  "date": "2026-12-23"
  },
  "/guides/air-filter-size-chart/": {
   "hash": "62b325c1b8481ae4",
@@ -536,28 +536,28 @@
   "date": "2026-12-19"
  },
  "/price-data/": {
-  "hash": "1d946999a0a255e5",
-  "date": "2026-12-22"
+  "hash": "5b8709268fdcd04c",
+  "date": "2026-12-23"
  },
  "/dehumidifiers/": {
-  "hash": "edca25335ebed8e8",
-  "date": "2026-12-20"
+  "hash": "5fb50792dd7f1828",
+  "date": "2026-12-23"
  },
  "/dehumidifiers/alorair/": {
-  "hash": "6642d2b4d7cf9dc6",
-  "date": "2026-12-20"
+  "hash": "d167b74eb48b6cb2",
+  "date": "2026-12-23"
  },
  "/dehumidifiers/alorair-vs-santa-fe/": {
-  "hash": "23c5e64002332108",
-  "date": "2026-12-20"
+  "hash": "77e4770c08603df1",
+  "date": "2026-12-23"
  },
  "/dehumidifiers/alorair-vs-aprilaire/": {
-  "hash": "3e70d942ff4d2398",
-  "date": "2026-12-20"
+  "hash": "a51cbe53756081c3",
+  "date": "2026-12-23"
  },
  "/dehumidifiers/what-size/": {
-  "hash": "b4196565b122f8e6",
-  "date": "2026-12-20"
+  "hash": "eff034ca3b333be7",
+  "date": "2026-12-23"
  },
  "/dehumidifiers/pint-ratings/": {
   "hash": "e46b2bcbc7cb410a",
