@@ -85,6 +85,7 @@ test('cost page and download report lowest and median per size and rating', () =
   assert.equal(pricesCsv(offers, '2026-12-19').split('\n')[1], '2026-12-19,16x25x1,MERV 8-10,5.00,7.00,3');
   const html = costPage(offers, opts);
   assert.match(html, /"@type":"Dataset"/);
+  assert.match(html, /"license":"https:\/\/compareairfilters\.com\/price-data\/"/, 'Google asks for the terms the data is shared under');
   assert.match(html, /\$20\.00 a year/);
   const rare = costPage([...offers, offer('8x24x1', 'A', 8, 40)], opts);
   assert.match(rare, /\$20\.00 a year/, 'rare sizes do not move the headline');

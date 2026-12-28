@@ -6,6 +6,7 @@ import { page, esc, money, sizeLabel, articleSchema } from './lib/html.js';
 import { median, MONTH } from './insights.js';
 import { storeLink, AFFILIATE_LINKS } from './affiliates.js';
 import { SITE } from './site.js';
+import { DATA_PATH } from './ai.js';
 
 const crumbs = (label) => `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › ${label}</nav>`;
 const sizeCell = (s) => `<a href="/sizes/${s}/">${sizeLabel(s)}</a>`;
@@ -257,7 +258,7 @@ export function costPage(offers, { sample }) {
   schema['@graph'].push({
     '@type': 'Dataset', name: 'US home air filter prices by size and MERV rating',
     description: 'Lowest and median online price per filter, in US dollars, for common furnace and AC filter sizes and MERV rating groups. Includes shipping where the store publishes it. Updated daily.',
-    url: SITE.url + COST_PATH, isAccessibleForFree: true, dateModified: new Date().toISOString().slice(0, 10),
+    url: SITE.url + COST_PATH, isAccessibleForFree: true, license: `${SITE.url}${DATA_PATH}`, dateModified: new Date().toISOString().slice(0, 10),
     creator: { '@type': 'Organization', name: SITE.name, url: `${SITE.url}/` },
     distribution: [
       { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: `${SITE.url}/data/air-filter-prices.csv` },
