@@ -11,7 +11,7 @@ const now = new Date('2026-12-30T12:00:00Z');
 const row = (o = {}) => ({
   aw_deep_link: 'https://www.awin1.com/pclick.php?p=1&a=3192389&m=73760', product_name: '16x25x1 MERV 8 Furnace Air Filter, 12-Pack',
   aw_product_id: '111', merchant_product_id: 'ff-1', merchant_deep_link: 'https://www.filtersfast.com/p/1', search_price: '107.88',
-  currency: 'USD', delivery_cost: '', in_stock: '1', brand_name: 'FiltersFast', ...o,
+  currency: 'USD', delivery_cost: '', stock_status: 'instock', brand_name: 'FiltersFast', ...o,
 });
 
 test('takes the feed key alone or from either link on the Create-a-Feed page', () => {
@@ -52,7 +52,10 @@ test('leaves out rows that are not one clear furnace filter pack', () => {
   assert.match(why('16x25x1 MERV 8 Air Filter'), /pack count/);
   assert.match(why('16x25x1 Pleated Air Filter, 12-Pack'), /rating/);
   assert.match(why('19x31x1 MERV 8 Air Filter, 12-Pack'), /without a page/);
-  assert.match(why('16x25x5 MERV 11 Air Filter for Trion Air Bear, 4-Pack'), /5-inch/);
+  assert.match(why('16x25x5 MERV 11 Air Filter for Trion Air Bear, 4-Pack', { description: 'Not for FC100A1029' }), /5-inch/);
+  assert.match(why('Filters Fast® Replacement for Goodman 9183950 MERV 11, 16x25x5 Filter - 2-Pack', { keywords: 'X6670' }), /5-inch/);
+  assert.equal(why('FILXXCAR0020 Filters Fast® FFC20255HON Replacement 20x25x5 MERV 11 AC & Furnace Air Filter - 4-Pack'), undefined);
+  for (const s of ['soldout', 'cancelled', 'backorder', '']) assert.match(why('16x25x1 MERV 8 Air Filter, 12-Pack', { stock_status: s }), /^stock/);
   assert.equal(why('16x25x5 MERV 11 Honeywell FC100A1029 Furnace Filter, 4-Pack'), undefined);
   assert.match(why('16x25x1 MERV 8 Air Filter, 12-Pack', { currency: 'CAD' }), /US dollars/);
 });

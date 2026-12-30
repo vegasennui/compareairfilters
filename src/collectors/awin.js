@@ -12,7 +12,8 @@ import { writeFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { pathToFileURL } from 'node:url';
 import { parseCsv } from '../lib/csv.js';
-import { parsePackCount, parseRating } from '../lib/offers.js';
+import { parsePackCount, parseRating, rankOffers, ratingGroup } from '../lib/offers.js';
+import { loadOffers } from '../lib/pipeline.js';
 import { MEDIA, SIZES, normaliseSize } from '../lib/sizes.js';
 import { mapRow } from '../importers/formats.js';
 import { UA, csvCell, pause } from './common.js';
@@ -52,7 +53,19 @@ function awinTime(text) {
 const NOT_HVAC = /humidifier|purifier|vacuum|water|pool|spa\b|refrigerator|range hood|washable|permanent|reusable|electrostatic|grille|frame only|media pad|media roll|cut[- ]to[- ]fit|sample/i;
 const HVAC = /furnace|air filter|a\/?c\b|hvac|air condition|merv|mpr|fpr|pleated/i;
 
-// One feed row to { offer } or { skip: reason }.
+// Three cabinet styles share each 5-inch size and don't fit each other. We price only the
+// Honeywell style: its part number, or one it replaces, must be named, and no other style's.
+const OTHER_STYLES = /trion|air bear|255649|259112|266649|goodman|amana|m[128]-?1056|\bmu-?\d{4}|p102|aprilaire|space-?gard|electro-?air|ultravation|five seasons|coleman|generalaire|skuttle/i;
+export function honeywellStyle(row, size) {
+  const name = `${row.product_name ?? ''} ${row.mpn ?? ''} ${row.merchant_product_id ?? ''}`;
+  if (OTHER_STYLES.test(name)) return false;
+  const parts = [MEDIA[size].part, ...MEDIA[size].fits.match(/\b(?:FC100A\d+|X\d{4}|FILXXCAR\d+)\b/g)];
+  const text = `${name} ${row.keywords ?? ''}`.toUpperCase();
+  return parts.some((p) => text.includes(p)) || (/FFC\d+HON/i.test(name) && String(row.description).toUpperCase().includes(MEDIA[size].part));
+}
+
+// One feed row to { offer }, or { skip: reason }. A pack whose only problem is unknown
+// shipping comes back with both, so the check can compare it with other stores.
 export function toOffer(row, store, checkedAt) {
   const raw = mapRow(row, 'awin');
   const title = raw.title ?? '';
@@ -62,23 +75,24 @@ export function toOffer(row, store, checkedAt) {
   // 15.5x24.5x1 may be an exact cut, not a 16x25x1 with its actual size printed.
   if (/\d\.\d+["”\s]*(?:in\.?)?\s*[x×]|[x×]\s*\d+\.\d/i.test(title)) return { skip: 'exact (decimal) size' };
   if (!SIZES.includes(size)) return { skip: 'size without a page' };
-  // Three cabinet styles share each 5-inch size and don't fit each other.
-  if (MEDIA[size] && !`${title} ${row.mpn ?? ''} ${row.description ?? ''}`.toUpperCase().includes(MEDIA[size].part)) return { skip: '5-inch style not confirmed' };
+  if (MEDIA[size] && !honeywellStyle(row, size)) return { skip: '5-inch style not confirmed' };
   if (!parseRating(title)) return { skip: 'no rating in the name' };
   const pack = parsePackCount(title);
   if (!pack) return { skip: 'no pack count in the name' };
   if (row.currency && row.currency !== 'USD') return { skip: 'not in US dollars' };
+  // Seen in FiltersFast's feed: instock, soldout, backorder, cancelled. Only take a clear yes.
+  if (!/^(1|yes|true|in ?_?stock|available)$/i.test(raw.inStock ?? '')) return { skip: `stock: ${raw.inStock || 'not given'}` };
   const price = Number(raw.price);
   if (!(price > 0)) return { skip: 'no price' };
   const given = Number(raw.shipping);
   const shipping = price > store.freeOver ? 0 : given > 0 ? given : null;
-  if (shipping === null) return { skip: `shipping not published ($${store.freeOver} or less)` };
   const rating = parseRating(title);
-  return { offer: {
+  const offer = {
     id: `awin-${raw.id}`, retailer: store.retailer, brand: raw.brand ?? '', title, url: raw.url, affiliate_url: raw.affiliateUrl ?? '',
     price, shipping, pack_count: pack, size, merv: rating.system === 'MERV' ? rating.value : '',
-    in_stock: raw.inStock ?? '', checked_at: checkedAt.toISOString(),
-  } };
+    in_stock: 'true', checked_at: checkedAt.toISOString(),
+  };
+  return shipping === null ? { offer, skip: `shipping not published ($${store.freeOver} or less)` } : { offer };
 }
 
 export function toCsv(offers) {
@@ -155,22 +169,23 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
       writeFileSync(out, toCsv(offers));
       console.log(`Wrote ${out}`);
     } else {
-      for (const f of feeds) {
-        console.log(`\nColumns in feed ${f.id} (rows filled in, example):`);
-        for (const c of Object.keys(f.rows[0] ?? {})) {
-          const filled = f.rows.filter((r) => r[c] !== '');
-          console.log(`  ${c}: ${filled.length}, ${(filled[0]?.[c] ?? '').slice(0, 90)}`);
-        }
-        const some = f.rows.filter((r) => /furnace|air filter|merv/i.test(r.product_name ?? r.title ?? ''));
-        console.log(`\nEvery ${Math.ceil(some.length / 60) || 1}th air filter row of ${some.length}:`);
-        some.filter((_, i) => i % (Math.ceil(some.length / 60) || 1) === 0).forEach((r) => {
-          const { skip: why } = toOffer(r, store, new Date());
-          const m = mapRow(r, 'awin');
-          console.log(`  ${m.title} | $${m.price} | ship ${m.shipping ?? '-'} | stock ${m.inStock ?? '-'} | ${why ?? 'USED'}`);
-        });
+      // Every row in a size we have a page for, or with no size at all but a plain depth.
+      const { published } = loadOffers();
+      const rows = feeds.flatMap((f) => f.rows);
+      console.log('\nRows in our sizes: size | per filter | our cheapest in that rating group | pack price | stock | name | result');
+      for (const r of rows) {
+        const size = normaliseSize(r.product_name ?? '');
+        if (!SIZES.includes(size) || NOT_HVAC.test(r.product_name)) continue;
+        const { offer, skip: why } = toOffer(r, store, new Date());
+        const rating = parseRating(r.product_name);
+        const best = rating && rankOffers(published.filter((o) => o.size === size && ratingGroup(o.rating) === ratingGroup(rating)))[0];
+        const each = offer ? offer.price / offer.pack_count : null;
+        console.log(`  ${size} | ${each ? each.toFixed(2) : '-'} | ${best ? `${best.perFilter} ${best.retailer} ${best.packCount}-pack` : '-'} | ${r.search_price} | ${r.stock_status} | ${r.product_name} | ${why ?? 'USED'}`);
       }
-      console.log('\nUsed packs:');
-      offers.slice(0, 120).forEach((o) => console.log(`  ${o.size} | MERV ${o.merv || '-'} | ${o.pack_count}-pack | $${o.price} | ${o.title}`));
+      console.log('\nFurnace filters with a depth but no size:');
+      for (const r of rows) {
+        if (/^\s*\d(?:\s*(?:"|”|in\b|inch))/i.test(r.product_name) && !normaliseSize(r.product_name)) console.log(`  ${r.search_price} | ${r.stock_status} | ${r.product_name} | ${r.merchant_deep_link}`);
+      }
     }
   } catch (e) { console.error(e.message); process.exit(1); }
 }
