@@ -77,7 +77,8 @@ export function toOffer(row, store, checkedAt) {
   if (!SIZES.includes(size)) return { skip: 'size without a page' };
   if (MEDIA[size] && !honeywellStyle(row, size)) return { skip: '5-inch style not confirmed' };
   if (!parseRating(title)) return { skip: 'no rating in the name' };
-  const pack = parsePackCount(title);
+  // The brand name follows part numbers, and "213 Filters Fast®" is not a 213-pack.
+  const pack = parsePackCount(title.replace(/filters\s*fast\s*®?/gi, 'FF '));
   if (!pack) return { skip: 'no pack count in the name' };
   if (row.currency && row.currency !== 'USD') return { skip: 'not in US dollars' };
   // Seen in FiltersFast's feed: instock, soldout, backorder, cancelled. Only take a clear yes.

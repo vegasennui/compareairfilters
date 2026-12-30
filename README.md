@@ -131,5 +131,12 @@ only from its Awin product feed: `src/collectors/awin.js`, with the secret `AWIN
 (Awin → Toolbox → Create-a-Feed; the whole "Feed List Download" link at the top works). The "Check Awin feed"
 workflow prints what the feed holds and changes nothing. FiltersFast ships free over $99 and
 doesn't publish what smaller orders cost to ship, so smaller packs are left out unless the
-feed gives a shipping price. The daily workflow doesn't read the feed yet: look at a check run
-first, then add the step.
+feed gives a shipping price. The daily workflow doesn't read the feed yet.
+
+Reviewed December 30, 2026 (feed 110578, 20,454 products, updated daily, no shipping prices):
+nothing in it can be listed fairly yet. Its own 1-, 2- and 4-inch packs appear once each, with
+no sizes. The packs that do name a size all cost $99 or less, so their delivered price is
+unknown, and every one costs more per filter than our cheapest even before shipping. What it
+has that our other stores don't is brand-name cabinet filters (AprilAire, Lennox, Honeywell,
+Trion, Carrier). To list it: get the shipping charge and the sizes from FiltersFast, set them
+in `STORES`, read a check run, then add the daily step.

@@ -51,6 +51,8 @@ test('leaves out rows that are not one clear furnace filter pack', () => {
   assert.match(why('15.5x24.5x1 MERV 8 Air Filter, 12-Pack'), /decimal/);
   assert.match(why('16x25x1 MERV 8 Air Filter'), /pack count/);
   assert.match(why('16x25x1 Pleated Air Filter, 12-Pack'), /rating/);
+  assert.match(why('Aprilaire 213 Filters Fast® Replacement for AprilAire 213, 20x25x4 MERV 13 Healthy Home Air Filter'), /pack count/);
+  assert.match(why('AprilAire 413 Replacement Filter, 16x25x4 MERV 13 Filters Fast Brand'), /pack count/);
   assert.match(why('19x31x1 MERV 8 Air Filter, 12-Pack'), /without a page/);
   assert.match(why('16x25x5 MERV 11 Air Filter for Trion Air Bear, 4-Pack', { description: 'Not for FC100A1029' }), /5-inch/);
   assert.match(why('Filters Fast® Replacement for Goodman 9183950 MERV 11, 16x25x5 Filter - 2-Pack', { keywords: 'X6670' }), /5-inch/);
