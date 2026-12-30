@@ -122,5 +122,14 @@ the owner's own accounts, so they are not automated:
   store and filter size.
 
 Stores looked at but not collected: FilterKing (bot challenge) and Aerostar and Custom
-Filters Direct (rate-limit our requests), Filters Fast (doesn't publish shipping under $99).
-They can be added from affiliate feeds once approved.
+Filters Direct (rate-limit our requests). They can be added from affiliate feeds once approved.
+
+### FiltersFast (Awin feed)
+
+FiltersFast approved us on December 30, 2026. Its site turns software away, so its prices come
+only from its Awin product feed: `src/collectors/awin.js`, with the secret `AWIN_FEED_KEY`
+(Awin → Toolbox → Create-a-Feed; the whole link it gives also works). The "Check Awin feed"
+workflow prints what the feed holds and changes nothing. FiltersFast ships free over $99 and
+doesn't publish what smaller orders cost to ship, so smaller packs are left out unless the
+feed gives a shipping price. The daily workflow doesn't read the feed yet: look at a check run
+first, then add the step.

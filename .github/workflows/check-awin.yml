@@ -1,0 +1,27 @@
+# Prints what an approved store's Awin product feed contains, to check it by eye.
+# Changes nothing. Start it from the Actions tab.
+name: Check Awin feed
+
+on:
+  workflow_dispatch:
+    inputs:
+      advertiser:
+        description: Awin advertiser number (FiltersFast is 73760)
+        default: '73760'
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node src/collectors/awin.js "$ADVERTISER"
+        env:
+          ADVERTISER: ${{ inputs.advertiser }}
+          AWIN_FEED_KEY: ${{ secrets.AWIN_FEED_KEY }}

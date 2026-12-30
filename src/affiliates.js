@@ -12,7 +12,8 @@
 // Awin: publisher id 3192389. Applied Dec 17, 2026; uncomment a line only
 // once that store approves you. Nordic Pure (88957) approved Dec 18, 2026.
 // Still pending (advertiser ids: Filter King 125512, Aerostar 60685, Filters Delivered 89147,
-// DiscountFilterStore 126373, FiltersFast 73760):
+// DiscountFilterStore 126373). FiltersFast (73760) approved Dec 30, 2026: its prices and
+// tracking links come from its Awin feed (src/collectors/awin.js), never from its pages.
 //   'STORE': 'https://www.awin1.com/cread.php?awinmid=ADVERTISER&awinaffid=3192389&ued={url}',
 //
 // Dehumidifiers: the AlorAir crawl space store is Awin advertiser 104549 (not 124284 or
@@ -29,6 +30,7 @@
 export const AFFILIATE_LINKS = {
   'Nordic Pure': 'https://www.awin1.com/cread.php?awinmid=88957&awinaffid=3192389&ued={url}',
   'AlorAir': 'https://www.awin1.com/cread.php?awinmid=104549&awinaffid=3192389&ued={url}',
+  'FiltersFast': 'https://www.awin1.com/cread.php?awinmid=73760&awinaffid=3192389&ued={url}',
 };
 
 export function storeLink(offer) {

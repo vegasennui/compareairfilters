@@ -15,8 +15,9 @@ site is below.
 - **Awin:** approved, publisher ID 3192389. Profile complete (logo from
   `design/logo-400.png`). Applied to six filter stores. Nordic Pure approved
   December 18, 2026 and its links are live. AlorAir (for the dehumidifier pages)
-  approved December 20, 2026 and its links are live. On that date the other five
-  filter stores were still pending, and none had been rejected:
+  approved December 20, 2026 and its links are live. FiltersFast approved
+  December 30, 2026; its prices come from its Awin feed (see the README). The
+  other four filter stores were still pending then, and none had been rejected:
 
   | Store | Awin ID | Commission | Cookie | Product feed | Payment record |
   |---|---|---|---|---|---|
