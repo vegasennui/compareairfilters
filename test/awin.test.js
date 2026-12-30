@@ -14,9 +14,10 @@ const row = (o = {}) => ({
   currency: 'USD', delivery_cost: '', in_stock: '1', brand_name: 'FiltersFast', ...o,
 });
 
-test('takes the feed key alone or from a whole Create-a-Feed link', () => {
+test('takes the feed key alone or from either link on the Create-a-Feed page', () => {
   assert.equal(feedKey(` ${KEY}\n`), KEY);
   assert.equal(feedKey(`https://productdata.awin.com/datafeed/download/apikey/${KEY}/language/en/fid/1/format/csv/`), KEY);
+  assert.equal(feedKey(`https://ui.awin.com/productdata-darwin-download/publisher/3192389/${KEY}/1/feedList`), KEY);
   assert.equal(feedKey(''), null);
   assert.equal(feedKey('https://ui.awin.com/create-a-feed'), null);
 });

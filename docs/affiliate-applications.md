@@ -26,7 +26,7 @@ site is below.
   | Aerostar Air Filters | 60685 | from 5% | 30 days | No | Pays only after the store pays Awin |
   | Filters Delivered | 89147 | not listed | 90 days | No | Good |
   | DiscountFilterStore.com | 126373 | not listed | 30 days | Yes (2,773 products) | Pays only after the store pays Awin; averages 87 days |
-  | FiltersFast.com | 73760 | not listed | 30 days | Yes (20,453 products) | Accelerated payments; averages 70 days |
+  | FiltersFast.com | 73760 | up to 8% for content sites; no unauthorized coupons | 30 days | Yes (20,454 products) | Accelerated payments; averages 70 days |
   | AlorAir crawl space store | 104549 | 13% | 90 days | Yes (373 products) | Good; averages 21 days |
 
   Filter King, Aerostar, DiscountFilterStore and FiltersFast aren't on the

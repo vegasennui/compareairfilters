@@ -1,7 +1,8 @@
 // Reads an approved store's product feed from Awin, for stores that share prices that way
 // and don't want their pages read by software. Needs one secret, kept in GitHub's repository
-// secrets and never printed: AWIN_FEED_KEY. It can be the data feed key itself or the whole
-// link that Awin's Create-a-Feed page gives you (the key is the part after "apikey/").
+// secrets and never printed: AWIN_FEED_KEY. It can be the data feed key itself or a whole link
+// from Awin's Create-a-Feed page: the "Feed List Download" link at the top is the easiest.
+// That page shows the key in plain sight, so don't print or screenshot it.
 //
 //   node src/collectors/awin.js 73760                     show what FiltersFast sends; saves nothing
 //   node src/collectors/awin.js 73760 --out <file.csv>    write the usable packs in the manual import format
@@ -27,7 +28,7 @@ export const STORES = {
 
 export function feedKey(text) {
   const t = String(text ?? '').trim();
-  const key = t.match(/apikey\/([^/?#\s]+)/i)?.[1] ?? t;
+  const key = (t.match(/apikey\/([^/?#\s]+)/i) ?? t.match(/\/publisher\/\d+\/([^/?#\s]+)\/\d+\/feedList/i))?.[1] ?? t;
   return /^[A-Za-z0-9_-]{8,}$/.test(key) ? key : null;
 }
 
