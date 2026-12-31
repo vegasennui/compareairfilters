@@ -131,15 +131,17 @@ Filters Direct (rate-limit our requests). They can be added from affiliate feeds
 
 FiltersFast approved us on December 30, 2026. Its site turns software away, so its prices come
 only from its Awin product feed: `src/collectors/awin.js`, with the secret `AWIN_FEED_KEY`
-(Awin → Toolbox → Create-a-Feed; the whole "Feed List Download" link at the top works). The "Check Awin feed"
-workflow prints what the feed holds and changes nothing. FiltersFast ships free over $99 and
-doesn't publish what smaller orders cost to ship, so smaller packs are left out unless the
-feed gives a shipping price. The daily workflow doesn't read the feed yet.
+(Awin → Toolbox → Create-a-Feed; the whole "Feed List Download" link at the top works).
 
-Reviewed December 30, 2026 (feed 110578, 20,454 products, updated daily, no shipping prices):
-nothing in it can be listed fairly yet. Its own 1-, 2- and 4-inch packs appear once each, with
-no sizes. The packs that do name a size all cost $99 or less, so their delivered price is
-unknown, and every one costs more per filter than our cheapest even before shipping. What it
-has that our other stores don't is brand-name cabinet filters (AprilAire, Lennox, Honeywell,
-Trion, Carrier). To list it: get the shipping charge and the sizes from FiltersFast, set them
-in `STORES`, read a check run, then add the daily step.
+Its affiliate manager answered our questions the same day: orders over $99 ship free (economy,
+lower 48 states), the charge on smaller orders shows only at checkout, and prices vary by size, so
+we must not show one pack price as if it covered every size. So FiltersFast isn't in the ranked
+prices. Instead, five size pages carry a separate table (`src/cabinet.js`) of AprilAire and
+Trion Air Bear filters by part number, which our other stores' rows don't cover. Each listing
+names its size, and is priced as the smallest order over $99, which makes shipping free.
+
+The daily workflow runs `node src/collectors/awin.js 73760 --cabinet` and saves
+`data/cabinet-filters.json`; prices older than 72 hours are hidden. The "Check Awin feed" workflow
+prints what was used or left out, and why, and changes nothing. A listing without a pack count is
+taken as one filter only if its description doesn't mention a pack. The currency is blank in the
+feed; it is a US store.

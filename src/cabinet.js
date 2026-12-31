@@ -14,7 +14,7 @@ export const FREE_OVER = 99;
 const STORE = 'FiltersFast';
 
 const trion = (end) => ({ name: 'Trion Air Bear', match: /trion|air bear/i, parts: [`255649-${end}`, `259112-${end}`, `266649-${end}`] });
-const aprilaire = (...parts) => ({ name: 'AprilAire', match: /aprilaire/i, parts });
+const aprilaire = (...parts) => ({ name: 'AprilAire', heading: `AprilAire ${parts.join(' and ')}`, match: /aprilaire/i, parts });
 export const CABINET = {
   '16x25x4': aprilaire('410', '413'),
   '20x25x4': aprilaire('210', '213'),
@@ -70,15 +70,16 @@ export function cabinetSection(size, saved, now = new Date()) {
   if (!rows.length) return '';
   const row = (o) => {
     const packs = Math.floor(FREE_OVER / o.price) + 1; // the smallest order over $99
-    return `<tr><td><b>${esc(o.part)}</b> <span class="muted">MERV ${o.merv}</span><br>${o.kind === 'own' ? 'Filters Fast brand' : `Genuine ${spec.name}`}</td>
-      <td><b>${money(o.price / o.pack)}</b></td>
-      <td>${packs * o.pack} filters for ${money(packs * o.price)}</td>
-      <td><a class="btn btn-small" href="${esc(storeLink({ retailer: STORE, url: o.url, affiliate: true }))}" data-store="${STORE}" rel="sponsored nofollow noopener" target="_blank">View at ${STORE}</a></td></tr>`;
+    const filters = packs * o.pack;
+    return `<tr><td class="d-name"><b>${esc(o.part)}</b> <span class="muted">MERV ${o.merv}</span><br>${o.kind === 'own' ? 'Filters Fast brand' : `Genuine ${spec.name}`}</td>
+      <td data-label="Per filter"><b>${money(o.price / o.pack)}</b></td>
+      <td data-label="Smallest order with free shipping">${filters} filter${filters === 1 ? '' : 's'} for ${money(packs * o.price)}</td>
+      <td class="d-go"><a class="btn btn-small" href="${esc(storeLink({ retailer: STORE, url: o.url, affiliate: true }))}" data-store="${STORE}" rel="sponsored nofollow noopener" target="_blank">View at ${STORE}</a></td></tr>`;
   };
   return `<section class="wrap section" id="cabinet" data-checked="${esc(saved.checkedAt)}">
-  <h2>${size} filters for ${spec.name} cabinets</h2>
+  <h2>${spec.heading ?? spec.name} filter prices (${size})</h2>
   <p>If your old filter carries one of these part numbers, match it. These are ${STORE} prices, checked ${timeAgo(saved.checkedAt)}. We don't compare other stores for them yet.</p>
-  <div class="table-wrap"><table class="simple">
+  <div class="table-wrap"><table class="simple dehu">
     <thead><tr><th>Part number</th><th>Per filter</th><th>Smallest order with free shipping</th><th><span class="sr-only">Link</span></th></tr></thead>
     <tbody>${rows.map(row).join('')}</tbody>
   </table></div>

@@ -71,12 +71,24 @@ test('shows the per-filter price for the smallest order that ships free', () => 
 test('one pack is enough when it costs over $99, but not at exactly $99', () => {
   assert.match(only(99.01, 3), /3 filters for \$99\.01/);
   assert.match(only(99, 3), /6 filters for \$198\.00/);
+  assert.match(only(120, 1), /1 filter for \$120\.00/);
+});
+
+test('heads the table with the names people search for', () => {
+  const april = { ...saved, offers: { '20x25x4|210|genuine': offer(72.99, 1), '20x25x4|213|own': offer(52.95, 1) } };
+  assert.match(cabinetSection('20x25x4', april, now), /<h2>AprilAire 210 and 213 filter prices \(20x25x4\)<\/h2>/);
+  assert.match(cabinetSection('16x25x5', saved, now), /<h2>Trion Air Bear filter prices \(16x25x5\)<\/h2>/);
 });
 
 test('names the genuine filter and the store\'s own version', () => {
   const html = cabinetSection('16x25x5', saved, now);
   assert.match(html, /Genuine Trion Air Bear/);
   assert.match(html, /Filters Fast brand/);
+});
+
+test('labels each figure, because phones hide the column headings', () => {
+  const html = cabinetSection('16x25x5', saved, now);
+  for (const label of ['Per filter', 'Smallest order with free shipping']) assert.ok(html.includes(`data-label="${label}"`), label);
 });
 
 test('says shipping on smaller orders is extra, and marks the links as paid', () => {

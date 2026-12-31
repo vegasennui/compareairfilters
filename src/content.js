@@ -103,6 +103,8 @@ ${stores ? `<h2>Stores we compare</h2>
 <li>Listings where we can't read the size or pack count with confidence.</li>
 <li>Prices that changed sharply since our last check, until we have confirmed them.</li>
 </ul>
+<h2>Cabinet filters at FiltersFast</h2>
+<p>On five cabinet sizes, such as <a href="/sizes/20x25x4/">20x25x4</a>, we also list AprilAire or Trion Air Bear filters from FiltersFast by part number. They are kept out of the rankings because FiltersFast shows its shipping charge for small orders only at checkout. We price them as the smallest order that ships free.</p>
 <h2>Dehumidifiers</h2>
 <p>We rank <a href="/dehumidifiers/">crawl space dehumidifiers</a> by price per pint of daily capacity at 80°F and 60% humidity. AlorAir prices are read from its store every day and hidden after 72 hours. Santa Fe and AprilAire don't publish prices, so we look theirs up at Sylvane by hand and show the date.</p>
 <h2>Limits</h2>
