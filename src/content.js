@@ -65,6 +65,7 @@ export function contentPages(opts) {
       'How often to replace 1-inch, 2-inch and 4–5-inch home air filters, and the signs a filter needs changing sooner.', `
 <h1>How often should you change your air filter?</h1>
 <p class="lede">Follow the filter maker's instructions first. As a rough guide:</p>
+<figure><img src="/photos/new-and-used-filter-1200.webp" srcset="/photos/new-and-used-filter-640.webp 640w, /photos/new-and-used-filter-1200.webp 1200w" sizes="(max-width: 780px) 94vw, 720px" width="1200" height="800" alt="A new white pleated filter beside a used one whose pleats are packed with grey dust"><figcaption>Illustration: a new filter, and one left in far too long.</figcaption></figure>
 <div class="table-wrap"><table class="simple">
 <thead><tr><th>Filter depth</th><th>Typical change interval</th></tr></thead>
 <tbody>
@@ -140,6 +141,7 @@ ${SITE.gaMeasurementId ? `<li><b>Google Analytics.</b> It tells us which pages p
 <li><b>Nobody can pay to rank higher.</b> Lists are sorted by price, including stores that pay us nothing. See <a href="/disclosure/">how we earn money</a>.</li>
 <li><b>We compare prices, not performance.</b> We don't lab-test filters. Ratings are the ones each store publishes.</li>
 </ul>
+<p>The photos on our pages are illustrations made with AI. They don't show any product we compare.</p>
 <h2>Writing about air filters?</h2>
 <p>You're welcome to use our figures with a link. Start with <a href="/guides/how-much-do-air-filters-cost/">what air filters cost</a>, which has a daily price file to download.</p>
 <p>Found a wrong price or a size we should add? Tell us and we'll look at it.</p>

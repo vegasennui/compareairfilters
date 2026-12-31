@@ -171,3 +171,25 @@ document.addEventListener('click', (e) => {
   if (!link || !window.gtag) return;
   gtag('event', 'store_click', { store: link.dataset.store, filter_size: location.pathname.match(/^\/sizes\/([^/]+)/)?.[1], product: link.dataset.product });
 });
+
+// DIY air cleaner: filters plus fan, the cost per unit of clean air, and a year of filters.
+document.querySelectorAll('[data-cleaner]').forEach((form) => {
+  const builds = JSON.parse(form.dataset.builds);
+  if (!builds.length) return;
+  const { design, fan, changes } = form.elements;
+  const out = form.querySelector('[data-out]');
+  const usd = (n) => n.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+  const line = (text) => Object.assign(document.createElement('span'), { textContent: text, className: 'calc-line' });
+  const run = () => {
+    const d = builds.find((b) => b.id === design.value);
+    const f = Math.min(300, Math.max(0, Number(fan.value) || 0)), n = Math.min(24, Math.max(0, Math.round(Number(changes.value)) || 0));
+    const total = Object.assign(document.createElement('b'), { textContent: `${usd(d.filters + f)} to build` });
+    out.replaceChildren(total,
+      line(`${usd(d.filters)} for filters${d.spare ? ` (${d.spare} left over)` : ''} and ${usd(f)} for the fan. Cardboard and tape are extra.`),
+      line(`Cleans about ${d.rate} cubic feet of air a minute, enough for a room of about ${d.room} square feet.`),
+      ...(n ? [line(`New filters ${n === 1 ? 'once' : n === 2 ? 'twice' : `${n} times`} a year: up to ${usd(d.filters * n)} at today's prices.`)] : []));
+  };
+  form.addEventListener('input', run);
+  form.addEventListener('change', run);
+  run();
+});

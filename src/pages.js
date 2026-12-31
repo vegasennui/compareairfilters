@@ -38,7 +38,8 @@ export function homePage(offers, { sample }) {
   const stores = new Set(offers.map((o) => o.retailer)).size;
   const others = SIZES.filter((s) => !POPULAR.includes(s));
   const body = `
-<section class="hero">
+<section class="hero hero-photo">
+  <img class="hero-img" src="/photos/filter-change-1200.webp" srcset="/photos/filter-change-700.webp 700w, /photos/filter-change-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 58vw" width="1200" height="900" fetchpriority="high" alt="Hands sliding a clean pleated filter into a return-air vent">
   <div class="wrap">
     <p class="eyebrow">Furnace, AC and HVAC filters</p>
     <h1>Find the cheapest air filter for your size.</h1>
@@ -77,6 +78,10 @@ export function homePage(offers, { sample }) {
 
 <section class="wrap section">
   <h2>Guides and tools</h2>
+  <div class="photo-cards">${[
+    ['/guides/corsi-rosenthal-box-cost/', 'corsi-rosenthal-box', 900, 'DIY air cleaner cost', 'What a box fan and four MERV 13 filters cost today, and how much air they clean'],
+    ['/guides/how-often-to-change/', 'new-and-used-filter', 800, 'When to change your filter', 'How long each depth lasts, and the signs it needs changing sooner'],
+  ].map(([href, img, h, title, text]) => `<a class="photo-card" href="${href}"><img src="/photos/${img}-640.webp" width="1200" height="${h}" loading="lazy" alt=""><b>${title}</b><span>${text}</span></a>`).join('')}</div>
   <div class="link-cards">${[
     ['/guides/how-much-do-air-filters-cost/', 'Cost calculator', 'What filters cost, and what you\'ll spend a year'],
     ['/guides/air-filter-size-chart/', 'Size chart', 'Nominal and actual sizes, ready to print'],

@@ -46,6 +46,9 @@ don't fit each other, so we price only the Honeywell style (4-3/8 inches deep).
 
 ### Pages for searches
 
+`src/cleaner.js` is the DIY box-fan air cleaner cost page (published study figures plus daily
+MERV 13 prices). Photos in `public/photos/` are AI illustrations that show no real product.
+
 `src/landing.js` has the pages aimed at particular searches: cheapest MERV 8/11/13, store
 against store, cost and calculator, size chart, rating scales and filter direction. The
 open data file is `/data/air-filter-prices.csv`. Sitemap dates come from

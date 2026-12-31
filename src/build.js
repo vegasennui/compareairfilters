@@ -19,6 +19,7 @@ import {
   MERV_HUBS, mervHubPage, STORE_PAIRS, pairPath, storeVsPage, COST_PATH, costPage, pricesCsv,
   CHART_PATH, sizeChartPage, SCALES_PATH, scalesPage, DIRECTION_PATH, directionPage,
 } from './landing.js';
+import { CLEANER_PATH, cleanerPage } from './cleaner.js';
 import { DATA_PATH, dataPage, dataFiles } from './ai.js';
 import { loadDehumidifiers, dehumidifierPages, dehumidifierJson } from './dehumidifiers.js';
 
@@ -54,6 +55,7 @@ pages.set('/guides/1-inch-vs-4-inch-air-filter/', depthPage(published, opts));
 for (const [merv, hub] of Object.entries(MERV_HUBS)) pages.set(hub.path, mervHubPage(Number(merv), published, opts));
 for (const [a, b] of STORE_PAIRS) pages.set(pairPath(a, b), storeVsPage(a, b, published, opts));
 pages.set(COST_PATH, costPage(published, opts));
+pages.set(CLEANER_PATH, cleanerPage(published, opts));
 pages.set(CHART_PATH, sizeChartPage(published, opts));
 pages.set(SCALES_PATH, scalesPage(opts));
 pages.set(DIRECTION_PATH, directionPage(opts));
