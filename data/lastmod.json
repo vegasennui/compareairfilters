@@ -1,6 +1,6 @@
 {
  "/": {
-  "hash": "c3546c1a660eee68",
+  "hash": "86add27235f31364",
   "date": "2026-12-31"
  },
  "/sizes/": {
@@ -104,7 +104,7 @@
   "date": "2026-12-31"
  },
  "/sizes/14x20x1/": {
-  "hash": "b4b2c1ae0dd3a88d",
+  "hash": "84987d4cbea9da6c",
   "date": "2026-12-31"
  },
  "/sizes/14x22x1/": {
@@ -416,7 +416,7 @@
   "date": "2026-12-31"
  },
  "/sizes/16x25x4/": {
-  "hash": "725623d8bcf0ba62",
+  "hash": "9333d7fa2f5ffd63",
   "date": "2026-12-31"
  },
  "/sizes/18x24x4/": {
@@ -432,7 +432,7 @@
   "date": "2026-12-31"
  },
  "/sizes/20x25x4/": {
-  "hash": "872f8a83ab424d48",
+  "hash": "f0f3379d20bf65d4",
   "date": "2026-12-31"
  },
  "/sizes/24x24x4/": {
@@ -440,15 +440,15 @@
   "date": "2026-12-31"
  },
  "/sizes/16x25x5/": {
-  "hash": "e0d5604b276a0896",
+  "hash": "8317d7f5b1c8f2c3",
   "date": "2026-12-31"
  },
  "/sizes/20x20x5/": {
-  "hash": "ed8d62598cafe18e",
+  "hash": "11a6a5583a450f27",
   "date": "2026-12-31"
  },
  "/sizes/20x25x5/": {
-  "hash": "bc83b121273fe69f",
+  "hash": "70f738c850bb1465",
   "date": "2026-12-31"
  },
  "/guides/merv-ratings/": {
@@ -488,8 +488,8 @@
   "date": "2026-12-21"
  },
  "/guides/fiberglass-vs-pleated/": {
-  "hash": "fe4d88dc2fb23fbd",
-  "date": "2026-12-26"
+  "hash": "05fe7a918a6b0bff",
+  "date": "2026-12-31"
  },
  "/guides/1-inch-vs-4-inch-air-filter/": {
   "hash": "d9fc60d36de3dc44",
@@ -520,8 +520,8 @@
   "date": "2026-12-28"
  },
  "/guides/how-much-do-air-filters-cost/": {
-  "hash": "91881ffc80477bab",
-  "date": "2026-12-28"
+  "hash": "45ab280f370cf73a",
+  "date": "2026-12-31"
  },
  "/guides/corsi-rosenthal-box-cost/": {
   "hash": "b4abe745be783f70",
@@ -540,8 +540,8 @@
   "date": "2026-12-19"
  },
  "/price-data/": {
-  "hash": "54cdac8823c9d1ff",
-  "date": "2026-12-30"
+  "hash": "6965056bd205a9e2",
+  "date": "2026-12-31"
  },
  "/dehumidifiers/": {
   "hash": "5fb50792dd7f1828",
