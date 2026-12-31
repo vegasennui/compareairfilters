@@ -34,3 +34,13 @@ test('every photo on the pages exists and has a size', () => {
     for (const [img] of html.matchAll(/<img[^>]*\/photos\/[^>]*>/g)) assert.match(img, /width="\d+" height="\d+"/);
   }
 });
+
+test('the calculator can price one store, and says what we know about Filterbuy', () => {
+  const nordic = { ...offer('20x20x1', 6, 80), retailer: 'Nordic Pure' };
+  const html = cleanerPage([offer('20x20x1', 4, 41), nordic], {});
+  const builds = JSON.parse(html.match(/data-builds='([^']+)'/)[1].replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&'));
+  const box = builds.find((b) => b.id === 'box');
+  assert.deepEqual([box.by[''].filters, box.by[''].from, box.by['Nordic Pure'].filters, box.by['Nordic Pure'].spare], [41, 'Filterbuy', 80, 2]);
+  assert.match(html, /Before you pick Filterbuy/);
+  assert.doesNotMatch(cleanerPage([nordic], {}), /Before you pick Filterbuy/);
+});

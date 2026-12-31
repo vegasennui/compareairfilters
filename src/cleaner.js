@@ -11,6 +11,7 @@ const EPA_STUDY = 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9828579/';
 const BOX_STUDY = 'https://www.medrxiv.org/content/10.1101/2022.01.09.22268972v1.full';
 const EPA_HOWTO = 'https://www.epa.gov/emergencies-iaq/diy-air-cleaner-reduce-wildfire-smoke-indoors-infographics';
 const EPA_SIZING = 'https://www.epa.gov/indoor-air-quality-iaq/guide-air-cleaners-home';
+const BRAND_NOTE = 'https://encycla.com/Corsi-Rosenthal_Cube';
 const EPA_SAFETY = 'https://www.epa.gov/air-research/research-diy-air-cleaners-reduce-wildfire-smoke-indoors';
 const ext = (href, text) => `<a href="${href}" target="_blank" rel="noopener">${text}</a>`;
 export const FAN = 25;
@@ -53,6 +54,13 @@ const rate = (d) => (d.to ? `${d.cadr} to ${d.to}` : String(d.cadr));
 
 export function cleanerPage(offers, { sample }) {
   const all = builds(offers), priced = all.filter((d) => d.filters), box = all.find((d) => d.id === 'box'), one = all.find((d) => d.id === 'one');
+  // The calculator can hold any one store's filters; '' is the cheapest of them all.
+  const stores = [...new Set(offers.filter((o) => o.rating?.system === 'MERV' && o.rating.value === 13 && o.total && DESIGNS.some((d) => d.need.some(([s]) => s === o.size))).map((o) => o.retailer))].sort();
+  const perStore = new Map([['', all], ...stores.map((s) => [s, builds(offers.filter((o) => o.retailer === s))])]);
+  const choice = (d) => Object.fromEntries([...perStore].flatMap(([s, list]) => {
+    const b = list.find((x) => x.id === d.id);
+    return b.filters ? [[s, { filters: b.filters, spare: b.spare, from: [...new Set(b.sets.map((x) => x.offer.retailer))].join(' and ') }]] : [];
+  }));
   const per = (d) => (d.used + FAN) / d.cadr;
   const comparable = priced.filter((d) => !d.other).sort((a, b) => per(a) - per(b));
   const buy = (size) => rankOffers(offers.filter((o) => o.size === size && o.rating?.system === 'MERV' && o.rating.value === 13)).slice(0, 4);
@@ -66,8 +74,9 @@ export function cleanerPage(offers, { sample }) {
   <figure><img src="/photos/corsi-rosenthal-box-1200.webp" srcset="/photos/corsi-rosenthal-box-640.webp 640w, /photos/corsi-rosenthal-box-1200.webp 1200w" sizes="(max-width: 780px) 94vw, 720px" width="1200" height="900" fetchpriority="high" alt="A homemade air cleaner: four pleated 20 by 20 inch filters taped into a cube, with a box fan on top blowing upward and a cardboard ring around the fan"><figcaption>Illustration: four filters make the sides, the fan sits on top blowing up, and the cardboard ring is the shroud.</figcaption></figure>
 
   <h2>Work out your cost</h2>
-  <form class="calc" data-cleaner data-builds='${esc(JSON.stringify(priced.map((d) => ({ id: d.id, name: `${d.name}, ${d.how}`, filters: d.filters, spare: d.spare, cadr: d.cadr, rate: rate(d), room: room(d.cadr) }))))}' onsubmit="return false">
+  <form class="calc" data-cleaner data-builds='${esc(JSON.stringify(priced.map((d) => ({ id: d.id, by: choice(d), rate: rate(d), room: room(d.cadr) }))))}' onsubmit="return false">
     <label>Design <select name="design">${priced.map((d) => `<option value="${d.id}"${d.id === 'box' ? ' selected' : ''}>${d.name}, ${d.how}</option>`).join('')}</select></label>
+    <label>Filters from <select name="store"><option value="">Cheapest store</option>${stores.map((s) => `<option>${esc(s)}</option>`).join('')}</select></label>
     <label>Price of your fan ($) <input name="fan" type="number" min="0" max="300" step="1" value="${FAN}" inputmode="decimal"></label>
     <label>Filter changes a year <input name="changes" type="number" min="0" max="24" step="1" value="2" inputmode="numeric"></label>
     <p class="calc-out" aria-live="polite" data-out>${priced.length ? 'Choose a design to see the cost.' : 'We have no current MERV 13 prices. They come back as soon as we can read the stores again.'}</p>
@@ -85,6 +94,8 @@ export function cleanerPage(offers, { sample }) {
   ${shop.map(([size, use, list]) => `<h3>${sizeLabel(size)}, ${use}</h3>
   <div class="table-wrap"><table class="simple"><thead><tr><th>Per filter</th><th>Pack</th><th></th></tr></thead><tbody>${list.map(pack).join('')}</tbody></table></div>
   <p><a href="/sizes/${size}/">All ${sizeLabel(size)} prices</a></p>`).join('')}
+
+  ${stores.includes('Filterbuy') ? `<p class="note"><b>Before you pick Filterbuy:</b> ${ext(BRAND_NOTE, 'one box-building guide')}, in notes from 2021, says several independent testers found its MERV 13 filters didn't perform as expected. Filterbuy says they meet the MERV 13 standard, and we found no published lab test that settles it. You can price another brand in the calculator above. Filterbuy pays us nothing; Nordic Pure pays us a commission.</p>` : ''}
 
   <h2>What makes the biggest difference</h2>
   <ul>
