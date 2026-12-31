@@ -6,6 +6,7 @@
 //
 //   node src/collectors/awin.js 73760                     show what FiltersFast sends; saves nothing
 //   node src/collectors/awin.js 73760 --out <file.csv>    write the usable packs in the manual import format
+//   node src/collectors/awin.js 73760 --cabinet           save the part numbers in src/cabinet.js for the size pages
 //
 // Formats: help.awin.com, "Downloading a list of your product feeds" (read Dec 30, 2026).
 import { writeFileSync } from 'node:fs';
@@ -16,6 +17,7 @@ import { parsePackCount, parseRating, rankOffers, ratingGroup } from '../lib/off
 import { loadOffers } from '../lib/pipeline.js';
 import { MEDIA, SIZES, normaliseSize } from '../lib/sizes.js';
 import { mapRow } from '../importers/formats.js';
+import { CABINET, CABINET_FILE, pickCabinet } from '../cabinet.js';
 import { UA, csvCell, pause } from './common.js';
 
 export const PUBLISHER = '3192389';
@@ -154,6 +156,15 @@ export function usable(feeds, store, now = new Date()) {
   return { offers: [...offers.values()], skipped };
 }
 
+// The part numbers in src/cabinet.js, or null when the store's file is old or names none of them.
+export function cabinetData(feeds, now = new Date()) {
+  const fresh = feeds.filter((f) => f.imported && (now - f.imported) / 864e5 <= MAX_FILE_AGE_DAYS);
+  const offers = pickCabinet(fresh.flatMap((f) => f.rows));
+  if (!Object.keys(offers).length) return null;
+  const checkedAt = new Date(Math.min(now, ...fresh.map((f) => Math.max(f.imported, f.checked ?? 0))));
+  return { checkedAt: checkedAt.toISOString(), offers };
+}
+
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const advertiser = process.argv[2];
   const store = STORES[advertiser];
@@ -161,6 +172,17 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const out = process.argv.includes('--out') ? process.argv[process.argv.indexOf('--out') + 1] : null;
   try {
     const feeds = await readFeeds(advertiser);
+    const cabinet = cabinetData(feeds);
+    const wanted = Object.entries(CABINET).flatMap(([size, c]) => c.parts.map((p) => `${size}|${p}`));
+    const missing = wanted.filter((k) => !cabinet?.offers[k]);
+    console.log(`Cabinet part numbers: ${wanted.length - missing.length} of ${wanted.length} found`);
+    for (const [k, o] of Object.entries(cabinet?.offers ?? {})) console.log(`  ${k} | ${o.price} | ${o.pack}-pack | MERV ${o.merv} | ${o.title}`);
+    if (missing.length) console.log(`  not found: ${missing.join(', ')}`);
+    if (process.argv.includes('--cabinet')) {
+      if (!cabinet) throw new Error('No cabinet filters found, so the saved prices were kept');
+      writeFileSync(CABINET_FILE, `${JSON.stringify(cabinet, null, 1)}\n`);
+      process.exit(0);
+    }
     const { offers, skipped } = usable(feeds, store);
     for (const f of feeds) console.log(`Feed ${f.id} "${f.name}" (${f.format}): ${f.rows.length} rows read, ${f.products} listed, updated ${f.imported?.toISOString()}, checked ${f.checked?.toISOString()}`);
     console.log(`${offers.length} usable packs in ${new Set(offers.map((o) => o.size)).size} sizes`);
@@ -182,6 +204,11 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
         const best = rating && rankOffers(published.filter((o) => o.size === size && ratingGroup(o.rating) === ratingGroup(rating)))[0];
         const each = offer ? offer.price / offer.pack_count : null;
         console.log(`  ${size} | ${each ? each.toFixed(2) : '-'} | ${best ? `${best.perFilter} ${best.retailer} ${best.packCount}-pack` : '-'} | ${r.search_price} | ${r.stock_status} | ${r.product_name} | ${why ?? 'USED'}`);
+      }
+      console.log('\nEvery listing that names one of our cabinet part numbers: price | stock | name | description');
+      for (const r of rows) {
+        const spec = CABINET[normaliseSize(r.product_name ?? '')];
+        if (spec?.match.test(r.product_name) && spec.parts.some((p) => r.product_name.includes(p))) console.log(`  ${r.search_price} | ${r.stock_status} | ${r.product_name} | ${String(r.description).replace(/<[^>]+>|\s+/g, ' ').slice(0, 400)}`);
       }
       console.log('\nFurnace filters with a depth but no size:');
       for (const r of rows) {

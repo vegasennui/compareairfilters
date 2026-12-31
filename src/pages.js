@@ -4,6 +4,7 @@ import { page, esc, money, sizeLabel, breadcrumbs, timeAgo } from './lib/html.js
 import { series, sparkline } from './lib/history.js';
 import { storeLink } from './affiliates.js';
 import { sizePrices } from './ai.js';
+import { cabinetSection } from './cabinet.js';
 
 const sizePath = (s) => `/sizes/${s}/`;
 
@@ -200,7 +201,7 @@ function fitSection(size) {
 </section>`;
 }
 
-export function sizePage(size, offers, { sample, history = {} }) {
+export function sizePage(size, offers, { sample, history = {}, cabinet = null, now }) {
   const { w, h, d } = parseSize(size);
   const list = rankOffers(offers.filter((o) => o.size === size));
   const best = cheapestBy(list, (o) => ratingGroup(o.rating));
@@ -278,6 +279,7 @@ export function sizePage(size, offers, { sample, history = {} }) {
 </div>
 
 ${MEDIA[size] ? `<div id="fit">${fitSection(size)}</div>` : ''}
+${cabinetSection(size, cabinet, now)}
 ${insightsSection(size, list)}
 
 ${historySection}

@@ -21,6 +21,7 @@ import {
 } from './landing.js';
 import { CLEANER_PATH, cleanerPage } from './cleaner.js';
 import { DATA_PATH, dataPage, dataFiles } from './ai.js';
+import { loadCabinet } from './cabinet.js';
 import { loadDehumidifiers, dehumidifierPages, dehumidifierJson } from './dehumidifiers.js';
 
 const sample = process.argv.includes('--sample');
@@ -42,7 +43,7 @@ if (!sample) history = recordDay(history, published, today);
 
 rmSync(OUT, { recursive: true, force: true });
 const pages = new Map();
-const opts = { sample, history, stores: [...new Set(published.map((o) => o.retailer))].sort() };
+const opts = { sample, history, cabinet: sample ? null : loadCabinet(), stores: [...new Set(published.map((o) => o.retailer))].sort() };
 
 pages.set('/', homePage(published, opts));
 pages.set('/sizes/', sizesIndexPage(published, opts));
