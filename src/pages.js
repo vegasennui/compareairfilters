@@ -186,16 +186,16 @@ function insightsSection(size, list) {
 }
 
 // 5-inch sizes: which of the look-alike filters fits which cabinet.
-function fitSection(size) {
+function fitSection(size, separate) {
   const m = MEDIA[size];
   if (!m) return '';
   const x = (t) => t.replace(/ x /g, ' × ');
   return `<section class="wrap section">
   <h2>Which ${size} filter fits your system?</h2>
-  <p>Three kinds of filter are all sold as ${size}, and <b>they don't swap</b>. Check the part number or measure your old filter first. The prices on this page are for the first one only.</p>
+  <p>Three kinds of filter are all sold as ${size}, and <b>they don't swap</b>. Check the part number or measure your old filter first. The ${separate ? 'ranked ' : ''}prices on this page are for the first one only.</p>
   <div class="table-wrap"><table class="simple">
     <thead><tr><th>Replaces</th><th>Actual size</th><th>Priced here</th></tr></thead>
-    <tbody><tr><td><b>${m.fits}</b></td><td>${x(m.actual)} in</td><td>Yes</td></tr>${m.others.map(([name, actual]) => `<tr><td>${name}</td><td>${x(actual)} in</td><td>No</td></tr>`).join('')}</tbody>
+    <tbody><tr><td><b>${m.fits}</b></td><td>${x(m.actual)} in</td><td>Yes</td></tr>${m.others.map(([name, actual]) => `<tr><td>${name}</td><td>${x(actual)} in</td><td>${separate && /Trion/.test(name) ? '<a href="#cabinet">Separately</a>' : 'No'}</td></tr>`).join('')}</tbody>
   </table></div>
   <p class="hint">Dimensions are the ones stores publish for each replacement filter and vary slightly by brand.</p>
 </section>`;
@@ -212,6 +212,7 @@ export function sizePage(size, offers, { sample, history = {}, cabinet = null, n
   const otherDepths = SIZES.filter((s) => s !== size && parseSize(s).w === w && parseSize(s).h === h);
   const lowest = rankOffers(headline(list))[0];
   const months = changeMonths(size);
+  const cabinetTable = cabinetSection(size, cabinet, now);
 
   // Tabs: pleated first, then each rating, then everything.
   const pleated = headline(list);
@@ -278,8 +279,8 @@ export function sizePage(size, offers, { sample, history = {}, cabinet = null, n
   ${table}
 </div>
 
-${MEDIA[size] ? `<div id="fit">${fitSection(size)}</div>` : ''}
-${cabinetSection(size, cabinet, now)}
+${MEDIA[size] ? `<div id="fit">${fitSection(size, cabinetTable)}</div>` : ''}
+${cabinetTable}
 ${insightsSection(size, list)}
 
 ${historySection}

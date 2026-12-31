@@ -24,27 +24,34 @@ export const CABINET = {
 };
 
 // The brand name follows part numbers, and "213 Filters Fast®" is not a 213-pack.
-const packOf = (title) => parsePackCount(title.replace(/filters\s*fast\s*®?/gi, 'FF '));
+// FiltersFast names the count on every multi-pack, so a listing without one is a single
+// filter, as long as it has a description and that doesn't mention a pack either.
+const MULTI = /\b(?:[2-9]|1\d|2[0-4]|two|three|four|six|twelve)[\s-]*(?:packs?|pk|count)\b|\b(?:pack|case|set|box|carton)s? of\b|multi-?pack/i;
+function packOf(title, description) {
+  const named = parsePackCount(title.replace(/filters\s*fast\s*®?/gi, 'FF '));
+  return named ?? (description && !MULTI.test(description) ? 1 : null);
+}
 
 // One feed row: null if it isn't one of our part numbers, else { key, offer } or { key, skip: reason }.
+// The key ends in "own" for FiltersFast's own version and "genuine" for the cabinet maker's.
 export function cabinetRow(r) {
   const title = String(r.product_name ?? '');
   const size = normaliseSize(title);
   const spec = CABINET[size];
   const part = spec?.match.test(title) && spec.parts.find((p) => new RegExp(`(?<![\\w-])${p}(?![\\w-])`).test(title));
   if (!part) return null;
-  const key = `${size}|${part}`;
-  const rating = parseRating(title), pack = packOf(title), price = Number(r.search_price), url = r.aw_deep_link ?? '';
+  const key = `${size}|${part}|${/filters\s*fast/i.test(title) ? 'own' : 'genuine'}`;
+  const rating = parseRating(title), pack = packOf(title, r.description), price = Number(r.search_price), url = r.aw_deep_link ?? '';
   const skip = rating?.system !== 'MERV' ? 'no MERV in the name'
     : !pack ? 'no pack count in the name'
-    : !(price > 0) ? 'no price'
-    : r.currency !== 'USD' ? `not in US dollars (${r.currency || 'blank'})`
+    : !(price / pack >= 10 && price / pack <= 150) ? `price looks wrong: ${r.search_price}`
+    : r.currency && r.currency !== 'USD' ? `not in US dollars (${r.currency})` // blank in FiltersFast's feed, a US store
     : !/^in ?_?stock$/i.test(r.stock_status ?? '') ? `stock: ${r.stock_status || 'not given'}`
     : !/^https:\/\/www\.awin1\.com\//.test(url) ? `not a tracking link (${url.slice(0, 30) || 'blank'})` : null;
-  return skip ? { key, skip } : { key, offer: { title, price, pack, merv: rating.value, url } };
+  return skip ? { key, skip } : { key, offer: { price, pack, merv: rating.value, url } };
 }
 
-// { 'size|part': { title, price, pack, merv, url } }, the cheapest per filter for each part.
+// { 'size|part|kind': { price, pack, merv, url } }, the cheapest per filter for each.
 export function pickCabinet(rows) {
   const out = {};
   for (const r of rows) {
@@ -59,16 +66,16 @@ export const loadCabinet = () => (existsSync(CABINET_FILE) ? JSON.parse(readFile
 export function cabinetSection(size, saved, now = new Date()) {
   const spec = CABINET[size];
   if (!spec || !saved || (now - new Date(saved.checkedAt)) / 36e5 > MAX_AGE_HOURS) return '';
-  const rows = spec.parts.map((part) => ({ part, ...saved.offers[`${size}|${part}`] })).filter((o) => o.price);
+  const rows = spec.parts.flatMap((part) => ['genuine', 'own'].map((kind) => ({ part, kind, ...saved.offers[`${size}|${part}|${kind}`] }))).filter((o) => o.price);
   if (!rows.length) return '';
   const row = (o) => {
     const packs = Math.floor(FREE_OVER / o.price) + 1; // the smallest order over $99
-    return `<tr><td><b>${esc(o.part)}</b> <span class="muted">MERV ${o.merv}</span><br>${esc(o.title)}</td>
+    return `<tr><td><b>${esc(o.part)}</b> <span class="muted">MERV ${o.merv}</span><br>${o.kind === 'own' ? 'Filters Fast brand' : `Genuine ${spec.name}`}</td>
       <td><b>${money(o.price / o.pack)}</b></td>
-      <td>${packs} pack${packs === 1 ? '' : 's'}, ${money(packs * o.price)}<br><span class="muted">${packs * o.pack} filters</span></td>
+      <td>${packs * o.pack} filters for ${money(packs * o.price)}</td>
       <td><a class="btn btn-small" href="${esc(storeLink({ retailer: STORE, url: o.url, affiliate: true }))}" data-store="${STORE}" rel="sponsored nofollow noopener" target="_blank">View at ${STORE}</a></td></tr>`;
   };
-  return `<section class="wrap section" data-checked="${esc(saved.checkedAt)}">
+  return `<section class="wrap section" id="cabinet" data-checked="${esc(saved.checkedAt)}">
   <h2>${size} filters for ${spec.name} cabinets</h2>
   <p>If your old filter carries one of these part numbers, match it. These are ${STORE} prices, checked ${timeAgo(saved.checkedAt)}. We don't compare other stores for them yet.</p>
   <div class="table-wrap"><table class="simple">

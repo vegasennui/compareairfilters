@@ -173,8 +173,8 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   try {
     const feeds = await readFeeds(advertiser);
     const cabinet = cabinetData(feeds);
-    const wanted = Object.entries(CABINET).flatMap(([size, c]) => c.parts.map((p) => `${size}|${p}`));
-    console.log(`Cabinet part numbers: ${wanted.filter((k) => cabinet?.offers[k]).length} of ${wanted.length} found`);
+    const wanted = Object.entries(CABINET).flatMap(([size, c]) => c.parts.flatMap((p) => [`${size}|${p}|genuine`, `${size}|${p}|own`]));
+    console.log(`Cabinet filters: ${wanted.filter((k) => cabinet?.offers[k]).length} of ${wanted.length} found`);
     for (const r of feeds.flatMap((f) => f.rows)) {
       const c = cabinetRow(r);
       if (c) console.log(`  ${c.key} | ${r.search_price} | ${c.skip ?? `${c.offer.pack}-pack`} | ${r.product_name}${c.skip?.includes('pack count') ? ` | ${String(r.description).replace(/<[^>]+>|\s+/g, ' ').slice(0, 300)}` : ''}`);
