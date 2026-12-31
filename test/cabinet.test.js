@@ -83,3 +83,13 @@ test('saves the picks with the time Awin last looked at the store\'s file', asyn
   assert.equal(cabinetData([feed('2026-12-01T03:00:00Z', '2026-12-31T09:00:00Z')], now), null); // forgotten file
   assert.equal(cabinetData([{ ...feed('2026-12-30T03:00:00Z', '2026-12-31T09:00:00Z'), rows: [] }], now), null);
 });
+
+test('says why a listing for one of our part numbers was turned down', async () => {
+  const { cabinetRow } = await import('../src/cabinet.js');
+  assert.equal(cabinetRow(row('16x25x1 MERV 8 Air Filter, 12-Pack', 50)), null); // not one of ours
+  assert.equal(cabinetRow(row(TRION, 59.95)).skip, undefined);
+  assert.match(cabinetRow(row(TRION, 59.95, { stock_status: 'soldout' })).skip, /stock/);
+  assert.match(cabinetRow(row(TRION, 59.95, { currency: 'CAD' })).skip, /dollars/);
+  assert.match(cabinetRow(row(TRION.replace(' - 2-Pack', ''), 59.95)).skip, /pack count/);
+  assert.match(cabinetRow(row(TRION, 59.95, { aw_deep_link: '' })).skip, /link/);
+});

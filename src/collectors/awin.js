@@ -17,7 +17,7 @@ import { parsePackCount, parseRating, rankOffers, ratingGroup } from '../lib/off
 import { loadOffers } from '../lib/pipeline.js';
 import { MEDIA, SIZES, normaliseSize } from '../lib/sizes.js';
 import { mapRow } from '../importers/formats.js';
-import { CABINET, CABINET_FILE, pickCabinet } from '../cabinet.js';
+import { CABINET, CABINET_FILE, cabinetRow, pickCabinet } from '../cabinet.js';
 import { UA, csvCell, pause } from './common.js';
 
 export const PUBLISHER = '3192389';
@@ -174,10 +174,11 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
     const feeds = await readFeeds(advertiser);
     const cabinet = cabinetData(feeds);
     const wanted = Object.entries(CABINET).flatMap(([size, c]) => c.parts.map((p) => `${size}|${p}`));
-    const missing = wanted.filter((k) => !cabinet?.offers[k]);
-    console.log(`Cabinet part numbers: ${wanted.length - missing.length} of ${wanted.length} found`);
-    for (const [k, o] of Object.entries(cabinet?.offers ?? {})) console.log(`  ${k} | ${o.price} | ${o.pack}-pack | MERV ${o.merv} | ${o.title}`);
-    if (missing.length) console.log(`  not found: ${missing.join(', ')}`);
+    console.log(`Cabinet part numbers: ${wanted.filter((k) => cabinet?.offers[k]).length} of ${wanted.length} found`);
+    for (const r of feeds.flatMap((f) => f.rows)) {
+      const c = cabinetRow(r);
+      if (c) console.log(`  ${c.key} | ${r.search_price} | ${c.skip ?? `${c.offer.pack}-pack`} | ${r.product_name}${c.skip?.includes('pack count') ? ` | ${String(r.description).replace(/<[^>]+>|\s+/g, ' ').slice(0, 300)}` : ''}`);
+    }
     if (process.argv.includes('--cabinet')) {
       if (!cabinet) throw new Error('No cabinet filters found, so the saved prices were kept');
       writeFileSync(CABINET_FILE, `${JSON.stringify(cabinet, null, 1)}\n`);
@@ -204,11 +205,6 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
         const best = rating && rankOffers(published.filter((o) => o.size === size && ratingGroup(o.rating) === ratingGroup(rating)))[0];
         const each = offer ? offer.price / offer.pack_count : null;
         console.log(`  ${size} | ${each ? each.toFixed(2) : '-'} | ${best ? `${best.perFilter} ${best.retailer} ${best.packCount}-pack` : '-'} | ${r.search_price} | ${r.stock_status} | ${r.product_name} | ${why ?? 'USED'}`);
-      }
-      console.log('\nEvery listing that names one of our cabinet part numbers: price | stock | name | description');
-      for (const r of rows) {
-        const spec = CABINET[normaliseSize(r.product_name ?? '')];
-        if (spec?.match.test(r.product_name) && spec.parts.some((p) => r.product_name.includes(p))) console.log(`  ${r.search_price} | ${r.stock_status} | ${r.product_name} | ${String(r.description).replace(/<[^>]+>|\s+/g, ' ').slice(0, 400)}`);
       }
       console.log('\nFurnace filters with a depth but no size:');
       for (const r of rows) {

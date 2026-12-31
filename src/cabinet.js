@@ -26,22 +26,30 @@ export const CABINET = {
 // The brand name follows part numbers, and "213 Filters Fast®" is not a 213-pack.
 const packOf = (title) => parsePackCount(title.replace(/filters\s*fast\s*®?/gi, 'FF '));
 
+// One feed row: null if it isn't one of our part numbers, else { key, offer } or { key, skip: reason }.
+export function cabinetRow(r) {
+  const title = String(r.product_name ?? '');
+  const size = normaliseSize(title);
+  const spec = CABINET[size];
+  const part = spec?.match.test(title) && spec.parts.find((p) => new RegExp(`(?<![\\w-])${p}(?![\\w-])`).test(title));
+  if (!part) return null;
+  const key = `${size}|${part}`;
+  const rating = parseRating(title), pack = packOf(title), price = Number(r.search_price), url = r.aw_deep_link ?? '';
+  const skip = rating?.system !== 'MERV' ? 'no MERV in the name'
+    : !pack ? 'no pack count in the name'
+    : !(price > 0) ? 'no price'
+    : r.currency !== 'USD' ? `not in US dollars (${r.currency || 'blank'})`
+    : !/^in ?_?stock$/i.test(r.stock_status ?? '') ? `stock: ${r.stock_status || 'not given'}`
+    : !/^https:\/\/www\.awin1\.com\//.test(url) ? `not a tracking link (${url.slice(0, 30) || 'blank'})` : null;
+  return skip ? { key, skip } : { key, offer: { title, price, pack, merv: rating.value, url } };
+}
+
 // { 'size|part': { title, price, pack, merv, url } }, the cheapest per filter for each part.
 export function pickCabinet(rows) {
   const out = {};
   for (const r of rows) {
-    const title = String(r.product_name ?? '');
-    const size = normaliseSize(title);
-    const spec = CABINET[size];
-    if (!spec?.match.test(title)) continue;
-    const part = spec.parts.find((p) => new RegExp(`(?<![\\w-])${p}(?![\\w-])`).test(title));
-    const rating = parseRating(title), pack = packOf(title), price = Number(r.search_price);
-    if (!part || rating?.system !== 'MERV' || !pack || !(price > 0)) continue;
-    if (r.currency !== 'USD' || !/^in ?_?stock$/i.test(r.stock_status ?? '')) continue;
-    if (!/^https:\/\/www\.awin1\.com\//.test(r.aw_deep_link ?? '')) continue;
-    const key = `${size}|${part}`;
-    if (out[key] && out[key].price / out[key].pack <= price / pack) continue;
-    out[key] = { title, price, pack, merv: rating.value, url: r.aw_deep_link };
+    const { key, offer } = cabinetRow(r) ?? {};
+    if (offer && !(out[key] && out[key].price / out[key].pack <= offer.price / offer.pack)) out[key] = offer;
   }
   return out;
 }
