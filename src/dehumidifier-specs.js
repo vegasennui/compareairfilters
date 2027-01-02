@@ -35,7 +35,7 @@ export const ALORAIR = [
 // Santa Fe and AprilAire don't publish prices, so these are Sylvane's, looked up by hand.
 // To refresh: open each page, update `ref`, then change REF_CHECKED. They disappear from
 // the site REF_MAX_DAYS after that date.
-export const REF_CHECKED = '2026-12-19';
+export const REF_CHECKED = '2027-01-02';
 export const REF_MAX_DAYS = 95;
 const sylvane = (handle) => `https://www.sylvane.com/products/${handle}`;
 
@@ -46,7 +46,7 @@ export const OTHERS = [
   { id: 'E100', brand: 'AprilAire', name: 'E100', pints: 100, sqft: 5500, pump: false, dims: '26 × 15 × 14', ref: 1873, cool: { pints: 85, eff: 2.35, at: 73, by: ES }, url: sylvane('aprilaire-e100-100-pint-energy-star-whole-house-dehumidifier') },
   { id: 'C70', brand: 'Santa Fe', name: 'Compact70', pints: 70, sqft: 2600, sealed: [2600, 2200, 1800], pump: false, cfm: 150, lb: 55, dims: '21 × 12 × 12', low: 49, ref: 1365, cool: { pints: 43.7, eff: 1.96, at: 65, by: 'Santa Fe' }, url: sylvane('santa-fe-compact70-dehumidifier') },
   { id: 'O105', brand: 'Santa Fe', name: 'Oasis105', pints: 102, sqft: 3300, sealed: [3300, 2900, 2500], pump: false, cfm: 280, lb: 59, dims: '24 × 14.5 × 16', low: 49, ref: 1959, cool: { pints: 67, eff: 2.82, at: 65, by: 'Santa Fe' }, url: sylvane('santa-fe-oasis105-dehumidifier') },
-  { id: 'AD110', brand: 'Santa Fe', name: 'Advance Dry110', pints: 110, sqft: 3600, pump: false, cfm: 370, lb: 102, dims: '29 × 24 × 14.4', low: 40, ref: 2085, cool: { pints: 70, eff: 2.8, at: 65, by: 'Santa Fe' }, url: sylvane('santa-fe-advance-dry110-dehumidifier') },
+  { id: 'AD110', brand: 'Santa Fe', name: 'Advance Dry110', pints: 110, sqft: 3600, pump: false, cfm: 370, lb: 102, dims: '29 × 24 × 14.4', low: 40, ref: 2080, cool: { pints: 70, eff: 2.8, at: 65, by: 'Santa Fe' }, url: sylvane('santa-fe-advance-dry110-dehumidifier') },
 ].map((m) => ({ store: 'Sylvane', ...m }));
 
 // US average home electricity price, 12 months to September 2026, in dollars per kWh.
